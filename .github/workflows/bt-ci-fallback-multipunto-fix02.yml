@@ -1,0 +1,97 @@
+name: DTK-CI-FALLBACK-01 - Multipunto FIX02 synthetic browsers
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/ci-fallback/BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-02/**'
+      - '.github/workflows/bt-ci-fallback-multipunto-fix02.yml'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BT_MPF_BASE: http://127.0.0.1:5184
+      BT_MPF_EVIDENCE: /tmp/bt-ci-fallback-fix02-evidence
+      NODE_PATH: /tmp/bt-ci-fallback-fix02-playwright/node_modules
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Exact pins and immutable synthetic base
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$BT_MPF_EVIDENCE"
+          test "$(git rev-parse HEAD:docs/ci-fallback/BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-02/candidate.cjs)" = 04c29b34734f609b454fee6a94a5dfd8e274c03e
+          test "$(git rev-parse HEAD:docs/ci-fallback/BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-02/verify-focused.cjs)" = f71f33ed63ea69ed97faadcb3e13c90e602c3fea
+          printf '%s  %s\n' '466743be4f07d7b3d03b8a5221ea2d8a7fdb547898e7886ed39103969e344ee2' 'docs/ci-fallback/BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-02/candidate.cjs' 'b831619e31c5c3b0462fd6bbbc2bdf67302e16db3c3bf6f8656e171688d1b4e4' 'docs/ci-fallback/BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-02/verify-focused.cjs' | sha256sum -c -
+          git init /tmp/bt-ci-fallback-fix02-base
+          git -C /tmp/bt-ci-fallback-fix02-base fetch --depth 1 https://github.com/Danielsanchezdesarrolador/biomotors-taller.git c18cf3f83492aa5ed09d0892833ef3d3efaab1a0
+          git -C /tmp/bt-ci-fallback-fix02-base checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/bt-ci-fallback-fix02-base rev-parse HEAD)" = c18cf3f83492aa5ed09d0892833ef3d3efaab1a0
+          cd /tmp/bt-ci-fallback-fix02-base
+          test "$(git rev-parse HEAD:scripts/verify-multipunto-delta-browser.cjs)" = 5697fe1e95fb5143047a813fe2b7c77de7cace1e
+          printf '%s  %s\n' '3bfcebce2940e380c99e07c349c0fa16a0c582b47c92fe0527ac4c92b24aad38' 'scripts/verify-multipunto-delta-browser.cjs' '965d0a42874b3ebf6d9bc21f3a8413ed855b9c94f91cefc768b262c5f2692230' 'package-lock.json' | sha256sum -c -
+      - name: Install locked dependencies and native Chromium and WebKit
+        working-directory: /tmp/bt-ci-fallback-fix02-base
+        run: |
+          npm ci
+          npm install --prefix /tmp/bt-ci-fallback-fix02-playwright --no-package-lock playwright@1.65.1
+          /tmp/bt-ci-fallback-fix02-playwright/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Exact verifier, isolated loopback, receipts
+        working-directory: /tmp/bt-ci-fallback-fix02-base
+        shell: bash
+        run: |
+          set -euo pipefail
+          node - <<'NODE' > "$BT_MPF_EVIDENCE/runtime.json"
+          const fs=require('node:fs'),p=require('node:path'),a=require('node:assert/strict'),{chromium,webkit}=require('playwright');
+          const version=require('playwright/package.json').version;
+          a.equal(version,'1.65.1');a.equal(process.versions.node.split('.')[0],'24');
+          const registry=JSON.parse(fs.readFileSync(p.join(p.dirname(require.resolve('playwright-core/package.json')),'browsers.json'),'utf8'));
+          for(const browser of [chromium,webkit])a.ok(fs.existsSync(browser.executablePath()));
+          console.log(JSON.stringify({node:process.version,playwright:version,platform:process.platform,arch:process.arch,browsers:registry.browsers.filter(b=>['chromium','chromium-headless-shell','webkit'].includes(b.name))},null,2));
+          NODE
+          cat "$BT_MPF_EVIDENCE/runtime.json"
+          npm run dev:harness -- --port 5184 --strictPort > "$BT_MPF_EVIDENCE/vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do curl -fsS "$BT_MPF_BASE/multipunto-delta.html" >/dev/null && break; sleep 1; done
+          curl -fsS "$BT_MPF_BASE/multipunto-delta.html" >/dev/null
+          set +e
+          node "$GITHUB_WORKSPACE/docs/ci-fallback/BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-02/verify-focused.cjs" "$GITHUB_WORKSPACE/docs/ci-fallback/BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-02/candidate.cjs" 04c29b34734f609b454fee6a94a5dfd8e274c03e > "$BT_MPF_EVIDENCE/verify-focused.log" 2>&1
+          rc=$?
+          set -e
+          cat "$BT_MPF_EVIDENCE/verify-focused.log"
+          export VERIFIER_EXIT="$rc"
+          python3 - <<'PY'
+          import json, hashlib, os, datetime, pathlib
+          out=pathlib.Path(os.environ['BT_MPF_EVIDENCE'])
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          runtime=json.loads((out/'runtime.json').read_text())
+          expected=['RI-03 controlled cross-order consent interleaving','RI-03 old finally cannot clear new context busy state']
+          overall=int(os.environ['VERIFIER_EXIT'])
+          good=True
+          for engine in ('chromium','webkit'):
+              result=out/(engine+'-ci-fix02-results.json')
+              data=json.loads(result.read_text()) if result.exists() else {}
+              cases=data.get('cases',[])
+              passed=(data.get('status')=='PASS' and data.get('engine')==engine and [c.get('name') for c in cases]==expected and all(c.get('status')=='PASS' for c in cases))
+              good=good and passed
+              receipt={'contract':'DTK_CI_FALLBACK_01_BROWSER_V1','status':'PASS' if passed else 'NOT_VERIFIED','engine':engine,'cases':cases,'base':'c18cf3f83492aa5ed09d0892833ef3d3efaab1a0','candidate_git_blob':'04c29b34734f609b454fee6a94a5dfd8e274c03e','candidate_sha256':'466743be4f07d7b3d03b8a5221ea2d8a7fdb547898e7886ed39103969e344ee2','verifier_git_blob':'f71f33ed63ea69ed97faadcb3e13c90e602c3fea','verifier_sha256':'b831619e31c5c3b0462fd6bbbc2bdf67302e16db3c3bf6f8656e171688d1b4e4','public_test_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'runtime':runtime,'verifier_exit':overall,'result_sha256':sha(result) if result.exists() else None,'log_sha256':sha(out/'verify-focused.log'),'command':'node verify-focused.cjs candidate.cjs 04c29b34734f609b454fee6a94a5dfd8e274c03e','scope':'Two synthetic RI-03 cases only; no production; no deployment'}
+              dest=out/(engine+'-receipt.json')
+              dest.write_text(json.dumps(receipt,indent=2)+'\n')
+              print('BROWSER_RECEIPT',engine,receipt['status'],sha(dest))
+          if overall or not good:
+              raise SystemExit('FALLBACK_BROWSER_NOT_VERIFIED')
+          print('DTK_CI_FALLBACK_01_EXACT_BROWSER_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dtk-ci-fallback-fix02-synthetic-evidence
+          path: /tmp/bt-ci-fallback-fix02-evidence/
