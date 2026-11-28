@@ -30,7 +30,7 @@ const historicalDraft=await svc.read(f.wid,oldOrder,null,oldDraft.id)
 const pendingOrder=fresh(),pending=prep(pendingOrder)
 const oldPolicyRows=sql("SELECT jsonb_agg(to_jsonb(p) ORDER BY id) FROM bt_multipunto_private.policy p;")
 const controlBefore=sql('SELECT to_jsonb(c) FROM bt_multipunto_private.control c;')
-sql(await readFile('docs/sql/BT_MULTIPUNTO_PDF_FIX_01_POLICY_CANDIDATE.sql','utf8'))
+sql(await readFile('docs/sql/BT_MULTIPUNTO_PDF_FIX_01_CI_FIX_01_POLICY_CANDIDATE.sql','utf8'))
 sql("SET bt_multipunto_pdf.external_barrier='verified';"+await readFile('docs/sql/BT_MULTIPUNTO_PDF_FIX_01_CANDIDATE.sql','utf8'))
 await test('Incremental install preserves historic policies, commercial RPC bodies/ACL and GATE4',()=>{
  assert.deepEqual(sql("SELECT jsonb_agg(to_jsonb(p) ORDER BY id) FROM bt_multipunto_private.policy p WHERE id<>'MP-V2-3';"),oldPolicyRows)

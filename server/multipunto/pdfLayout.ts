@@ -182,7 +182,7 @@ export async function renderMultipuntoLayout(model:ReturnType<typeof multipuntoP
  const reviewed=model.counts.total-model.counts.unreviewed
  block(reviewed<34?'INSPECCIÓN PARCIAL · '+reviewed+'/34 evaluados':'INSPECCIÓN COMPLETA · 34/34 evaluados',[
   'Visita '+dateText(model.order.order.opened_at)+' · Revisión '+trace.revision,
-  'Fecha de emisión: '+date.toLocaleString('es-CL',{timeZone:'America/Santiago'}),
+  'Fecha de emisión: '+date.toLocaleString('es-CL',{timeZone:'America/Santiago'}).replace(/[\u00a0\u202f]/g,' '),
   'Sin X: sin revisar. No certifica reparaciones ni seguridad de circulación.'
  ])
  const labels={ok:'OK',attention:'Requiere Atención',immediate:'Cambio Inmediato',unreviewed:'Sin revisar'}

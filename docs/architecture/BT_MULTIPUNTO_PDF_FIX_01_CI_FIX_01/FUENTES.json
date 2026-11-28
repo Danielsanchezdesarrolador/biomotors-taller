@@ -1,0 +1,15 @@
+{
+  "base": "6a121385ad9be2c4eca723966631d29ad4afc63f",
+  "failedWorkflow": "https://github.com/Danielsanchezdesarrolador/biomotors-taller/actions/runs/46187538065/job/141110713092",
+  "ciArtifactAccess": "Forbidden on redirected download domains; no signed URLs retained",
+  "diagnosticScope": "Local actual reproduction of official source on Node24.22.3/Deno2.9.6",
+  "referenceFixture": "Synthetic worker from previous isolated PDF validation; unchanged bytes preserved in delivery",
+  "toolkitTransfer": "DTK-ERR-056 (cached official ficha read previously)",
+  "guidesUsed": [
+    "cloud-environment-runtime/SKILL.md",
+    "cloud-environment-runtime/references/networking.md",
+    "cloud-environment-runtime/references/packages.md",
+    "cloud-desktop/SKILL.md"
+  ],
+  "hostedReads": false
+}
