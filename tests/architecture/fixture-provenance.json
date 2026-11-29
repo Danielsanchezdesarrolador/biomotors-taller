@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "4a6f4584a978e78c1a7e64d86568944fbd5a9e1e",
+  "sourceFolder": "BT-MULTIPUNTO-PDF-FIX-01-CI-FIX-01",
+  "synthetic": true,
+  "workerSHA256": "4bb5687ea8f9a7718fa92fe34de04a0a3c0394c93fd2e0836a263e1d17697ca2",
+  "draftSHA256": "19c75f8d2d0c7917b3145d1d1f1beee4a71a3573040261018da969701966be3c",
+  "method": "Exact byte reuse from prior verified private delivery, original Node/Deno validation; no new fixture generator or historical PDF regeneration."
+}

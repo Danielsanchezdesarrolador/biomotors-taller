@@ -1,16 +1,8 @@
+@import "./design-system/tokens.css";
 /* ByteTorque · BT-UI-02 · propuesta premium reversible.
    Mantener styles.css intacto hasta aprobación del Director. */
 
-:root {
-  --bt-navy: #061c39;
-  --bt-deep: #06172e;
-  --bt-blue: #0469f6;
-  --bt-sky: #099bff;
-  --bt-text: #091a3c;
-  --bt-muted: #536e93;
-  --bt-border: #d7e3f7;
-  --bt-shadow: 0 8px 26px rgba(22, 69, 137, .095);
-}
+:root { --bt-shadow: var(--bt-shadow-initial); }
 body { background: #f0f6ff; }
 .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 .sidebar {
@@ -272,7 +264,7 @@ body { background: #f0f6ff; }
 
 /* BT-UI-02-R2 — proportions calibrated against the Director's 1672 × 941 reference.
    This layer and the photographic asset can be reverted without touching styles.css. */
-:root { --bt-shadow: 0 9px 24px rgba(22,69,137,.10), 0 2px 4px rgba(22,69,137,.025); }
+:root { --bt-shadow: var(--bt-shadow-refined); }
 .sidebar { background: linear-gradient(155deg,#031a33,#062446 62%,#02152c); }
 .brand-name > small { text-transform: none; font-size: 14px; }
 .sidebar::before { bottom: 230px; height: 185px; left: -25%; transform: rotate(-20deg); }

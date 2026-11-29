@@ -1,0 +1,18 @@
+import {describe,it,expect} from 'vitest'
+import {dependencyGraph,assertPresentation,assertStudio,classifyImpact,type Graph} from '../../scripts/architecture/impact'
+import {resolve} from 'node:path'
+const root=process.cwd()
+describe('conservative impact and boundaries',()=>{
+ it.each(['src/layout/shell/AppShellView.tsx','src/workshops/presentation/WorkshopHomeView.tsx','src/design-system/primitives.tsx'])('accepts actual pure closure %s',path=>{expect(()=>assertPresentation(dependencyGraph([path],root))).not.toThrow()})
+ it('accepts Studio closure without any Auth module',()=>{expect(()=>assertStudio(dependencyGraph(['tests/harness/DesignStudioEntry.tsx'],root))).not.toThrow()})
+ it.each(['src/auth/controller.ts','src/workshops/client.ts','src/ordenes/cp04Repository.ts','@supabase/supabase-js','node:fs','server/multipunto/renderer.ts'])('rejects pure import of %s',to=>{const graph:Graph={nodes:[],unknown:[],edges:[{from:'view.tsx',to,specifier:to,external:to.startsWith('@')||to.startsWith('node:')}]};expect(()=>assertPresentation(graph)).toThrow('PRESENTATION_BOUNDARY');expect(()=>assertStudio(graph)).toThrow('STUDIO_BOUNDARY')})
+ it.each(['fetch("/rest/v1/x")','globalThis.fetch("/x")','localStorage.setItem("k","v")','new WebSocket("wss://example.invalid")','eval("x")'])('rejects ambient network/persistence capability %s',code=>{const g=dependencyGraph(['view.tsx'],root,p=>p.endsWith('view.tsx')?code:undefined);expect(()=>assertPresentation(g)).toThrow('PRESENTATION_BOUNDARY');expect(()=>assertStudio(g)).toThrow('STUDIO_BOUNDARY')})
+ it('finds a transitive crossed import rather than trusting folder names',()=>{const contents:Record<string,string>={[resolve(root,'view.tsx')]:'import "./helper"',[resolve(root,'helper.ts')]:'import "@supabase/supabase-js"'};expect(()=>assertPresentation(dependencyGraph(['view.tsx'],root,p=>contents[p]))).toThrow('PRESENTATION_BOUNDARY')})
+ it('rejects unknown/computed dynamic imports',()=>{const graph=dependencyGraph(['view.tsx'],root,p=>p.endsWith('view.tsx')?'import(variable)':undefined);expect(()=>assertPresentation(graph)).toThrow();expect(()=>assertStudio(graph)).toThrow()})
+ it('does not make a mixed change cheap when one path is visual',()=>{const r=classifyImpact(['src/layout/shell/AppShellView.tsx','server/multipunto/pdfLayout.ts','docs/sql/unknown.sql'],root);expect(r.gates).toEqual(expect.arrayContaining(['PDF_POLICY_EDGE_RECOVERY_REVIEW','SERVER_SECURITY_REVIEW']));expect(r.checks).toContain('chromium-webkit-parity-a11y')})
+ it.each(['server/multipunto/renderer.ts','public/cp05/DejaVuSans.ttf','apps/android/assets/brand/logo-horizontal.png','scripts/multipunto-pdf-policy.mjs'])('escalates pinned renderer/assets %s',path=>{expect(classifyImpact([path],root).gates).toContain('PDF_POLICY_EDGE_RECOVERY_REVIEW')})
+ it('escalates unknown/deleted/renamed paths and retains other requirements',()=>{const r=classifyImpact(['unknown/new-code.ts','old/deleted.ts','src/layout/AppShell.tsx'],root);expect(r.gates).toContain('UNKNOWN_CHANGE_REVIEW');expect(r.checks).toContain('navigation-draft-and-action-guards')})
+ it('escalates global token edits to all impacted UI without inventing SQL gates',()=>{const r=classifyImpact(['src/design-system/tokens.css'],root);expect(r.gates).toEqual(['GLOBAL_VISUAL_REVIEW']);expect(r.checks).toContain('all-impacted-ui-review')})
+ it('keeps presentation distinct from functional hooks',()=>{expect(classifyImpact(['src/workshops/useWorkshopHome.ts'],root).categories).toEqual(['functional-ui'])})
+ it('does not require SQL/Edge/pins for an actual pure UI delta',()=>{const r=classifyImpact(['src/design-system/primitives.tsx'],root);expect(r.gates).toEqual([]);expect(r.checks).toContain('public-private-studio-builds')})
+})

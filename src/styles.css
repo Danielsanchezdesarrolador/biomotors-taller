@@ -1,6 +1,7 @@
+@import "./design-system/tokens.css";
 :root {
-  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #11223e; background: #f3f7fd;
+  font-family: var(--bt-font-family);
+  color: var(--bt-base-text); background: var(--bt-base-background);
   font-synthesis: none; text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -9,7 +10,7 @@ body { margin: 0; min-width: 320px; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-button:focus-visible, input:focus-visible { outline: 3px solid #2c83ff; outline-offset: 2px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--bt-focus); outline-offset: 2px; }
 .app-shell { min-height: 100vh; display: flex; }
 .sidebar { width: 257px; background: linear-gradient(166deg, #0b1f3b, #142d4a 57%, #0a1d35); color: white; padding: 23px 14px 17px; position: fixed; z-index: 30; inset: 0 auto 0 0; display: flex; flex-direction: column; box-shadow: 6px 0 18px rgba(9,29,61,.07); }
 .sidebar-top { display: flex; justify-content: space-between; align-items: center; padding: 0 9px 32px; }

@@ -141,6 +141,7 @@ assert.ok(
       /src\/plans\/(?:planStatus\.ts|commercialContract\.ts|commercialErrors\.ts|PlanBadge\.tsx|planBadge\.css)$/.test(id) ||
       (sharedPlanPresentationEnabled && sharedPlanPresentation.test(id)) ||
       (plan04PrivateEnabled && /src\/plans\/planChanges\.ts$/.test(id)) ||
+      /^src\/design-system\/(?:tokens\.(?:ts|css)|primitives\.tsx|personalSurface\.css)$/.test(id) ||
       /src\/(?:main\.tsx|App\.tsx|layout\/|official\/|access\/|brand\/|auth\/)/.test(id) ||
       (cp03PrivateEnabled &&
         /src\/clientes\/(?:Cp06HistoryLoader|Cp03PrivatePanel|cp03Pilot(?:Repository|Contracts|DirectoryView|AccessBinding))\.(?:ts|tsx|js)/.test(
@@ -176,3 +177,6 @@ if(process.env.VITE_BT_AGENDA_ENABLED==='true')for(const flag of ['VITE_BT_AUTH_
 assert.ok(modules.every(id=>!/(?:src\/cp05\/pdf\.ts|src\/ordenes\/cp04InspectionPdf\.ts)$/.test(id)),'Official document renderers must stay server-side; browser cannot export clean unmetered PDFs')
 
 if(!cp04PrivateEnabled)assert.ok(modules.every(id=>!id.includes('src/documents/')),'Private document operation metadata and renewal UI must stay out of the public bundle')
+
+assert.ok(modules.every(id=>!/(?:tests\/design-studio|tests\/architecture|scripts\/architecture)/.test(id)),'Studio/lab/tooling must stay outside all product bundles')
+assert.ok(modules.every(id=>!id.includes('src/design-system/')||/^src\/design-system\/(?:tokens\.(?:ts|css)|primitives\.tsx|personalSurface\.css)$/.test(id)),'Only explicitly pure Design System files may enter product')

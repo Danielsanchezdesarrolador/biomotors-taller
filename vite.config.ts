@@ -1,5 +1,6 @@
 import { defineConfig, normalizePath, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import {visualBoundaries} from './scripts/architecture/boundaries.ts'
 import { fileURLToPath } from 'node:url'
 const root = normalizePath(fileURLToPath(new URL('.', import.meta.url)))
 export default defineConfig(({ mode }) => {
@@ -45,6 +46,7 @@ export default defineConfig(({ mode }) => {
     throw new Error('Remove the legacy public key; configure VITE_SUPABASE_PUBLISHABLE_KEY.')
   return {
     plugins: [
+      visualBoundaries(),
       react(),
       {
         name: 'official-public-boundary',
@@ -112,6 +114,7 @@ export default defineConfig(({ mode }) => {
                 !(sharedPlanPresentationEnabled && sharedPlanPresentation.test(id)) &&
                 !/\/src\/plans\/(?:planStatus\.ts|commercialContract\.ts|commercialErrors\.ts|PlanBadge\.tsx)$/.test(id) &&
                 !(env.VITE_BT_PLAN04_PRIVATE_ENABLED==='true' && /\/src\/plans\/planChanges\.ts$/.test(id)) &&
+                !/\/src\/design-system\/(?:tokens\.(?:ts|css)|primitives\.tsx|personalSurface\.css)$/.test(id) &&
                 !/\/src\/(?:main\.tsx|App\.tsx|layout\/|official\/|access\/|brand\/|auth\/)/.test(
                   id
                 ))
