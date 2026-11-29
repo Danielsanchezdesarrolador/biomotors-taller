@@ -1,6 +1,8 @@
 import ts from 'typescript'
 import {readFileSync,existsSync,statSync} from 'node:fs'
-import {resolve,dirname,relative,extname} from 'node:path'
+import {extname} from 'node:path'
+import {projectFile,relativeModule,relativeSource} from './paths.ts'
+import {documentDependencyKind} from './documentDependencies.ts'
 export type Edge={from:string;to:string;specifier:string;external:boolean}
 export type Graph={nodes:string[];edges:Edge[];unknown:string[];operations?:string[]}
 const slash=(p:string)=>p.replaceAll('\\','/')
@@ -8,9 +10,9 @@ const sourceExtensions=['','.ts','.tsx','.mjs','.js','.cjs','.css','.json','/ind
 export function dependencyGraph(entries:string[],root=process.cwd(),read:(p:string)=>string|undefined=p=>existsSync(p)&&statSync(p).isFile()?readFileSync(p,'utf8'):undefined):Graph{
  const nodes=new Set<string>(),edges:Edge[]=[],unknown:string[]=[],operations:string[]=[],queue=[...entries]
  while(queue.length){
-  const file=slash(queue.pop()!);if(nodes.has(file))continue;nodes.add(file)
+  const input=queue.pop()!,file=relativeSource(input);if(!file){unknown.push(input+':outside-root');continue}if(nodes.has(file))continue;nodes.add(file)
   if(!/\.(?:tsx?|m?js|cjs|css)$/.test(file))continue
-  const absolute=resolve(root,file),text=read(absolute);if(text===undefined){unknown.push(file+':missing');continue}
+  const absolute=projectFile(root,file),text=read(absolute);if(text===undefined){unknown.push(file+':missing');continue}
   const imports:string[]=[]
   if(extname(file)==='.css')for(const match of text.matchAll(/@import\s+(?:url\()?['"]([^'"]+)['"]/g))imports.push(match[1])
   else{
@@ -27,8 +29,9 @@ export function dependencyGraph(entries:string[],root=process.cwd(),read:(p:stri
   for(const specifier of new Set(imports)){
    if(!specifier.startsWith('.')&&!specifier.startsWith('/')&&!specifier.startsWith('#')){edges.push({from:file,to:specifier,specifier,external:true});continue}
    let target:string|undefined
-   const path=specifier.split('?')[0],base=path.startsWith('/')?resolve(root,'.'+path):resolve(dirname(absolute),path)
-   for(const suffix of sourceExtensions){const candidate=base+suffix;if(read(candidate)!==undefined){target=slash(relative(root,candidate));break}}
+   const path=slash(specifier.split('?')[0]),base=path.startsWith('/')?projectFile(root,'.'+path):projectFile(root,file.slice(0,file.lastIndexOf('/')+1)+path)
+   if(relativeModule(root,base)===undefined){unknown.push(file+':outside-root:'+specifier);continue}
+   for(const suffix of sourceExtensions){const candidate=base+suffix;if(read(candidate)!==undefined){target=relativeModule(root,candidate);break}}
    if(path==='#test-records')target='src/data/emptyTestRecords.ts'
    if(!target||target.startsWith('../')){unknown.push(file+':unresolved:'+specifier);continue}
    edges.push({from:file,to:target,specifier,external:false});queue.push(target)
@@ -36,23 +39,25 @@ export function dependencyGraph(entries:string[],root=process.cwd(),read:(p:stri
  }
  return {nodes:[...nodes].sort(),edges:edges.sort((a,b)=>(a.from+a.to).localeCompare(b.from+b.to)),unknown:unknown.sort(),operations:[...new Set(operations)].sort()}
 }
-const forbiddenPresentation=/(?:^|\/)(?:auth|server|scripts|data|laboratory)(?:\/|$)|(?:Repository|repository|\/client\.|\/controller\.)|@supabase|node:/
+const forbiddenPresentation=/(?:^|\/)(?:auth|server|scripts|data|laboratory)(?:\/|$)|(?:Repository|\/client\.|\/controller\.)|@supabase|node:/i
 export function assertPresentation(graph:Graph){
  const bad=graph.edges.filter(e=>forbiddenPresentation.test(e.to)||e.external&&!['react','react/jsx-runtime','lucide-react'].includes(e.to))
  if(bad.length||graph.unknown.length||graph.operations?.length)throw Error('PRESENTATION_BOUNDARY: '+JSON.stringify({bad,unknown:graph.unknown,operations:graph.operations}))
 }
 export function assertStudio(graph:Graph){
- const bad=graph.edges.filter(e=>/(?:^|\/)(?:auth|server|scripts|laboratory)(?:\/|$)|(?:Repository|repository|\/client\.|\/controller\.)|@supabase|node:/.test(e.to))
+ const bad=graph.edges.filter(e=>/(?:^|\/)(?:auth|server|scripts|laboratory)(?:\/|$)|(?:Repository|\/client\.|\/controller\.)|@supabase|node:/i.test(e.to))
  if(bad.length||graph.unknown.length||graph.operations?.length)throw Error('STUDIO_BOUNDARY: '+JSON.stringify({bad,unknown:graph.unknown,operations:graph.operations}))
 }
 export type Impact={categories:string[];checks:string[];gates:string[];files:{path:string;category:string}[]}
 export function classifyImpact(paths:string[],root=process.cwd()):Impact{
  const checks=new Set<string>(['typescript']),gates=new Set<string>(),categories=new Set<string>(),files:Impact['files']=[]
- for(const path of paths){
+ for(const input of paths){
+  const path=relativeSource(input)??input,documentKind=relativeSource(input)?documentDependencyKind(path):undefined
   let category='unknown'
-  if(/\.test\.[cm]?[jt]sx?$/.test(path))category='tooling-and-tests'
+  if(!relativeSource(input))category='unknown'
+  else if(documentKind)category='pinned-pdf'
+  else if(/\.test\.[cm]?[jt]sx?$/.test(path))category='tooling-and-tests'
   else if(/^docs\/(?!sql\/)|^(?:AGENTS|agent|roadmap)\.md$/.test(path))category='documentation'
-  else if(/^server\/multipunto\/|^scripts\/(?:multipunto.*policy|package-multipunto)|^(?:public\/cp05|apps\/android\/assets\/brand)\//.test(path))category='pinned-pdf'
   else if(path==='src/auth/personal.css')category='global-visual'
   else if(/^docs\/sql\/|^src\/(?:auth|creator|.*Repository)|^server\//.test(path))category='security-or-domain'
   else if(path==='src/design-system/tokens.css'||path==='src/design-system/personalSurface.css'||path==='src/auth/personal.css')category='global-visual'
@@ -66,12 +71,21 @@ export function classifyImpact(paths:string[],root=process.cwd()):Impact{
   categories.add(category);files.push({path,category})
   if(['presentation','functional-ui','global-visual','studio'].includes(category)){checks.add('boundary-negative');checks.add('public-private-studio-builds');checks.add('chromium-webkit-parity-a11y')}
   if(category==='presentation'){
+   checks.add('affected-functional-regressions')
    const graph=dependencyGraph([path],root);try{assertPresentation(graph)}catch{checks.add('full-existing-controls-review');gates.add('CROSS_BOUNDARY_REVIEW')}
   }
   if(category==='global-visual'){checks.add('all-impacted-ui-review');gates.add('GLOBAL_VISUAL_REVIEW')}
   if(category==='functional-ui'){checks.add('navigation-draft-and-action-guards');checks.add('affected-functional-regressions')}
   if(category==='pdf-contract-laboratory'){checks.add('node-deno-byte-identity');checks.add('historical-hash-preservation');checks.add('studio-exclusion')}
-  if(category==='pinned-pdf'){checks.add('native-pdf-and-package-contracts');gates.add('PDF_POLICY_EDGE_RECOVERY_REVIEW')}
+  if(category==='pinned-pdf'){
+   checks.add('native-pdf-and-package-contracts');checks.add('historical-hash-preservation');gates.add('PDF_POLICY_EDGE_RECOVERY_REVIEW')
+   if(path.startsWith('docs/sql/')){checks.add('affected-server-isolation-revocation');gates.add('SERVER_SECURITY_REVIEW')}
+   if(/^(?:scripts\/|\.github\/)/.test(path)){checks.add('boundary-negative');checks.add('classifier-negative');checks.add('public-private-studio-builds');gates.add('TOOLING_REVIEW')}
+   if(path.startsWith('src/'))checks.add('affected-functional-regressions')
+   if(documentKind==='recovery'){checks.add('recovery-contract-review');gates.add('RECOVERY_REVIEW')}
+   if(documentKind==='policy'){checks.add('policy-version-and-pins-review');gates.add('PDF_POLICY_REVIEW')}
+   if(documentKind==='asset'){checks.add('asset-hash-and-byte-identity-review');gates.add('PDF_ASSET_REVIEW')}
+  }
   if(category==='security-or-domain'){checks.add('affected-server-isolation-revocation');gates.add('SERVER_SECURITY_REVIEW')}
   if(category==='unknown'){checks.add('full-existing-controls-review');gates.add('UNKNOWN_CHANGE_REVIEW')}
   if(category==='test-harness'){checks.add('synthetic-network-and-prod-exclusion');checks.add('affected-functional-regressions');gates.add('TEST_CONTRACT_REVIEW')}
