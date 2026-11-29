@@ -1,6 +1,7 @@
 import { defineConfig, normalizePath, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import {visualBoundaries} from './scripts/architecture/boundaries.ts'
+import {relativeModuleIds} from './scripts/architecture/moduleInventory.ts'
 import { fileURLToPath } from 'node:url'
 const root = normalizePath(fileURLToPath(new URL('.', import.meta.url)))
 export default defineConfig(({ mode }) => {
@@ -125,7 +126,7 @@ export default defineConfig(({ mode }) => {
             type: 'asset',
             fileName: '.vite/public-modules.json',
             source: JSON.stringify(
-              application.map((id) => id.slice(id.indexOf('/src/') + 1)),
+              relativeModuleIds(root, application),
               null,
               2
             )
