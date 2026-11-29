@@ -1,0 +1,72 @@
+name: BT-VISUAL-ARCHITECTURE-01 public WebKit validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/ci-fallback/BT-VISUAL-ARCHITECTURE-01-WEBKIT-PUBLIC/**'
+      - '.github/workflows/bt-visual-architecture-webkit-public.yml'
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      BT_VISUAL_BROWSER: webkit
+      BT_VISUAL_EVIDENCE: /tmp/bt-visual-webkit-public-evidence
+      BT_VISUAL_BASE: http://127.0.0.1:5205
+      BT_VISUAL_BASELINE: http://127.0.0.1:5204
+      BT_VISUAL_STUDIO: http://127.0.0.1:5205
+      NODE_PATH: /tmp/bt-visual-webkit-public-playwright/node_modules
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Exact integrated candidate and synthetic baseline, no hosted access
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$BT_VISUAL_EVIDENCE"
+          git init /tmp/bt-visual-webkit-public-candidate
+          git -C /tmp/bt-visual-webkit-public-candidate fetch --depth 1 https://github.com/Danielsanchezdesarrolador/biomotors-taller.git 1104b6166eb021ed1c2d920fd667550f951fa03d
+          git -C /tmp/bt-visual-webkit-public-candidate checkout --detach FETCH_HEAD
+          git init /tmp/bt-visual-webkit-public-baseline
+          git -C /tmp/bt-visual-webkit-public-baseline fetch --depth 1 https://github.com/Danielsanchezdesarrolador/biomotors-taller.git 758415f56a8799ecef56fab31098dff7706d5616
+          git -C /tmp/bt-visual-webkit-public-baseline checkout --detach FETCH_HEAD
+          python3 - <<'PY'
+          import pathlib,subprocess,json,hashlib,shutil,os
+          review=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'docs/ci-fallback/BT-VISUAL-ARCHITECTURE-01-WEBKIT-PUBLIC'
+          candidate=pathlib.Path('/tmp/bt-visual-webkit-public-candidate');baseline=pathlib.Path('/tmp/bt-visual-webkit-public-baseline');pins=json.loads((review/'pins.json').read_text())
+          def git(root,*args):return subprocess.check_output(['git',*args],cwd=root).decode().strip()
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          assert git(candidate,'rev-parse','HEAD')==pins['candidate']=='1104b6166eb021ed1c2d920fd667550f951fa03d'
+          assert git(candidate,'rev-parse','HEAD^{tree}')==pins['candidateTree']=='a38dc65718adf8964cf820699b28f29d0e7b9cad'
+          assert git(baseline,'rev-parse','HEAD')==pins['base']=='758415f56a8799ecef56fab31098dff7706d5616'
+          assert sha(review/'run-webkit.cjs')==pins['wrapperSHA256']
+          for path,expected in pins['sources'].items():
+            assert sha(candidate/path)==expected['sha256'];assert git(candidate,'rev-parse','HEAD:'+path)==expected['gitBlob']
+          for path,expected in pins['baselineScaffolding'].items():
+            source=review/'baseline-harness'/path;target=baseline/path;assert sha(source)==expected and not target.exists();target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+          assert git(candidate,'diff','HEAD','--')==git(baseline,'diff','HEAD','--')==''
+          pathlib.Path(os.environ['BT_VISUAL_EVIDENCE'],'pins-verified.json').write_text(json.dumps({'status':'PASS','candidate':pins['candidate'],'candidateTree':pins['candidateTree'],'base':pins['base'],'pinsSHA256':sha(review/'pins.json'),'publicValidationCommit':os.environ['GITHUB_SHA']},indent=2)+'\n')
+          PY
+      - name: Locked dependencies and native WebKit 2388 only
+        working-directory: /tmp/bt-visual-webkit-public-candidate
+        run: |
+          set -euo pipefail
+          npm ci
+          npm install --prefix /tmp/bt-visual-webkit-public-playwright --no-package-lock playwright@1.65.1
+          /tmp/bt-visual-webkit-public-playwright/node_modules/.bin/playwright install --with-deps webkit
+          ln -s /tmp/bt-visual-webkit-public-candidate/node_modules /tmp/bt-visual-webkit-public-baseline/node_modules
+      - name: Exact verifier - 24 geometry, 4 navigation, 3 guards, 1 Studio
+        run: node docs/ci-fallback/BT-VISUAL-ARCHITECTURE-01-WEBKIT-PUBLIC/run-webkit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bt-visual-architecture-webkit-public-evidence
+          path: /tmp/bt-visual-webkit-public-evidence/

@@ -1,0 +1,59 @@
+{
+  "candidate": "1104b6166eb021ed1c2d920fd667550f951fa03d",
+  "candidateTree": "a38dc65718adf8964cf820699b28f29d0e7b9cad",
+  "base": "758415f56a8799ecef56fab31098dff7706d5616",
+  "baselineScaffolding": {
+    "src/workshops/presentation/WorkshopHomeView.tsx": "d7e926ea05052c8eb27d6e04e36826348aadb37adeceb0d9c028fc98417c041a",
+    "src/workshops/presentation/contracts.ts": "4ef5bffe2594d1262f2614a4a5bb42a5e35f8dd1bcf8105f5d87ecfaa7e283aa",
+    "tests/harness/visual-parity.html": "e6af5127045787e4b4be2d46c3d625507b4a4057f9e46b4ee9fe11b3bc31a3fe",
+    "tests/harness/VisualParity.tsx": "fd50eb1c0bd1c86d9e581d9ad00aa4b4f20959fa2a24335c3669c9a59f39b4b2",
+    "tests/design-studio/fixtures.ts": "fb7bb358b1c20c64664bac4d5e6a31450cf9f01e1f1b4b5c2a3def83cf53ca6f"
+  },
+  "sources": {
+    "scripts/verify-visual-architecture.cjs": {
+      "sha256": "dae66ff380c90c6a55ffb54f65b0ac6bec2ea232560182df9eab5ef8e9080477",
+      "gitBlob": "a1534e7c169b4eb75c9104fab86dd236df9c59ec"
+    },
+    "scripts/multipunto-runtime.mjs": {
+      "sha256": "7ef54d632444245d212c9d84afee311c2603b7b777150a79bba10d68815cae12",
+      "gitBlob": "29a1ed6ec2d485724e5551b8d87b45fb20edd762"
+    },
+    "vite.harness.config.ts": {
+      "sha256": "3b4af0eec355822903728793211dc1601dfd9ab621f4350684cd165e81b9f4d3",
+      "gitBlob": "995188b8e7e68644a99396d6ee633f15015b952f"
+    },
+    "tests/harness/VisualParity.tsx": {
+      "sha256": "fd50eb1c0bd1c86d9e581d9ad00aa4b4f20959fa2a24335c3669c9a59f39b4b2",
+      "gitBlob": "154cddbd7c11135913136de00d842a3d6b629858"
+    },
+    "tests/harness/WorkshopVisualArchitecture.tsx": {
+      "sha256": "54491bc6b9a653f39030287ed019bc6267b4af7cc10c4fabe978f4c1c1927ba0",
+      "gitBlob": "5b9211f2c9abccb3beb453f46d24afa3a72a9874"
+    },
+    "tests/harness/DesignStudioEntry.tsx": {
+      "sha256": "503382837b94a3593e7983734b241454afe9bab606b944202922f6870fa956fc",
+      "gitBlob": "06ddf3c3838200127addd4abfed2b5ac47f3c6be"
+    },
+    "tests/design-studio/entry.tsx": {
+      "sha256": "1d5bfde703214f21e9ed00e23ff25303624f1125ef432b09a34acc1e3bdcf583",
+      "gitBlob": "18b8e31653ac6e0520693a2c3f3c2c83cf1abe15"
+    },
+    "tests/design-studio/fixtures.ts": {
+      "sha256": "fb7bb358b1c20c64664bac4d5e6a31450cf9f01e1f1b4b5c2a3def83cf53ca6f",
+      "gitBlob": "54cee5ea00462e1ae444d75239468fe7f304c433"
+    },
+    "tests/architecture/fixture-provenance.json": {
+      "sha256": "b0f2622c37126292677f9e1fa5a8903477700e4fae716e2218c24d151fa524d3",
+      "gitBlob": "dcb1f7e44d130767b80877a23e07562c20fe386a"
+    },
+    "package.json": {
+      "sha256": "8d73fa110a1efdd2da55f6cbef4f248d53052266efcfbfe24620426accb84d1c",
+      "gitBlob": "c6880e7209d80f5ec4b60d7dd18468da0567c3ad"
+    },
+    "package-lock.json": {
+      "sha256": "965d0a42874b3ebf6d9bc21f3a8413ed855b9c94f91cefc768b262c5f2692230",
+      "gitBlob": "82dd4240293d61f494f2dfd55bc8b42c39335ad8"
+    }
+  },
+  "wrapperSHA256": "458d39e637beeff7752ecb3fc9e30b11c04e7019bb922f09ff80b18295fe9f74"
+}
