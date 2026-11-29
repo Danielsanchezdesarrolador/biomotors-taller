@@ -1,3 +1,4 @@
+import {renderHeader,capturedLogo} from '../branding/headerRenderer'
 import {meteredDocument} from '../commercial/meteredDocument'
 /** Backend candidate only. Caller supplies an authenticated SDK and a trusted SDK.
  * No SDK construction, endpoint, secret lookup, bucket creation or deployed worker.
@@ -52,7 +53,7 @@ export function issuancePortsCandidate(
         const reservation=completed.data as Reservation
         if(reservation.completed?.workshop_id!==wid||reservation.completed.quote_id!==quoteId)
           throw Error('INVALID_TENANT')
-        await restoreRevisionCandidate(userClient,trustedClient,{approved:true},wid,reservation.completed.id)
+        await readAuthorizedRevisionCandidate(userClient,trustedClient,{approved:true},wid,reservation.completed.id)
         return reservation
       }
       const recovery = await trustedClient.rpc('bt_cp05_issue_status', {
@@ -74,7 +75,7 @@ export function issuancePortsCandidate(
     render: async (snapshot) => {
       gate()
       let workshopLogo: Uint8Array | undefined
-      const path = snapshot.workshop.logoPath
+      const path = snapshot.workshop.branding?null:snapshot.workshop.logoPath
       if (path) {
         if (snapshot.workshop.id !== wid || !new RegExp('^'+wid+'/[a-f0-9-]{36}\\.png$').test(path)) throw Error('INVALID_BRANDING_PATH')
         const result = await userClient.storage.from('bt-workshop-branding').download(path)
@@ -107,7 +108,8 @@ export function issuancePortsCandidate(
         if (![37,80,68,70,45].every((n,i)=>templatePdf![i]===n))
           throw Error('INVALID_PRIVATE_TEMPLATE')
       }
-      return quotePdf(snapshot, {...(typeof assets==='function'?await assets():assets),workshopLogo,templatePdf})
+      const pdf=await quotePdf(snapshot, {...(typeof assets==='function'?await assets():assets),workshopLogo,templatePdf})
+      return snapshot.workshop.branding?renderHeader(pdf,snapshot.workshop.branding,wid,'quote',ref=>capturedLogo(trustedClient,ref)):pdf
     },
     archive: (path, bytes) => {
       gate()

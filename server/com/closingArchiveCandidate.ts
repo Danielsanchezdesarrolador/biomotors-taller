@@ -1,3 +1,4 @@
+import type {HeaderEnvelope} from '../../src/documents/brandingContracts'
 /**
  * BT-COM-01A: server-only, undeloyed immutable closing archive candidate.
  *
@@ -52,6 +53,7 @@ export type ClosingArchiveManifest = {
   documents: [ArchivePdf, ArchivePdf, ArchivePdf]
 }
 export type VerifiedClosingSnapshot = {
+  branding?: HeaderEnvelope
   quote: Quote
   revision: Revision
   evidence: FlowEvidence

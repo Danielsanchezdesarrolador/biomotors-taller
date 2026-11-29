@@ -1,3 +1,5 @@
+import {closingDocumentPdf as brandedClosingPdf} from '../branding/closingRenderer'
+import {renderHeader,capturedLogo,headerCapture} from '../branding/headerRenderer'
 import {originalArchiveZip,archiveZipManifest} from '../../src/expedientes/originalZip'
 import {CommercialFailure} from '../../src/plans/commercialErrors'
 import {meteredDocument} from '../commercial/meteredDocument'
@@ -36,7 +38,11 @@ export function finalArchivePorts(user:SupabaseClient,trusted:SupabaseClient,ass
    authenticate,
    load:async()=>source,
    originalPdf:async path=>read('cp05-quote-documents',path),
-   render:async(packet,kind)=>closingDocumentPdf(packet,kind,await assets()),
+   render:async(packet,kind)=>{
+    const capture=source.branding?await headerCapture(source.branding,request.workshopId,'execution',request.deliveryId):null
+    const pdf=await (capture?brandedClosingPdf:closingDocumentPdf)(capture?{...packet,workshop:{id:request.workshopId,name:capture.profile.name}}:packet,kind,await assets())
+    return source.branding?renderHeader(pdf,source.branding,request.workshopId,'execution',ref=>capturedLogo(trusted,ref),request.deliveryId):pdf
+   },
    putIfAbsent:async(path,bytes)=>{
     const bucket=trusted.storage.from('bt-closing-documents')
     const put=await bucket.upload(path,bytes,{contentType:'application/pdf',upsert:false})

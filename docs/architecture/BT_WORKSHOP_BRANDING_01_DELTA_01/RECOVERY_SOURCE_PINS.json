@@ -1,0 +1,11 @@
+{
+  "procedure": "DTK-PROCEDURE-REUSE-01",
+  "operationalSHA256": "747fe4af2bb8cb083ab35e4e4f26abeaec52affd7b7da27797bbbea9eb59af6d",
+  "priorCandidateSHA256": "65fd9ece4ce8a0f69b7999292926921b66669d9431335632e836b61583b83892",
+  "deltaSHA256": "c7ca01bc421ae25f4e44c9178032feaa8f79444206f35bada98a6ad6bece6321",
+  "shimBlob": "3ecc05eb0b14b45abcdd916aed1acb82684f5af8",
+  "versionedMultipuntoBlob": "e4e1e47b243b8069e695ce00dbee1531b1cb2826",
+  "historicalMultipuntoBlob": "0d06e6aee548fa06b038bf2f37273d0f92584149",
+  "privateOnly": true,
+  "installed": false
+}

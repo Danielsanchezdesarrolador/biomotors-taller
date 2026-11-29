@@ -1,0 +1,41 @@
+# Inventario incremental
+
+Base `dba1e293d5c5bea4ff905e2245b051ff52480eba`. Hashes/estado Git exactos: CANDIDATO.json externo y MANIFEST.sha256 de entrega.
+
+- `.github/workflows/bt-workshop-branding.yml`
+- `AGENTS.md`
+- `agent.md`
+- `docs/architecture/BT_WORKSHOP_BRANDING_01_DELTA_01/INFORME.md`
+- `docs/architecture/BT_WORKSHOP_BRANDING_01_DELTA_01/INSTALACION_Y_ROLLBACK.md`
+- `docs/architecture/BT_WORKSHOP_BRANDING_01_DELTA_01/INVENTARIO.md`
+- `docs/architecture/BT_WORKSHOP_BRANDING_01_DELTA_01/RECOVERY_SOURCE_PINS.json`
+- `docs/architecture/BT_WORKSHOP_BRANDING_01_DELTA_01/TOOLKIT_PROPUESTA.md`
+- `docs/architecture/BT_WORKSHOP_BRANDING_01_DELTA_01/VALIDACION.md`
+- `docs/checkpoints/CHECKPOINT_BT_WORKSHOP_BRANDING_01_DELTA_01_20261129.md`
+- `docs/sql/BT_WORKSHOP_BRANDING_01_DELTA_01_CORE_CANDIDATE.sql`
+- `docs/sql/BT_WORKSHOP_BRANDING_01_DELTA_01_DOCUMENTS_CANDIDATE.sql`
+- `docs/sql/BT_WORKSHOP_BRANDING_01_DELTA_01_POLICY_CANDIDATE.sql`
+- `docs/sql/BT_WORKSHOP_BRANDING_01_DELTA_01_SESSION_CANDIDATE.sql`
+- `roadmap.md`
+- `scripts/backup/sec07_branding_recovery.py`
+- `scripts/backup/sec07_multipunto_branding_recovery.py`
+- `scripts/backup/test_branding_delta_recovery.py`
+- `scripts/branding-document-policy.mjs`
+- `scripts/package-branding-delta.mjs`
+- `scripts/verify-branding-delta-package.mjs`
+- `scripts/verify-branding-delta-runtime.mjs`
+- `scripts/verify-branding-delta-visual.py`
+- `scripts/verify-workshop-branding-delta.sh`
+- `server/branding/closingRenderer.ts`
+- `server/branding/headerPolicy.json`
+- `server/branding/headerRenderer.ts`
+- `server/branding/multipuntoRenderer.ts`
+- `server/branding/supabase.ts`
+- `server/com/closingArchiveCandidate.ts`
+- `server/com/finalArchivePorts.ts`
+- `server/cp05/supabasePortsCandidate.ts`
+- `server/multipunto/service.ts`
+- `src/cp05/contracts.ts`
+- `src/documents/brandingContracts.ts`
+- `tests/branding/deltaIntegration.ts`
+- `tests/branding/deltaNative.ts`

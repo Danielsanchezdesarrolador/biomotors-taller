@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['server/branding/**','src/workshops/branding/**','src/workshops/logo*','src/workshops/presentation/WorkshopLogoView.tsx','docs/sql/BT_WORKSHOP_BRANDING_01_CANDIDATE.sql','scripts/*workshop-branding*','scripts/backup/*branding*','tests/branding/**','.github/workflows/bt-workshop-branding.yml']
+    paths: ['server/branding/**','server/cp05/**','server/com/finalArchive*','server/multipunto/**','src/documents/brandingContracts.ts','src/workshops/branding/**','src/workshops/logo*','src/workshops/presentation/WorkshopLogoView.tsx','docs/sql/BT_WORKSHOP_BRANDING_01*.sql','scripts/*workshop-branding*','scripts/*branding-delta*','scripts/branding-document-policy.mjs','scripts/backup/*branding*','tests/branding/**','.github/workflows/bt-workshop-branding.yml']
 permissions:
   contents: read
 jobs:
@@ -42,3 +42,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'branding-${{ matrix.browser }}', path: /tmp/bt-branding-evidence}
+
+  delta-document-routes:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {runtime: [node, deno]}
+    env:
+      BT_BRANDING_DELTA_RUNTIME: ${{ matrix.runtime }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - run: npm ci --ignore-scripts
+      - uses: denoland/setup-deno@v2
+        with: {deno-version: v2.9.6}
+      - run: docker pull supabase/postgres:17.6.1.136
+      - run: bash scripts/verify-workshop-branding-delta.sh
+      - run: node scripts/verify-branding-delta-runtime.mjs
+      - run: python scripts/backup/test_branding_delta_recovery.py
+      - run: node scripts/package-branding-delta.mjs /tmp/bt-branding-delta-a && node scripts/package-branding-delta.mjs /tmp/bt-branding-delta-b && cmp /tmp/bt-branding-delta-a/MANIFEST.json /tmp/bt-branding-delta-b/MANIFEST.json
+      - run: deno check /tmp/bt-branding-delta-a/documents/ready/supabase/functions/bt-cp05-documents/index.js /tmp/bt-branding-delta-a/documents/ready/supabase/functions/bt-final-archive/index.js /tmp/bt-branding-delta-a/multipunto/supabase/functions/bt-multipunto-documents/index.js /tmp/bt-branding-delta-a/branding/supabase/functions/bt-workshop-branding/index.js
+      - run: npm run typecheck
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'branding-delta-document-routes-${{ matrix.runtime }}', path: /tmp/bt-branding-delta-evidence}
