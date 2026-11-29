@@ -1,0 +1,10 @@
+{
+  "originalSHA256": "747fe4af2bb8cb083ab35e4e4f26abeaec52affd7b7da27797bbbea9eb59af6d",
+  "originalGitBlob": "039a3e905d2303ed1d829e3b182367a908c3f6f1",
+  "candidateSHA256": "65fd9ece4ce8a0f69b7999292926921b66669d9431335632e836b61583b83892",
+  "storageCandidateBlob": "83bbfb5b5da5be51ca1105a87d8ece993d020625",
+  "brandingRecoveryBlob": "484e8f07dd9b5c335ac86b25a8b92c4f36793304",
+  "unchangedMultipuntoRecoveryBlob": "0d06e6aee548fa06b038bf2f37273d0f92584149",
+  "installed": false,
+  "originalRecoveryReconstruction": "Exact documented one-pin MP-V2-3 delta; resulting SHA matches mandatory checkpoint 747fe4af..."
+}

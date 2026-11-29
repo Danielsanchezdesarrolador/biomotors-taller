@@ -1,0 +1,44 @@
+name: BT-WORKSHOP-BRANDING-01 focused candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['server/branding/**','src/workshops/branding/**','src/workshops/logo*','src/workshops/presentation/WorkshopLogoView.tsx','docs/sql/BT_WORKSHOP_BRANDING_01_CANDIDATE.sql','scripts/*workshop-branding*','scripts/backup/*branding*','tests/branding/**','.github/workflows/bt-workshop-branding.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - run: npm ci --ignore-scripts
+      - uses: denoland/setup-deno@v2
+        with: {deno-version: v2.9.6}
+      - run: npm run typecheck && npx --no-install vitest run src/workshops/logo.test.ts src/workshops/branding/branding.test.ts src/workshops/branding/impact.test.ts src/workshops/branding/imageBounds.test.ts
+      - run: docker pull postgres:17 && bash scripts/verify-workshop-branding-sql.sh
+      - run: node scripts/verify-workshop-branding-runtime.mjs
+      - run: node scripts/package-workshop-branding.mjs /tmp/bt-branding-package-a && node scripts/package-workshop-branding.mjs /tmp/bt-branding-package-b && cmp /tmp/bt-branding-package-a/MANIFEST.json /tmp/bt-branding-package-b/MANIFEST.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: branding-contract, path: /tmp/bt-branding-evidence}
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {browser: [chromium, webkit]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - run: npm ci --ignore-scripts && npm install --prefix /tmp/bt-pw --no-save playwright@1.65.1 && /tmp/bt-pw/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          mkdir -p /tmp/bt-branding-evidence
+          node --input-type=module -e "import m from '@pdf-lib/upng';import fs from 'node:fs';const p=m.encode?m:m.default;fs.writeFileSync('/tmp/bt-branding-evidence/logo-input.png',new Uint8Array(p.encode([new Uint8Array([0,90,255,255,255,255,255,255]).buffer],2,1,0)))"
+          VITE_BT_WORKSHOP_BRANDING_ENABLED=true npm run dev:harness -- --port 5216 --strictPort >/tmp/branding-harness.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:5216/workshop-branding.html >/dev/null && break; sleep 1; done
+          NODE_PATH=/tmp/bt-pw/node_modules BT_BROWSER=${{ matrix.browser }} node scripts/verify-workshop-branding-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'branding-${{ matrix.browser }}', path: /tmp/bt-branding-evidence}

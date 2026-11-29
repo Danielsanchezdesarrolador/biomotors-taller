@@ -59,6 +59,8 @@ export function classifyImpact(paths:string[],root=process.cwd()):Impact{
   else if(/\.test\.[cm]?[jt]sx?$/.test(path))category='tooling-and-tests'
   else if(/^docs\/(?!sql\/)|^(?:AGENTS|agent|roadmap)\.md$/.test(path))category='documentation'
   else if(path==='src/auth/personal.css')category='global-visual'
+  else if(path==='src/workshops/branding/repository.ts')category='security-or-domain'
+  else if(path==='src/workshops/branding/useWorkshopLogo.ts'||path==='src/workshops/logo.ts'||path==='src/workshops/WorkshopSettings.tsx')category='functional-ui'
   else if(/^docs\/sql\/|^src\/(?:auth|creator|.*Repository)|^server\//.test(path))category='security-or-domain'
   else if(path==='src/design-system/tokens.css'||path==='src/design-system/personalSurface.css'||path==='src/auth/personal.css')category='global-visual'
   else if(/^src\/design-system\/|^src\/layout\/shell\/(?:AppShellView|contracts)\.|^src\/workshops\/presentation\//.test(path))category='presentation'
@@ -68,6 +70,8 @@ export function classifyImpact(paths:string[],root=process.cwd()):Impact{
   else if(/^tests\/design-studio\/|^tests\/harness\/design-studio/.test(path))category='studio'
   else if(/^tests\/harness\//.test(path))category='test-harness'
   else if(/^scripts\/|^vite.*\.ts$|^\.github\/|^package(?:-lock)?\.json$|\.test\.[cm]?[jt]sx?$/.test(path))category='tooling-and-tests'
+  if(/^docs\/sql\/BT_WORKSHOP_BRANDING_01_/.test(path)){checks.add('recovery-contract-review');gates.add('RECOVERY_REVIEW')}
+  if(path.startsWith('server/branding/')){checks.add('affected-server-isolation-revocation');gates.add('SERVER_SECURITY_REVIEW')}
   categories.add(category);files.push({path,category})
   if(['presentation','functional-ui','global-visual','studio'].includes(category)){checks.add('boundary-negative');checks.add('public-private-studio-builds');checks.add('chromium-webkit-parity-a11y')}
   if(category==='presentation'){

@@ -22,7 +22,7 @@ def canonical(value):
     return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(',', ':')).encode('ascii')
 
 def inventory(value):
-    if not isinstance(value, dict) or value.get('version') not in (1, 2) or not re.fullmatch(UUID, value.get('workshopId', '')) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', value.get('recoverySetId', '')):
+    if not isinstance(value, dict) or value.get('version') not in (1, 2, 3) or not re.fullmatch(UUID, value.get('workshopId', '')) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', value.get('recoverySetId', '')):
         raise StorageRecoveryError('INVENTORY_INVALID')
     docs = value.get('documents')
     if not isinstance(docs, list) or not docs or len(docs) > 100000:
@@ -32,11 +32,15 @@ def inventory(value):
         bucket, path = d.get('bucket'), d.get('path')
         wid = value['workshopId']
         pattern = (re.escape(wid) + '/quotes/' + UUID + r'/r[1-9][0-9]*/[a-f0-9]{64}\.pdf') if bucket == 'cp05-quote-documents' else (re.escape(wid) + '/closings/' + UUID + '/' + UUID + '/' + UUID + r'/(report|handover)/[a-f0-9]{64}\.pdf') if bucket == 'bt-closing-documents' else None
-        if bucket == 'bt-inspection-documents' and value['version'] == 2:
+        if bucket == 'bt-inspection-documents' and value['version'] in (2, 3):
             pattern = re.escape(wid) + '/inspections/' + UUID + r'/r[1-9][0-9]*/' + UUID + r'/[a-f0-9]{64}\.pdf'
             if d.get('state') not in ('published', 'staged') or not re.fullmatch(UUID, d.get('orderId', '')) or not re.fullmatch(UUID, d.get('documentId', '')) or type(d.get('revision')) is not int or d['revision'] < 1:
                 raise StorageRecoveryError('INVENTORY_INVALID')
             if path != f"{wid}/inspections/{d['orderId']}/r{d['revision']}/{d['documentId']}/{d['sha256']}.pdf":
+                raise StorageRecoveryError('INVENTORY_INVALID')
+        if bucket == 'bt-workshop-branding' and value['version'] == 3:
+            pattern = re.escape(wid) + '/logos/' + UUID + r'\.png'
+            if not re.fullmatch(UUID, d.get('logoId', '')) or path != wid + '/logos/' + d['logoId'] + '.png' or d.get('state') not in ('confirmed', 'staged') or any(type(d.get(k)) is not int or not 1 <= d[k] <= 1024 for k in ('width', 'height')) or d.get('byteLength', 2097153) > 2097152:
                 raise StorageRecoveryError('INVENTORY_INVALID')
         if not pattern or not isinstance(path, str) or not re.fullmatch(pattern, path) or (bucket, path) in seen or not re.fullmatch(r'[a-f0-9]{64}', d.get('sha256', '')) or type(d.get('byteLength')) is not int or not 12 <= d['byteLength'] <= MAX_BYTES:
             raise StorageRecoveryError('INVENTORY_INVALID')
@@ -44,7 +48,9 @@ def inventory(value):
     return value
 
 def checked_bytes(doc, data):
-    if not isinstance(data, bytes) or len(data) != doc['byteLength'] or not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:] or hashlib.sha256(data).hexdigest() != doc['sha256']:
+    is_logo = doc.get('bucket') == 'bt-workshop-branding'
+    valid_content = (data.startswith(b'\x89PNG\r\n\x1a\n') and len(data) >= 33 and int.from_bytes(data[16:20], 'big') == doc.get('width') and int.from_bytes(data[20:24], 'big') == doc.get('height')) if is_logo and isinstance(data, bytes) else (isinstance(data, bytes) and data.startswith(b'%PDF-') and b'%%EOF' in data[-2048:])
+    if not isinstance(data, bytes) or len(data) != doc['byteLength'] or not valid_content or hashlib.sha256(data).hexdigest() != doc['sha256']:
         raise StorageRecoveryError('OBJECT_INTEGRITY_FAILED')
     return data
 

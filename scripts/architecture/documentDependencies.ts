@@ -3,6 +3,12 @@
 import {relativeSource} from './paths.ts'
 export type DocumentDependencyKind='renderer'|'projection'|'template'|'policy'|'asset'|'package'|'recovery'
 export const DOCUMENT_DEPENDENCIES:readonly {path:string;kind:DocumentDependencyKind}[]=[
+ {path:'server/branding/documents.ts',kind:'renderer'},
+ {path:'server/branding/image.ts',kind:'projection'},
+ {path:'server/branding/pngCodec.ts',kind:'projection'},
+ {path:'scripts/package-workshop-branding.mjs',kind:'package'},
+ {path:'docs/sql/BT_WORKSHOP_BRANDING_01_CANDIDATE.sql',kind:'policy'},
+ {path:'docs/sql/BT_WORKSHOP_BRANDING_01_ROLLBACK_CANDIDATE.sql',kind:'policy'},
  {path:'server/multipunto/renderer.ts',kind:'renderer'},
  {path:'server/multipunto/pdfLayout.ts',kind:'renderer'},
  {path:'server/multipunto/rendererV1.ts',kind:'renderer'},
@@ -40,4 +46,6 @@ export function documentDependencyKind(input:string):DocumentDependencyKind|unde
  if(/^(?:public\/cp05|apps\/android\/assets\/brand)\//.test(path))return 'asset'
  if(/^scripts\/package-multipunto|^docs\/sql\/BT_MULTIPUNTO_|^\.github\/workflows\/.*multipunto/.test(path))return 'package'
  if(/^server\/multipunto\//.test(path))return 'renderer'
+ if(/^server\/branding\//.test(path))return 'projection'
+ if(/^docs\/sql\/BT_WORKSHOP_BRANDING_01_/.test(path))return 'policy'
 }

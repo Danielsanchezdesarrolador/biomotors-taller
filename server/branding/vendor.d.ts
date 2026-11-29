@@ -1,0 +1,1 @@
+declare module '@pdf-lib/upng' {const UPNG:{decode:(b:ArrayBuffer)=>unknown;toRGBA8:(x:unknown)=>ArrayBuffer[];encode:(frames:ArrayBuffer[],w:number,h:number,colors:number)=>ArrayBuffer};export default UPNG}
