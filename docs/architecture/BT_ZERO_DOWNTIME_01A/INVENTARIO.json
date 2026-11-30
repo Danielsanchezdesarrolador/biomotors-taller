@@ -1,0 +1,336 @@
+{
+  "base": "911f6fe073b5d1bae4add5b7385e624ce515644e",
+  "files": [
+    {
+      "path": "docs/architecture/BT_STAGING_LAB_01/PLAN.md",
+      "blob": "f59b96d215b818e6fbe093fcb564696af199f12e",
+      "sha256": "867dff35f3d1a9182e7cf32349b2e8cbfc2c4fa6f5fc27b9f9fed3aa4c9a6abe"
+    },
+    {
+      "path": "docs/architecture/BT_ZERO_DOWNTIME_01/PLAN.md",
+      "blob": "43adfc1004d41bad2d3173c5fb69a3cf24c7ffbf",
+      "sha256": "dd770f36bd8f8cb522dab3280fec2f69ac77f3cefcb47e8ac993371af18c8344"
+    },
+    {
+      "path": "scripts/backup/cloud_backup.py",
+      "blob": "7688df1ce04027905a637e8ff5183e6c12aa2170",
+      "sha256": "b37d3ea7df54990330e64403dae4c1f7c1f15415fea78ccf31616c78c10fa791"
+    },
+    {
+      "path": "scripts/backup/drive_destination.py",
+      "blob": "0853494f21d7c4a8e54d0ab6c57f863bc31b88e0",
+      "sha256": "010f05da939d2a375577a24b405b413c91a127dab3ccfae98c3ec4ecc079e265"
+    },
+    {
+      "path": "scripts/backup/drive_errors.py",
+      "blob": "ceb333591beec2b57cafee9d3f04db1cc46c94ad",
+      "sha256": "247b7803591e8e9e1b25da07e2ed1f66ab325331827e63ad7f7428e6bc6debec"
+    },
+    {
+      "path": "scripts/backup/final_archive_inventory.sql",
+      "blob": "27f543767544620da6577ebafeb170c06dfad4a7",
+      "sha256": "848ffbfc797d9fd20f968e4ef36090ae262318de9bd7f874af314f04fbe65af7"
+    },
+    {
+      "path": "scripts/backup/final_archive_storage.py",
+      "blob": "83bbfb5b5da5be51ca1105a87d8ece993d020625",
+      "sha256": "42c52bd5d18bb01daf86f42ea69748baa3d0e42154dd58f2a63e4c661cc09514"
+    },
+    {
+      "path": "scripts/backup/github_actions_export.py",
+      "blob": "fda771b85447f756b790bbc9da16a297595f08b9",
+      "sha256": "6d65eaaa8eda933a94421244c895afc1ed2c9aca07c383940c6d98fdc4aabc57"
+    },
+    {
+      "path": "scripts/backup/postgres_config.py",
+      "blob": "2b0ccdc51fde140107a533b7bc65345093c6aebf",
+      "sha256": "0fcbf8cfe5537d41126bb7230b63c5f6933246212fe917c63e0350d02900a529"
+    },
+    {
+      "path": "scripts/backup/postgres_preflight.py",
+      "blob": "ae456b5f55fc05ecf7905ef9a0598323390b2506",
+      "sha256": "b82ce6c3f13591bdf580dde6cf1c7aee5dc78830b08df96c0438b00364088347"
+    },
+    {
+      "path": "scripts/backup/provision_drive_folder.py",
+      "blob": "addea90242fa84016a8fe76a4d5d7914b7f2b7cd",
+      "sha256": "03ddeb22c182a5e2aadee8866c877fb45ab777eafe7b938df5ad5e8c79507478"
+    },
+    {
+      "path": "scripts/backup/readonly_drive_probe.py",
+      "blob": "8cf96a67908c34cb3307026782ba7d90cff51b02",
+      "sha256": "7caac83bd9b37c8a41ddf6de8fb2ae3487d711504c2021b16abe58ef2ab8a6a5"
+    },
+    {
+      "path": "scripts/backup/readonly_pooler_diagnostic.py",
+      "blob": "1ea7089f87d593e8e90478f42b630ecc1fbec4b2",
+      "sha256": "28da2c20bb2acf58abe20b8d50f3577808fa34ba6204f01d7727a8dd3d7716d4"
+    },
+    {
+      "path": "scripts/backup/restore_isolated.py",
+      "blob": "46c50a4c488a11fd38a56c6f434815db031efcdc",
+      "sha256": "8dbb2561e997da6390678690d25864f29f33f38387e3129e5ebfd575966f5bf5"
+    },
+    {
+      "path": "scripts/backup/run_with_bindings.py",
+      "blob": "e32ec2a2e2a6f9702820f919cbb54785b4279041",
+      "sha256": "b7604fb59fa1836f7edf80101d6f57992ccfdcc60c88757a220878708d12e9bc"
+    },
+    {
+      "path": "scripts/backup/sec07_branding_recovery.py",
+      "blob": "3ecc05eb0b14b45abcdd916aed1acb82684f5af8",
+      "sha256": "fe0ff2bb3f591f29ee53ca068ed9cd761b23b166b2f9f782137722ac5f1c80bf"
+    },
+    {
+      "path": "scripts/backup/sec07_corporate_branding_recovery.py",
+      "blob": "0bb71951094bfdcb6175dbfd10f948419fa22ccd",
+      "sha256": "da82df5a18fe43f60ecf16e8e22b430709aeb26c0bc80a6c203720100cd74898"
+    },
+    {
+      "path": "scripts/backup/sec07_multipunto_branding_recovery.py",
+      "blob": "e4e1e47b243b8069e695ce00dbee1531b1cb2826",
+      "sha256": "9a8bb512fb08bd044297f13c5369c47a644c21d74d39494d7730f956776bf246"
+    },
+    {
+      "path": "scripts/backup/sec07_multipunto_corporate_recovery.py",
+      "blob": "3eded83b3b22f19160643f9998f73f70a4646cd4",
+      "sha256": "480d390058dd8d291d37be3ce29883e4c41bdbf0e2024672a6ee2e2b4f9f70a2"
+    },
+    {
+      "path": "scripts/backup/sec07_multipunto_recovery.py",
+      "blob": "0d06e6aee548fa06b038bf2f37273d0f92584149",
+      "sha256": "0b7ad99280c675b982557658ddc6613bbf7f4468699e929ac526d38b4ccdd8ee"
+    },
+    {
+      "path": "scripts/backup/test_branding_delta_recovery.py",
+      "blob": "5312bdc8a308608d6696fb0e833746c39640212c",
+      "sha256": "2511c9f6b726b11a3bd00740506eb7be27a4b87d3aa23c88494fe78c8fde4d05"
+    },
+    {
+      "path": "scripts/backup/test_branding_recovery.py",
+      "blob": "6980f530eb8621b282434da8bf213cfa151554e2",
+      "sha256": "38daefe1b909cce4ef083cd003f515ef3ffb1e3e517637c00bb65ecc3a5455ae"
+    },
+    {
+      "path": "scripts/backup/test_cloud_backup.py",
+      "blob": "931a79750f78c5c0f09aedb46f25bbf08dece37f",
+      "sha256": "3991b00e252cfcf69b94f033e9f09c4ce2a3e12984da7eb31ce1f9f3701a46b1"
+    },
+    {
+      "path": "scripts/backup/test_corporate_recovery.py",
+      "blob": "5641528b99d43600d8ce7ace7bd2467033371086",
+      "sha256": "9928a6714d7e97e9c5698f9a8460a9fc95f8138ff9b2c8f5d76ef8dfe505911a"
+    },
+    {
+      "path": "scripts/backup/test_drive_destination.py",
+      "blob": "bed1d5eb1077b86f1c5522301b6c3e6016c2722a",
+      "sha256": "203bd0f097c1be429ee659df38b541b76427543a01611dd963ce97a6df76d16e"
+    },
+    {
+      "path": "scripts/backup/test_drive_errors.py",
+      "blob": "cf409e63f1e00db009c1f881ee2763340e5f9761",
+      "sha256": "c05aee61b31b9e88720578fd55d5b6b36b92435e5a8c1a3bbbeee78d29c0b77d"
+    },
+    {
+      "path": "scripts/backup/test_final_archive_storage.py",
+      "blob": "8430ae942caf1fb7301dc3e889fcc6d1c5d3e4a9",
+      "sha256": "90149f161b6c2e95716baa84d2e7b6c62ec4f4fd9694d7860ddd9d3fc798b90c"
+    },
+    {
+      "path": "scripts/backup/test_github_actions_export.py",
+      "blob": "432c404d1df005fb3233632bd5593ffcf208be69",
+      "sha256": "cf48a93ef0b58b85bea4dc9560c2dacc6531731aa35f9e3a1857f4ffc5658d8f"
+    },
+    {
+      "path": "scripts/backup/test_multipunto_recovery.py",
+      "blob": "e11dac11c5c09936b0272a80caacddc5d9608fe6",
+      "sha256": "b6921f9806ea417f35f40c3c4e567c3385cdd6f097c558ab3d7fd5ffbb7e1ba5"
+    },
+    {
+      "path": "scripts/backup/test_postgres_config.py",
+      "blob": "789e6afeeb36189cf28f5ca806fb8ab19b823753",
+      "sha256": "5b4ca1b43b48f6c7a866affa2e75f8afc7d7f4da158d5009d0947fadf00c3172"
+    },
+    {
+      "path": "scripts/backup/test_postgres_preflight.py",
+      "blob": "884f6da097eea2faedb6d1bfb108c6cc6889c775",
+      "sha256": "ef018881456966049b5fc27eaef0974efa0b42599d19016b86c5e09a8ddcf274"
+    },
+    {
+      "path": "scripts/backup/test_provision_drive_folder.py",
+      "blob": "9ea9e0031b353206d504359170cff44bf607d952",
+      "sha256": "ebaf39f1883f9a0a0e1a8434ac40b60d50f829b060f6ff767208e7b8607368dc"
+    },
+    {
+      "path": "scripts/backup/test_readonly_pooler_diagnostic.py",
+      "blob": "4688dcc0e8c226aa40fdefd516e50dd08e2e7b89",
+      "sha256": "ace96c842347dda705792c179bf766d170704696282e39e1b7803fe83cf6bb3a"
+    },
+    {
+      "path": "scripts/backup/verify_cloud_restore.py",
+      "blob": "7ce2f4a41f7fb80a1a449d77ffa41f7c605ea6aa",
+      "sha256": "dbe8dd95133063460852112717a069f839f0d22140e370f2066d43b4efff8602"
+    },
+    {
+      "path": "scripts/backup/verify_restore.sql",
+      "blob": "4e5c73fe2b44403ae786c2700bcaf05f11b172ab",
+      "sha256": "e842d5632c4092d683e948ab713d3a050124d537462f9d788dc14c7f0c8bce69"
+    },
+    {
+      "path": "server/branding/corporate/capture.ts",
+      "blob": "f7379ad6d3ef1c04c57ddbbc6d160f553a8a2e28",
+      "sha256": "5719909b13682da28a8ed7a72a2883bdd82308cd9f2a1d0a5c3e84279916d5cb"
+    },
+    {
+      "path": "server/branding/corporate/chrome.ts",
+      "blob": "532747f1739f3a4fa0d647a0f13432c39b19620e",
+      "sha256": "4dc101c3a16a73d00edf1830f3a666c105ec6a0d578d7d10874ea01c56167a3c"
+    },
+    {
+      "path": "server/branding/corporate/closing.ts",
+      "blob": "53eb9e367d9dbe5ea52c76d63edb31f05b6bda97",
+      "sha256": "922c33bc611f266abe4858015f791b384f53109e648a93cfc23d851ae260c51c"
+    },
+    {
+      "path": "server/branding/corporate/dispatch.ts",
+      "blob": "572d446d640d01f503bdf4cd2e49a3bf506d0891",
+      "sha256": "e4dfab140ca444d7c7d84413b8dd94c70edf1c25c424d885e2b06a9c8ce6c2fc"
+    },
+    {
+      "path": "server/branding/corporate/isotype.json",
+      "blob": "baea1e5abc898da9271d592aa85a318c7a6420f1",
+      "sha256": "bc0b529517b7622186721b1959d590a69e31fa94e611b918c801e78ec4cf7f34"
+    },
+    {
+      "path": "server/branding/corporate/multipunto.ts",
+      "blob": "26de002faaa46cf48887294fbbdae83f0b7dc307",
+      "sha256": "a78a9a1c81387159dc6d11cfd30e18ba3afd9c4182d26761ef5f9767369ad248"
+    },
+    {
+      "path": "server/branding/corporate/multipuntoLayout.ts",
+      "blob": "2d0795593fda4f5d74b5b8cd39bd25ca1ef82f62",
+      "sha256": "5774a5d2e960618bb431a8cfa695c7f7fde62b4d353904a8377023e56a370b91"
+    },
+    {
+      "path": "server/branding/corporate/policy.json",
+      "blob": "ab4f42d62ff8204563bddde29bc6c527eb46518e",
+      "sha256": "a499248e6082ee2310739094b5f2dd76f468936d6c729bfd3ff5d17ec4ce0860"
+    },
+    {
+      "path": "server/branding/corporate/quote.ts",
+      "blob": "cdf038f2a00fbd0d35cbc0a438be3d531f156282",
+      "sha256": "9d03dd728c6cb2194684be47b16b042089e0687a3b1eebeb1e1d22dc60fa05a7"
+    },
+    {
+      "path": "server/com/closingArchiveCandidate.ts",
+      "blob": "9d1b6ab5b0e64c7e1289b2b0626fcadeab7f2d39",
+      "sha256": "5bbac6257fbbb12d2a19f79bcf947fadd122e799b0d1790d7b05258bbec06df1"
+    },
+    {
+      "path": "server/com/closingDeliveryStateCandidate.ts",
+      "blob": "4982ef586ac969ef11286fd70f46c7a412ef1e38",
+      "sha256": "2c2852a39a3088a84cc680f508827676fcb552940a43d386d91d5f4d4782a494"
+    },
+    {
+      "path": "server/com/closingMailReviewCandidate.ts",
+      "blob": "3c2cd1255b242657df33b590e76356bc1b6c669f",
+      "sha256": "001b4469497170f4e1915794bbb90a76cbf8c687b5fc7b3197756e90f779b4cd"
+    },
+    {
+      "path": "server/com/finalArchiveEntry.ts",
+      "blob": "f88939cf907626a87f8ef87cdff6330d42f10566",
+      "sha256": "30df97fa17e8274455fa118e654c1795b77c5f40c6e60975d76c813149edab28"
+    },
+    {
+      "path": "server/com/finalArchiveHandler.ts",
+      "blob": "27c8f94f84b60cb7c2024ed87187d76213d37c9a",
+      "sha256": "56d398ca6b6e4d402522c4c2738a189fb6c80a1f38500ad492ae212a9c36fa4b"
+    },
+    {
+      "path": "server/com/finalArchivePorts.ts",
+      "blob": "ab69f035e28452327140fc54a542993af9bc61d8",
+      "sha256": "c8f2574b89687ca37adad73a62ea6be817262980227ef637a791da6d47787201"
+    },
+    {
+      "path": "server/cp05/archiveCandidate.ts",
+      "blob": "148f10f9c8e1b035fc69b2da2f6c80c6f896f531",
+      "sha256": "b894776ca0497fc6258f921003506a4e31dd9309c0011d48381ce9bf379613ab"
+    },
+    {
+      "path": "server/cp05/deliveryCandidate.ts",
+      "blob": "1c03155150c62107ffa63f8d60ebc44b6c09d41f",
+      "sha256": "e87c560535315859b5edd0ac1002fc16fdc6f03c99341cac8a6969bcfdf68619"
+    },
+    {
+      "path": "server/cp05/documentHandlerCandidate.ts",
+      "blob": "7d8c27501f305ebc92e7fc24b27396c0d5d61833",
+      "sha256": "9d05fd6e731ae15bec32f3cfe929c30a12dd0fe9ce0d4491a28fb7d06be6118d"
+    },
+    {
+      "path": "server/cp05/edgeEntryCandidate.ts",
+      "blob": "3bf91815810c09e9047b3ac90a40a3c51b00fe80",
+      "sha256": "525810316795e16b7674c24f8242cf8417f84a3254597184fae4c25b1cd77f51"
+    },
+    {
+      "path": "server/cp05/issuanceCandidate.ts",
+      "blob": "ad4edec9f18c3d8a6540a8341735e525260d8411",
+      "sha256": "5d20e70aef45dc3c1681d635e43dcf204b4c947dcb3aeb4555b1b7ca72b45980"
+    },
+    {
+      "path": "server/cp05/mailPortsCandidate.ts",
+      "blob": "54b9134232ea08b251cb25dde0d11b1685a446f9",
+      "sha256": "5a59cab4801249734cf18a4ad81675a4f488a9fffb7d39c6e450c46308be31bc"
+    },
+    {
+      "path": "server/cp05/resendProviderCandidate.ts",
+      "blob": "f24919b970ad58d08e85c03ef6a71028f51c825c",
+      "sha256": "f1a8963fd708b4d11cb13e99ae1b2f523cbbf17bc9e30cae70c907b992dedd78"
+    },
+    {
+      "path": "server/cp05/supabasePortsCandidate.ts",
+      "blob": "c11afbb480ea2618c396f17f4e0854f18959d424",
+      "sha256": "7e580c0e25b7a27683b0f84c30cdeab888f9fff6ef462367a9d0389ea85cd0d3"
+    },
+    {
+      "path": "server/multipunto/edgeEntryCandidate.ts",
+      "blob": "cd340ee1d69f8fa60d977036f11f229e170316be",
+      "sha256": "a719aa9e1bbee8db002aae87502ac07c29072a792bf335d5f0ef0ffc7a54f929"
+    },
+    {
+      "path": "server/multipunto/handler.ts",
+      "blob": "c9fad8c3960916e01ff8ba9b29404628797c9287",
+      "sha256": "61c4333442dff8e28053b79d43045b500883cc0c05e7202deb4de1b97c52ca24"
+    },
+    {
+      "path": "server/multipunto/pdfLayout.ts",
+      "blob": "f9a645e7fc220a9df8c852011ef188afaef7bcfb",
+      "sha256": "f33676b9427f90abd64ba9dea06d4613decfe75d0601b923b0277abff142c406"
+    },
+    {
+      "path": "server/multipunto/protocol.ts",
+      "blob": "3fcee3a99c9d50a2ea737bd89a0319ed5e108a14",
+      "sha256": "6da2c59483ba63c8df1f1b2e063a097f0d18fe40f3650ca7f379bc1f25efbdff"
+    },
+    {
+      "path": "server/multipunto/renderer.ts",
+      "blob": "428c180aff37df4cf2716b34283ce7d38f7e4f3d",
+      "sha256": "62afb535a2a346c05221184a5fbb3c559eb523a059052b6b3b33da7cceccfe74"
+    },
+    {
+      "path": "server/multipunto/rendererV1.ts",
+      "blob": "351cc291239c833ebd9597964903225f338155eb",
+      "sha256": "f2f9b01d6ee65e76560170964ae5d730ee1804bd4815907db665fb6eac2b535a"
+    },
+    {
+      "path": "server/multipunto/service.ts",
+      "blob": "10bc9715f960efc7fa707a17bd56126ab7e4efc6",
+      "sha256": "41438bcab80911a735f2258342ed73e1574a5b6a3f102737736281fadb4540be"
+    },
+    {
+      "path": "server/multipunto/snapshot.ts",
+      "blob": "5598f2c7d41cce1e2e7fb6684fe1c9ff75affa67",
+      "sha256": "d5dc6b162c08cdafd961580a01c1d36759b60df53d2db2769bb328ce30d9c864"
+    }
+  ],
+  "hostedQueried": false
+}

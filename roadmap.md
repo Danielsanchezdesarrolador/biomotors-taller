@@ -3251,3 +3251,6 @@ No se inició BT-AUTH-01B, BT-CP02-D ni backend.
 
 ## MP-PDF-COMPACT-01 · 30/11/2026
 Candidato aislado MP6/BT-MP-COMPACT-1: resumen1A4 y expediente inmutable completo, endpoint3/cohorteOFF, recuperación19tablas. Ver docs/architecture/MP_PDF_COMPACT_01/INFORME.md e INSTALACION_Y_ROLLBACK.md. Históricos y otros tres Corporate preservados. Reutilización D/E,clasificador,DTK-ERR-056; ningún cambio alojado. WebKit2388BLOCKED_ENVIRONMENT; INSTALL_READY=false. ANTIPATRONES: no actualizar política insertada para acomodar fuentes; reproducir en laboratorio sintético nuevo. No afirmar equivalencia de respuestas completas cuando la reserva idempotente sólo conserva identidad.
+
+## BT-ZERO-DOWNTIME-01A · 30/11/2026
+ZD-A: inventario y contrato mínimo documentados; ver docs/architecture/BT_ZERO_DOWNTIME_01A/DIAGNOSTICO_Y_CONTRATO.md. SLO propuestos antes del futuro ensayo. No continuidad alojada acreditada; INSTALL_READY=false. MP compacto es candidato independiente. Reutilización y ANTIPATRONES consultados; ningún cambio productivo.
