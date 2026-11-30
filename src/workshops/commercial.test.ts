@@ -9,9 +9,21 @@ import {operationProgress} from '../guided/operations'
 import {confirmedStage} from '../guided/progress'
 const id=(n:number)=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),wid=id(1),uid=id(2)
 const assets={font:new Uint8Array(readFileSync('public/cp05/DejaVuSans.ttf')),logo:new Uint8Array(readFileSync('assets/brand/generated/icon-192.png')),light:new Uint8Array(readFileSync('apps/android/assets/brand/logo-horizontal.png')),dark:new Uint8Array(readFileSync('apps/android/assets/brand/logo-horizontal-dark.png'))}
-function fixture(){let plan='basic',deny=false;const calls:string[]=[];const quote={id:id(3),workshop_id:wid,customer_id:id(4),vehicle_id:id(5),order_id:id(6),number:1,version:1,issued_revision:0,updated_at:'2026-11-26T12:00:00Z',status:'draft'}
+function fixture(preview:'off'|'denied'|'malformed'='off'){let plan='basic',deny=false;const calls:string[]=[];const quote={id:id(3),workshop_id:wid,customer_id:id(4),vehicle_id:id(5),order_id:id(6),number:1,version:1,issued_revision:0,updated_at:'2026-11-26T12:00:00Z',status:'draft'}
  const rows:Record<string,Record<string,unknown>>={quotes:quote,customers:{id:id(4),workshop_id:wid,full_name:'Cliente sintético',email:null,mobile_e164:null},vehicles:{id:id(5),workshop_id:wid,customer_id:id(4),make:'Marca sintética',model:'Modelo sintético',plate:'QA1234'},work_orders:{id:id(6),workshop_id:wid,vehicle_id:id(5),complaint:'Prueba sintética',opened_at:'2026-11-26T12:00:00Z',intake_odometer:120000},workshops:{id:wid,name:'Taller sintético'}}
- const user={auth:{getUser:async()=>({data:{user:{id:uid,email_confirmed_at:'confirmed'}},error:null})},rpc:vi.fn(async(name:string,args:Record<string,unknown>)=>{calls.push(name);if(deny||args.p_workshop_id!==wid)return {data:null,error:{code:'42501'}};return {data:name==='bt_plan04_profile'?{workshopId:wid,email:'',phone:'',address:''}:name==='bt_commercial_status'?{workshopId:wid,plan,inspectionEnabled:plan!=='basic'}:{workshop_id:wid,resource_id:args.p_resource_id,request_id:args.p_request_id,actor_id:uid,state:'reserved'},error:null}}),from:(table:string)=>{const filters:Record<string,unknown>={};const result=()=>({data:table==='inspection_findings'?[]:Object.entries(filters).every(([k,v])=>rows[table]?.[k]===v)?rows[table]:null,error:null});const q={select:()=>q,eq:(k:string,v:unknown)=>{filters[k]=v;return q},single:async()=>result(),maybeSingle:async()=>result(),then:(resolve:(v:unknown)=>unknown)=>Promise.resolve(result()).then(resolve)};return q}} as unknown as SupabaseClient
+ const user={auth:{getUser:async()=>({data:{user:{id:uid,email_confirmed_at:'confirmed'}},error:null})},rpc:vi.fn(async(name:string,args:Record<string,unknown>)=>{calls.push(name);
+  if(!['bt_plan04_profile','bt_commercial_status','bt_commercial_reserve','bt_corporate_quote_preview'].includes(name))throw Error('Unexpected user RPC '+name)
+  if(deny||args.p_workshop_id!==wid)return {data:null,error:{code:'42501'}}
+  if(name==='bt_corporate_quote_preview'){
+   expect(Object.keys(args).sort()).toEqual(['p_quote_id','p_workshop_id']);expect(args.p_quote_id).toBe(quote.id)
+   if(preview==='denied')return {data:null,error:{code:'42501'}}
+   if(preview==='malformed')return {data:{canonical:'{}',hash:'0'.repeat(64)},error:null}
+   return {data:null,error:null} // Server-confirmed Corporate OFF; not a reservation or a capability grant.
+  }
+  if(name==='bt_plan04_profile')return {data:{workshopId:wid,email:'',phone:'',address:''},error:null}
+  if(name==='bt_commercial_status')return {data:{workshopId:wid,plan,inspectionEnabled:plan!=='basic'},error:null}
+  return {data:{workshop_id:wid,resource_id:args.p_resource_id,request_id:args.p_request_id,actor_id:uid,state:'reserved'},error:null}
+ }),from:(table:string)=>{const filters:Record<string,unknown>={};const result=()=>({data:table==='inspection_findings'?[]:Object.entries(filters).every(([k,v])=>rows[table]?.[k]===v)?rows[table]:null,error:null});const q={select:()=>q,eq:(k:string,v:unknown)=>{filters[k]=v;return q},single:async()=>result(),maybeSingle:async()=>result(),then:(resolve:(v:unknown)=>unknown)=>Promise.resolve(result()).then(resolve)};return q}} as unknown as SupabaseClient
  let committed='';const trusted={rpc:vi.fn(async(name:string,args:Record<string,unknown>)=>{if(name==='bt_commercial_cached')return {data:committed,error:null};if(name!=='bt_commercial_finish')throw Error('Unexpected trusted RPC');if(args.p_success)committed||=String(args.p_bytes).slice(2);return {data:{state:'confirmed',request_id:args.p_request_id},error:null}})} as unknown as SupabaseClient
  return {user,trusted,calls,setPlan:(p:string)=>{plan=p},deny:()=>{deny=true}}
 }
@@ -26,7 +38,7 @@ it('restricted draft bytes contain the full watermark and never expose a clean f
  const characters=new Map<string,string>();for(const stream of streams.filter(s=>s.includes('begincmap')))for(const match of stream.matchAll(/<([0-9a-f]{4})>\s*<([0-9a-f]{4})>/gi))characters.set(match[1].toUpperCase(),String.fromCharCode(parseInt(match[2],16)))
  const extracted=streams.filter(s=>s.includes(' Tj')).flatMap(stream=>Array.from(stream.matchAll(/<([0-9a-f]+)>\s*Tj/gi),m=>m[1].match(/.{4}/g)!.map(code=>characters.get(code.toUpperCase())??'').join(''))).join('\n')
  for(const text of ['BORRADOR','NO VÁLIDO COMO COTIZACIÓN','DOCUMENTO NO EMITIDO'])expect(extracted).toContain(text)
- expect(f.calls).toEqual(['bt_commercial_status','bt_plan04_profile']);const denied=await handler(request({...body,action:'final'}));expect(denied.status).toBe(403);expect(denied.headers.get('content-type')).not.toBe('application/pdf');expect(new TextDecoder().decode(await denied.arrayBuffer()).startsWith('%PDF-')).toBe(false)
+ expect(f.calls).toEqual(['bt_commercial_status','bt_plan04_profile','bt_corporate_quote_preview']);expect(f.trusted.rpc).not.toHaveBeenCalled();const denied=await handler(request({...body,action:'final'}));expect(denied.status).toBe(403);expect(denied.headers.get('content-type')).not.toBe('application/pdf');expect(new TextDecoder().decode(await denied.arrayBuffer()).startsWith('%PDF-')).toBe(false)
 })
 it('Basic multipunto and foreign document scope return no PDF bytes',async()=>{
  const f=fixture(),handler=commercialDocumentHandler({user:()=>f.user,trusted:()=>f.trusted,assets:async()=>assets},'https://app.invalid')
@@ -58,4 +70,14 @@ it('completed retry reads identical private cached bytes without rendering or co
 it('Basic operation progress excludes the unavailable inspection milestone without marking it inspected',()=>{
  const e={order:true,inspection:false,inspectionRequired:false,issued:true,approval:true,execution:true,handover:true,archive:true}
  expect(operationProgress(e)).toBe(100);expect(operationProgress({...e,inspectionRequired:true})).toBe(85)
+})
+
+it.each(['denied','malformed'] as const)('draft preview %s returns no PDF and never falls back to clean or unvalidated bytes',async preview=>{
+ const f=fixture(preview),handler=commercialDocumentHandler({user:()=>f.user,trusted:()=>f.trusted,assets:async()=>assets},'https://app.invalid')
+ const response=await handler(request({...body,final:true,watermark:false}));expect(response.status).toBe(403)
+ expect(response.headers.get('content-type')).not.toBe('application/pdf');expect(new TextDecoder().decode(await response.arrayBuffer()).startsWith('%PDF-')).toBe(false)
+ expect(f.calls).toEqual(['bt_commercial_status','bt_plan04_profile','bt_corporate_quote_preview']);expect(f.trusted.rpc).not.toHaveBeenCalled()
+})
+it('the HTTP fixture rejects unknown RPCs rather than returning a permissive reservation',async()=>{
+ const f=fixture();await expect(f.user.rpc('unexpected_capability',{p_workshop_id:wid})).rejects.toThrow('Unexpected user RPC')
 })

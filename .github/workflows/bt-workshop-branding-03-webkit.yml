@@ -1,0 +1,56 @@
+# Candidate manual workflow for official integration. Not pushed officially or executed in CI-FIX-01.
+# DTK-CI-FALLBACK-01: integrate/review and authorize the public destination first.
+name: BT-WORKSHOP-BRANDING-03-DELTA-01-WebKit
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - name: Verify exact candidate
+        env:
+          EXPECTED_SHA: ${{ inputs.candidate_sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm install --prefix /tmp/bt-browser --no-save --package-lock=false playwright@1.65.1
+      - run: /tmp/bt-browser/node_modules/.bin/playwright install --with-deps webkit
+      - name: Assert native WebKit revision
+        run: node -e "const b=require('/tmp/bt-browser/node_modules/playwright-core/browsers.json').browsers.find(x=>x.name==='webkit');if(b.revision!=='2388')throw Error('WEBKIT_REVISION_MISMATCH');console.log(JSON.stringify(b))"
+      - name: Build isolated Studio and stage synthetic originals
+        run: |
+          node_modules/.bin/vite build --config vite.studio.config.ts --outDir /tmp/bt-corporate-delta-studio
+          mkdir -p /tmp/bt-corporate-delta-evidence
+          cp tests/design-studio/assets/corporate/*.pdf /tmp/bt-corporate-delta-evidence/
+      - name: Record source and synthetic input hashes
+        run: sha256sum scripts/verify-corporate-delta-studio.cjs tests/design-studio/assets/corporate/*.pdf
+      - name: Execute only WebKit affected scenarios
+        env:
+          NODE_PATH: /tmp/bt-browser/node_modules
+          BT_VISUAL_BROWSER: webkit
+          BT_BRANDING_DELTA_EVIDENCE: /tmp/bt-corporate-delta-evidence
+        run: |
+          node_modules/.bin/vite preview --config vite.studio.config.ts --outDir /tmp/bt-corporate-delta-studio --host 127.0.0.1 --port 5264 > /tmp/bt-corporate-delta-evidence/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          node -e "(async()=>{for(let i=0;i<40;i++){try{if((await fetch('http://127.0.0.1:5264/design-studio.html')).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}throw Error('STUDIO_NOT_READY')})()"
+          node scripts/verify-corporate-delta-studio.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BT-WORKSHOP-BRANDING-03-DELTA-01-WebKit
+          path: /tmp/bt-corporate-delta-evidence
