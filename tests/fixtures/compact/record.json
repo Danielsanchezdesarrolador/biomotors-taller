@@ -1,0 +1,326 @@
+{
+  "items": [
+    {
+      "id": "general/neblina",
+      "name": "Luces de neblina",
+      "note": "",
+      "state": "ok",
+      "category": "general",
+      "findingId": "8ec0e8c6-b983-4592-aca5-e58301259f3c",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "general/bajas",
+      "name": "Luces bajas",
+      "note": "OBS-LARGA Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo. Detalle sintético completo.  FIN-OBS-LARGA",
+      "state": "attention",
+      "category": "general",
+      "findingId": "6c5e7140-8437-4cce-97be-8d879dbe3119",
+      "resolution": "pending"
+    },
+    {
+      "id": "general/intermitentes",
+      "name": "Luces intermitentes",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 2",
+      "state": "immediate",
+      "category": "general",
+      "findingId": "f150fc16-b1df-4e8b-8f47-cab24b2cdee9",
+      "resolution": "pending"
+    },
+    {
+      "id": "general/altas",
+      "name": "Luces altas",
+      "note": "",
+      "state": "unreviewed",
+      "category": "general",
+      "findingId": "4dfb1f8b-1355-442f-852b-726e0ae5e257",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "general/freno-luces",
+      "name": "Luces de freno",
+      "note": "",
+      "state": "ok",
+      "category": "general",
+      "findingId": "beccd9f4-d7ae-430d-9af9-34e949e4be00",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "general/reversa",
+      "name": "Luz de marcha atrás",
+      "note": "Atención sintética 5",
+      "state": "attention",
+      "category": "general",
+      "findingId": "e9641e13-c082-4292-ab65-da83d18629b4",
+      "resolution": "pending"
+    },
+    {
+      "id": "general/posicion",
+      "name": "Luces de posición",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 6",
+      "state": "immediate",
+      "category": "general",
+      "findingId": "d16e6e25-e9b5-40cf-beda-438e2cf53e95",
+      "resolution": "pending"
+    },
+    {
+      "id": "general/bocina",
+      "name": "Bocina",
+      "note": "",
+      "state": "unreviewed",
+      "category": "general",
+      "findingId": "dffd32de-5c84-4b4d-894f-5efe9016ac07",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "general/herramientas",
+      "name": "Kit de herramientas",
+      "note": "",
+      "state": "ok",
+      "category": "general",
+      "findingId": "ff54ed8a-aea8-457c-8974-1239e71f5851",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "general/extintor",
+      "name": "Extintor",
+      "note": "Atención sintética 9",
+      "state": "attention",
+      "category": "general",
+      "findingId": "7f1a850c-5e13-496a-9d2e-e8f74358c87c",
+      "resolution": "pending"
+    },
+    {
+      "id": "capo/liquido-frenos",
+      "name": "Líquido de frenos",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 10",
+      "state": "immediate",
+      "category": "capo",
+      "findingId": "cdef2b1f-40cb-4190-842e-da9cff0a2196",
+      "resolution": "pending"
+    },
+    {
+      "id": "capo/aceite-motor",
+      "name": "Nivel de aceite de motor",
+      "note": "",
+      "state": "unreviewed",
+      "category": "capo",
+      "findingId": "5a7c64a6-9f43-4f70-a4af-9944ac4e3790",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "capo/aceite-transmision",
+      "name": "Aceite de transmisión",
+      "note": "",
+      "state": "ok",
+      "category": "capo",
+      "findingId": "9747af37-7b9b-4884-96ba-4f60552f1fb5",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "capo/liquido-direccion",
+      "name": "Líquido de dirección",
+      "note": "Atención sintética 13",
+      "state": "attention",
+      "category": "capo",
+      "findingId": "5d40db52-26fd-43d2-9e77-3964ac9a0c2a",
+      "resolution": "pending"
+    },
+    {
+      "id": "capo/refrigerante",
+      "name": "Líquido refrigerante",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 14",
+      "state": "immediate",
+      "category": "capo",
+      "findingId": "d41857fc-b672-4f06-b9fb-e4cb176f8e6b",
+      "resolution": "pending"
+    },
+    {
+      "id": "capo/accesorios",
+      "name": "Correas de accesorios",
+      "note": "",
+      "state": "unreviewed",
+      "category": "capo",
+      "findingId": "c18c7ad8-fee0-4134-944d-8d1fb9831dd6",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "capo/distribucion",
+      "name": "Distribución",
+      "note": "",
+      "state": "ok",
+      "category": "capo",
+      "findingId": "bdc4c047-e6b8-45f9-af96-22157d678b1b",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "capo/embrague",
+      "name": "Funcionamiento del embrague",
+      "note": "Atención sintética 17",
+      "state": "attention",
+      "category": "capo",
+      "findingId": "82e0cf69-2848-4baf-b602-f437635ad77e",
+      "resolution": "pending"
+    },
+    {
+      "id": "bajo/bandejas",
+      "name": "Bandejas",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 18",
+      "state": "immediate",
+      "category": "bajo",
+      "findingId": "1900968f-691c-430a-8d33-1e550c7534b3",
+      "resolution": "pending"
+    },
+    {
+      "id": "bajo/bieletas",
+      "name": "Bieletas",
+      "note": "",
+      "state": "unreviewed",
+      "category": "bajo",
+      "findingId": "a7b98922-4d9e-4835-9994-0637c5329d6d",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "bajo/axiales",
+      "name": "Axiales y terminales",
+      "note": "",
+      "state": "ok",
+      "category": "bajo",
+      "findingId": "f155dde3-514d-4d1c-ade4-fd5571fb60df",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "bajo/amortiguadores",
+      "name": "Amortiguadores",
+      "note": "Atención sintética 21",
+      "state": "attention",
+      "category": "bajo",
+      "findingId": "2c382206-b911-43bc-a377-a114c7248eb5",
+      "resolution": "pending"
+    },
+    {
+      "id": "bajo/fuga-aceite",
+      "name": "Fugas de aceite",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 22",
+      "state": "immediate",
+      "category": "bajo",
+      "findingId": "1499503f-53ad-4bc1-819a-9785b9728791",
+      "resolution": "pending"
+    },
+    {
+      "id": "bajo/fuga-refrigerante",
+      "name": "Fugas de refrigerante",
+      "note": "",
+      "state": "unreviewed",
+      "category": "bajo",
+      "findingId": "7c000173-3579-4c89-80be-f25c95f9279f",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "bajo/homocineticas",
+      "name": "Homocinéticas",
+      "note": "",
+      "state": "ok",
+      "category": "bajo",
+      "findingId": "715ac331-a87c-4673-bda1-92687e2fffb7",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "bajo/cremallera",
+      "name": "Cremallera de dirección",
+      "note": "Atención sintética 25",
+      "state": "attention",
+      "category": "bajo",
+      "findingId": "b12a6853-af9e-4c11-adec-bdaed17d2364",
+      "resolution": "pending"
+    },
+    {
+      "id": "frenos/discos",
+      "name": "Discos de freno",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 26",
+      "state": "immediate",
+      "category": "frenos",
+      "findingId": "feb4d442-3c7d-4567-aeec-326168f96229",
+      "resolution": "pending"
+    },
+    {
+      "id": "frenos/tambores",
+      "name": "Tambores",
+      "note": "",
+      "state": "unreviewed",
+      "category": "frenos",
+      "findingId": "dfc7b713-b038-4b1a-be4e-83a6f28d44a1",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "frenos/estacionamiento",
+      "name": "Freno de estacionamiento",
+      "note": "",
+      "state": "ok",
+      "category": "frenos",
+      "findingId": "f579af2e-4f30-4532-b25a-7428e45622b7",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "frenos/pastillas",
+      "name": "Pastillas de freno",
+      "note": "Atención sintética 29",
+      "state": "attention",
+      "category": "frenos",
+      "findingId": "8a526b8d-6c40-431b-abd3-f07451fe86dc",
+      "resolution": "pending"
+    },
+    {
+      "id": "neumaticos/delanteras",
+      "name": "Ruedas delanteras",
+      "note": "PRIORIDAD INMEDIATA: Revisar elemento 30",
+      "state": "immediate",
+      "category": "neumaticos",
+      "findingId": "fe99cb6e-8eb4-45cb-8263-d2ac017d7532",
+      "resolution": "pending"
+    },
+    {
+      "id": "neumaticos/traseras",
+      "name": "Ruedas traseras",
+      "note": "",
+      "state": "unreviewed",
+      "category": "neumaticos",
+      "findingId": "178a0fe4-5784-45e4-b8e6-2e9a5c101fde",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "neumaticos/repuesto",
+      "name": "Rueda de repuesto",
+      "note": "",
+      "state": "ok",
+      "category": "neumaticos",
+      "findingId": "6e756e0e-dd47-4048-b93c-014bd6e464a2",
+      "resolution": "not_applicable"
+    },
+    {
+      "id": "neumaticos/presion",
+      "name": "Presión de neumáticos",
+      "note": "Atención sintética 33",
+      "state": "attention",
+      "category": "neumaticos",
+      "findingId": "23c76045-e572-487d-8db5-9e06dacead1b",
+      "resolution": "pending"
+    }
+  ],
+  "jobId": null,
+  "orderId": "98b4b0c2-8469-4cf0-a421-17291fc9532a",
+  "version": 1,
+  "policyId": "MP-V2-6-COMPACT",
+  "revision": 2,
+  "additional": [],
+  "capturedAt": "2026-11-30T16:05:56.148022+00:00",
+  "documentId": "f0a25550-0ad6-43bc-af19-ee722eb88bd9",
+  "policyHash": "db22ed7e05e3958a3a21aae7c547c9ce595b64a1864a389b22afd01f3296dc90",
+  "snapshotId": "46627a6c-8ad7-4d6d-a9ac-3ba488e6a031",
+  "sourceHash": "83524e1401ab6399849221c3b3063d8ce117d66c07c258721f09dbc3af56ff4c",
+  "workshopId": "dfb930d5-12e2-40b4-8ccd-50b834b2b93a",
+  "documentDate": "2026-11-30T16:05:57.8787+00:00",
+  "historyCount": 35,
+  "snapshotHash": "daa29c49aaad903576a139976bb2e9051c3c0569ac11c6e984c755ae7e79d1de",
+  "historyDigest": "3bc32becbc588cdeff7d61e0ad416297226814cd40e8ba992891943d4e9cbc44"
+}

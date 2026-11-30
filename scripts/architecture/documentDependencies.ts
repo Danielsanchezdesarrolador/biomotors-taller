@@ -3,6 +3,14 @@
 import {relativeSource} from './paths.ts'
 export type DocumentDependencyKind='renderer'|'projection'|'template'|'policy'|'asset'|'package'|'recovery'
 export const DOCUMENT_DEPENDENCIES:readonly {path:string;kind:DocumentDependencyKind}[]=[
+ {path:'server/multipunto/compact/layout.ts',kind:'template'},
+ {path:'server/multipunto/compact/renderer.ts',kind:'renderer'},
+ {path:'server/multipunto/compact/policy.json',kind:'policy'},
+ {path:'docs/sql/MP_PDF_COMPACT_01_CANDIDATE.sql',kind:'policy'},
+ {path:'docs/sql/MP_PDF_COMPACT_01_POLICY_CANDIDATE.sql',kind:'policy'},
+ {path:'scripts/compact-policy.mjs',kind:'policy'},
+ {path:'scripts/backup/sec07_multipunto_compact_recovery.py',kind:'recovery'},
+ {path:'scripts/backup/sec07_compact_branding_recovery.py',kind:'recovery'},
  {path:'server/branding/corporate/isotype.json',kind:'asset'},
  {path:'server/branding/corporate/chrome.ts',kind:'template'},
  {path:'server/branding/corporate/quote.ts',kind:'template'},

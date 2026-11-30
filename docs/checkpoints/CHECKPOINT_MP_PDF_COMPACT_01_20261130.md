@@ -1,0 +1,3 @@
+# CHECKPOINT MP-PDF-COMPACT-01
+
+Base911f6fe073b5d1bae4add5b7385e624ce515644e. MotorBT-MP-COMPACT-1/políticaMP-V2-6-COMPACT, endpoint3aditivo, captura/registroinmutable y rollbackcohorte, recuperación19tablas.9gruposPG/HTTPPASS;4PDF1A4;partial34sinrevisar1A4;5muestrasNode/Denoigualdad/repetibilidad;RGBestricto0;Chromiumescritorio/móvil/StudioPASS;TypeScript/build/postbuildRender/paquetedualPASS. WebKitBLOCKED_ENVIRONMENT,CIoficialpendiente. Ver INFORME e INSTALACION_Y_ROLLBACK, evidencias/manifiestos en entregaReview. No aceptaciónvisual,continuidadalojada,instalación ni producción. INSTALL_READY=false. ZD-A se entregaindependiente. Fuenteshistóricas y otros3diseñosintactos; ejecutorprivadofuera delárbolproducto.

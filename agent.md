@@ -2209,3 +2209,6 @@ En Windows se verificaron por ruta absoluta PostgreSQL 17.12 (cuatro utilitarios
 - **Antecedente del backup manual:** [BT-SEC-BACKUP-CONTINUIDAD](./docs/checkpoints/CHECKPOINT_BT_SEC_BACKUP_CONTINUIDAD_20261119.md).
 
 No mantener reglas divergentes: ante conflictos verificar evidencia, corregir fuentes y conservar los checkpoints históricos. No compartir ni subir a GitHub, chats o capturas datos privados, GPG private key, contraseñas, tokens ni dumps.
+
+## MP-PDF-COMPACT-01 · 30/11/2026
+Candidato aislado MP6/BT-MP-COMPACT-1: resumen1A4 y expediente inmutable completo, endpoint3/cohorteOFF, recuperación19tablas. Ver docs/architecture/MP_PDF_COMPACT_01/INFORME.md e INSTALACION_Y_ROLLBACK.md. Históricos y otros tres Corporate preservados. Reutilización D/E,clasificador,DTK-ERR-056; ningún cambio alojado. WebKit2388BLOCKED_ENVIRONMENT; INSTALL_READY=false. ANTIPATRONES: no actualizar política insertada para acomodar fuentes; reproducir en laboratorio sintético nuevo. No afirmar equivalencia de respuestas completas cuando la reserva idempotente sólo conserva identidad.

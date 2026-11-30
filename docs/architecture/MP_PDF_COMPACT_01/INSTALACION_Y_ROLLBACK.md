@@ -1,0 +1,14 @@
+# Secuencia propuesta — NO EJECUTADA
+
+1. Aprobar candidato exacto y UI/semántica del resumen/expediente. Ejecutar workflow focalizadoWebKit/CI tras autorización. Mantener Auto-DeployOFF.
+2. Preflight fresco de base, políticas1–5/C2, funciones privadas/ACL, trabajos y versiones Edge. Usar procedimientos históricos; inventario anterior no acredita drenaje. Comparar origen físico del ejecutor privado con SOURCE_PINS, no reemplazarlo si deriva. No respaldos reales en este bloque.
+3. Instalar primero capacidades de recuperación19tablas y lectores ampliados; validar pines y compatibilidad con18anteriores. SQL nuevo y política6 se coordinan transaccionalmente, sin cohor tes activas. El archivo01-policy.sql debe preceder02-contract.sql. Fuente esperada y lock_timeout bloquean drift/contención; no reintentar ciegamente ni relajar guardas.
+4. Publicar ambos bundles del paquete: V2 ampliado1–6 y V3 aditivo, verify_jwttrue y assets fijados. Ningún otro servicio necesita cambios. No retirar motores1–5. Acreditar que no quedan workersV2viejos incapaces de leer6 antes de cualquier cohorte.
+5. Preparar frontend nuevo con expediente accesible; conservar V2default. La eventual publicación/flag no está autorizada aquí. Seleccionar una cohorte sintética autorizada; record_ready/recovery_ready sólo después de comprobar capacidades reales. No confiar en el flagcliente para conceder plan.
+6. Activar únicamente taller canario después de gates previos y autorización posterior. Probarsinconsumoindebido, convivencia ySLO del contratoZD-A. No realizar pruebas productivas con cuota en este bloque.
+
+Si compatibilidad o propagación no pueden acreditarse, DETENER. Reutilizar ventana histórica con barrera administrativa externa y restitución ACL exacta sólo con autorización expresa de su cierre. Las nuevas RPC wrappers verificanEXECUTE de losRPC originales; record verifica bt_mp_read. No inventar otra barrera ni dejar una abertura durante swaps. No se declara cero downtime.
+
+Rollback conservador: desactivar enabled de la cohorte para nuevascapturas, mantener readers/motor6/política/snapshots/expediente y recuperación19. Los créditos ya6continúan recuperables y pueden terminar sin duplicación; las operaciones vigentes5continúan5. Restaurar UIcompatible sin esconder el expediente emitido. No DELETE de policy6, snapshots, créditos, documentos ni objetos. No sustituir binarios porN-1sinmotor6. Eliminar infraestructura/contratos nuevos sólo en otra decisión tras demostrar ausencia de referencias; no aplicar rollback destructivoSQL.
+
+Paquete reproducible: `node scripts/package-multipunto-compact.mjs /tmp/DESTINO_NUEVO` (directorio inexistente). ManifiestoSHA256; dos salidas independientes idénticas. Este comando genera, no despliega. Parche de recuperación privado sólo en entregaReview; nunca integrar su ejecutor en repositoriooficial.

@@ -3248,3 +3248,6 @@ No se inició BT-AUTH-01B, BT-CP02-D ni backend.
 - [ ] **Activación NO autorizada:** solicitar por separado permiso explícito para SQL/RLS, secreto nominativo y despliegue Edge, Resend verificado y correo de prueba propio, luego piloto limitado y monitoreo; pagos fuera de alcance. No instalar ni habilitar nada por un «continúa».
 
 [Checkpoint R2-A6-10](docs/checkpoints/CHECKPOINT_BT_AUTH_R2_A6_10_20261115.md) · [Matriz y puertas de activación](docs/BT_AUTH_R2_A6_10_SAFARI_GATE.md) · [Guía iPhone](docs/BT_AUTH_R2_A6_9_SAFARI_QA.md). **La siguiente acción depende de evidencia física y autorizaciones concretas, no de otra etapa artificial.**
+
+## MP-PDF-COMPACT-01 · 30/11/2026
+Candidato aislado MP6/BT-MP-COMPACT-1: resumen1A4 y expediente inmutable completo, endpoint3/cohorteOFF, recuperación19tablas. Ver docs/architecture/MP_PDF_COMPACT_01/INFORME.md e INSTALACION_Y_ROLLBACK.md. Históricos y otros tres Corporate preservados. Reutilización D/E,clasificador,DTK-ERR-056; ningún cambio alojado. WebKit2388BLOCKED_ENVIRONMENT; INSTALL_READY=false. ANTIPATRONES: no actualizar política insertada para acomodar fuentes; reproducir en laboratorio sintético nuevo. No afirmar equivalencia de respuestas completas cuando la reserva idempotente sólo conserva identidad.
