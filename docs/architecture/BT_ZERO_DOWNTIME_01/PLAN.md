@@ -25,3 +25,7 @@ Preferir despliegues compatibles sin interrupción planificada. Render estático
 No retirar permisos globalmente por rutina para un cambio compatible; no considerar un feature flag cliente una barrera de seguridad; no eliminar una versión que aún tiene operaciones pendientes; no prometer cero downtime sin ensayo; no sustituir recuperación por rollback de frontend. Aplicar BT-PROCEDURE-REUSE-01/DTK-PROCEDURE-REUSE-01 y registrar fallos observados con alternativa acreditada, distinguiendo hipótesis y evidencia.
 
 Sin implementación, migraciones, compras, cambios de infraestructura ni pruebas nuevas por este plan. No alterar el estado vigente de la intervención Corporate.
+
+## Aclaración del titular — laboratorio permanente post-piloto
+
+Los ensayos aislados mínimos ZD-A–D previos al piloto se mantienen; no requieren construir anticipadamente un entorno permanente de aceptación. La creación del laboratorio funcional persistente se difiere expresamente hasta la entrega y aceptación de Ignacio, como [BT-STAGING-LAB-01](../BT_STAGING_LAB_01/PLAN.md), antes de R3. Reutilizar sus contratos y ensayos sin duplicar DEVOPS. No contratar infraestructura por esta nota.
