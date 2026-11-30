@@ -1,0 +1,8 @@
+{
+  "inputSHA256": "c7ca01bc421ae25f4e44c9178032feaa8f79444206f35bada98a6ad6bece6321",
+  "candidateSHA256": "f32f99bffe7d8d6cd4f516a2f19fa4737d851793ba35b6a1fb860b9e9c9feb2c",
+  "corporateShimBlob": "0bb71951094bfdcb6175dbfd10f948419fa22ccd",
+  "corporateMultipuntoBlob": "3eded83b3b22f19160643f9998f73f70a4646cd4",
+  "privateOnly": true,
+  "installed": false
+}

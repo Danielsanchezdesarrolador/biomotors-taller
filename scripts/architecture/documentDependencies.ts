@@ -3,6 +3,21 @@
 import {relativeSource} from './paths.ts'
 export type DocumentDependencyKind='renderer'|'projection'|'template'|'policy'|'asset'|'package'|'recovery'
 export const DOCUMENT_DEPENDENCIES:readonly {path:string;kind:DocumentDependencyKind}[]=[
+ {path:'server/branding/corporate/chrome.ts',kind:'template'},
+ {path:'server/branding/corporate/quote.ts',kind:'template'},
+ {path:'server/branding/corporate/closing.ts',kind:'template'},
+ {path:'server/branding/corporate/multipuntoLayout.ts',kind:'template'},
+ {path:'server/branding/corporate/multipunto.ts',kind:'renderer'},
+ {path:'server/branding/corporate/capture.ts',kind:'projection'},
+ {path:'server/branding/corporate/dispatch.ts',kind:'renderer'},
+ {path:'server/branding/corporate/policy.json',kind:'policy'},
+ {path:'docs/sql/BT_WORKSHOP_BRANDING_03_POLICY_CANDIDATE.sql',kind:'policy'},
+ {path:'docs/sql/BT_WORKSHOP_BRANDING_03_CANDIDATE.sql',kind:'policy'},
+ {path:'scripts/corporate-policy.mjs',kind:'policy'},
+ {path:'scripts/corporate-sql.py',kind:'policy'},
+ {path:'scripts/package-corporate-branding.mjs',kind:'package'},
+ {path:'scripts/backup/sec07_corporate_branding_recovery.py',kind:'recovery'},
+ {path:'scripts/backup/sec07_multipunto_corporate_recovery.py',kind:'recovery'},
  {path:'server/branding/documents.ts',kind:'renderer'},
  {path:'server/branding/image.ts',kind:'projection'},
  {path:'server/branding/pngCodec.ts',kind:'projection'},

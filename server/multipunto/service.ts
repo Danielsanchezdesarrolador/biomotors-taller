@@ -1,3 +1,4 @@
+import {renderMultipunto as renderCorporateMultipunto} from '../branding/corporate/multipunto'
 import {renderMultipunto as renderBrandedMultipunto} from '../branding/multipuntoRenderer'
 import {capturedLogo} from '../branding/headerRenderer'
 import type {SupabaseClient} from '@supabase/supabase-js'
@@ -16,7 +17,7 @@ export function multipuntoService(user:SupabaseClient,trusted:SupabaseClient,ass
   if(j.state==='IN_PROGRESS')return j
   try{
   let work=await worker(j,'claim')
-  if(!work.artifact){const rendered=work.snapshot.policy.renderer==='BT-MP-HEADER-1'?await renderBrandedMultipunto(work,await assets(),ref=>capturedLogo(trusted,ref)):await renderMultipunto(work,await assets());work=await worker(j,'stage',{p_bytes:'\\x'+hex(rendered),p_hash:await sha(rendered)})}
+  if(!work.artifact){const rendered=work.snapshot.policy.renderer==='BT-MP-CORPORATE-2'?await renderCorporateMultipunto(work,await assets(),ref=>capturedLogo(trusted,ref)):work.snapshot.policy.renderer==='BT-MP-HEADER-1'?await renderBrandedMultipunto(work,await assets(),ref=>capturedLogo(trusted,ref)):await renderMultipunto(work,await assets());work=await worker(j,'stage',{p_bytes:'\\x'+hex(rendered),p_hash:await sha(rendered)})}
   const a=work.artifact;if(!a)throw new MPError('MP_INTEGRITY_ERROR')
   const canonical=unhex(a.bytes);if(canonical.length!==a.size||await sha(canonical)!==a.hash)throw new MPError('MP_INTEGRITY_ERROR')
   if(j.kind==='final'){

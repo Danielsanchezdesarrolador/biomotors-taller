@@ -2,7 +2,9 @@ import {CommercialFailure} from '../../src/plans/commercialErrors'
 import {hasCurrentProvisionalFindings} from '../../src/ordenes/cp04Autosave'
 import type {SupabaseClient} from '@supabase/supabase-js'
 import {meteredDocument,CommercialOperationNotCurrent} from './meteredDocument'
-import {quotePdf} from '../../src/cp05/pdf'
+import {renderQuoteVersion} from '../branding/corporate/dispatch'
+import {capturedLogo} from '../branding/headerRenderer'
+import type {HeaderEnvelope} from '../../src/documents/brandingContracts'
 import {quoteId,draftPayload,previewSnapshot,type Bundle,type Draft} from '../../src/cp05/contracts'
 import {multipuntoPdf,type MultipuntoPdfInput} from '../../src/ordenes/cp04InspectionPdf'
 export type CommercialDocumentDependencies={user:(authorization:string)=>SupabaseClient;trusted:()=>SupabaseClient;assets:()=>Promise<{font:Uint8Array;logo:Uint8Array;light:Uint8Array;dark:Uint8Array}>}
@@ -27,7 +29,11 @@ export function commercialDocumentHandler(deps:CommercialDocumentDependencies,or
    const draft=body.draft as Draft;draftPayload(draft)
    const profile=await user.rpc('bt_plan04_profile',{p_workshop_id:wid});if(profile.error||profile.data?.workshopId!==wid)throw Error('PROFILE_SCOPE_DENIED')
    const bundle={quote:q,source:{workshop:{...w.data,contactEmail:profile.data.email,phone:profile.data.phone,address:profile.data.address},customer:c,vehicle:v,order:o},items:[],revisions:[],deliveries:[],events:[]} as Bundle
-   bytes=await quotePdf(previewSnapshot(bundle,draft),await deps.assets(),true)
+   const snapshot=previewSnapshot(bundle,draft)
+   const capture=await user.rpc('bt_corporate_quote_preview',{p_workshop_id:wid,p_quote_id:q.id})
+   if(capture.error)throw Error('CORPORATE_PREVIEW_DENIED')
+   if(capture.data)snapshot.workshop.branding=capture.data as HeaderEnvelope
+   bytes=await renderQuoteVersion(snapshot,await deps.assets(),ref=>capturedLogo(trusted,ref),true)
   }else if(body.action==='multipunto'){
    const oid=quoteId(body.orderId),order=await get('work_orders',oid),vehicle=await get('vehicles',order.vehicle_id)
    const rows=await user.from('inspection_findings').select('*').eq('workshop_id',wid).eq('order_id',oid)

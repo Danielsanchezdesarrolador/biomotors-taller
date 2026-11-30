@@ -1,0 +1,12 @@
+{
+  "renderer": "BT-BRANDING-CORPORATE-2",
+  "templateContract": "BT-DOCUMENT-CONTRACT-1",
+  "templateVersion": "CorporatePremium/1",
+  "rendererSource": "b2b962e86bd73e18dba9f5a4f03baed173c0793cdc9ebf9718197c8d75163c9c",
+  "quoteSource": "9d03dd728c6cb2194684be47b16b042089e0687a3b1eebeb1e1d22dc60fa05a7",
+  "closingSource": "0e5adca24096ad0dcf5931566651eff97d1c272b9a2572d6ac7dc7cbe86bbfeb",
+  "layoutSource": "70380f452a602164f89118eccc60dce60939732afe1484b79ae3292de1082511",
+  "snapshotRendererSource": "a78a9a1c81387159dc6d11cfd30e18ba3afd9c4182d26761ef5f9767369ad248",
+  "validatorSource": "5719909b13682da28a8ed7a72a2883bdd82308cd9f2a1d0a5c3e84279916d5cb",
+  "dispatchSource": "e4dfab140ca444d7c7d84413b8dd94c70edf1c25c424d885e2b06a9c8ce6c2fc"
+}

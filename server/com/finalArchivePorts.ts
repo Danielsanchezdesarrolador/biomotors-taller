@@ -1,3 +1,5 @@
+import {isCorporate,corporateIdentity} from '../branding/corporate/capture'
+import {closingDocumentPdfCorporate} from '../branding/corporate/closing'
 import {closingDocumentPdf as brandedClosingPdf} from '../branding/closingRenderer'
 import {renderHeader,capturedLogo,headerCapture} from '../branding/headerRenderer'
 import {originalArchiveZip,archiveZipManifest} from '../../src/expedientes/originalZip'
@@ -39,6 +41,10 @@ export function finalArchivePorts(user:SupabaseClient,trusted:SupabaseClient,ass
    load:async()=>source,
    originalPdf:async path=>read('cp05-quote-documents',path),
    render:async(packet,kind)=>{
+    if(isCorporate(source.branding)){
+     const identity=await corporateIdentity(source.branding!,request.workshopId,'execution',ref=>capturedLogo(trusted,ref),request.deliveryId)
+     return closingDocumentPdfCorporate({...packet,workshop:{id:request.workshopId,name:identity.profile.name}},kind,{...await assets(),identity})
+    }
     const capture=source.branding?await headerCapture(source.branding,request.workshopId,'execution',request.deliveryId):null
     const pdf=await (capture?brandedClosingPdf:closingDocumentPdf)(capture?{...packet,workshop:{id:request.workshopId,name:capture.profile.name}}:packet,kind,await assets())
     return source.branding?renderHeader(pdf,source.branding,request.workshopId,'execution',ref=>capturedLogo(trusted,ref),request.deliveryId):pdf

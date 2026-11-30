@@ -1,11 +1,11 @@
-import {renderHeader,capturedLogo} from '../branding/headerRenderer'
+import {capturedLogo} from '../branding/headerRenderer'
 import {meteredDocument} from '../commercial/meteredDocument'
 /** Backend candidate only. Caller supplies an authenticated SDK and a trusted SDK.
  * No SDK construction, endpoint, secret lookup, bucket creation or deployed worker.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { quoteId, type Revision } from '../../src/cp05/contracts'
-import { quotePdf } from '../../src/cp05/pdf'
+import {renderQuoteVersion} from '../branding/corporate/dispatch'
 import { privateArchiveCandidate } from './archiveCandidate'
 import type { IssuePorts, Reservation } from './issuanceCandidate'
 export function issuancePortsCandidate(
@@ -108,8 +108,7 @@ export function issuancePortsCandidate(
         if (![37,80,68,70,45].every((n,i)=>templatePdf![i]===n))
           throw Error('INVALID_PRIVATE_TEMPLATE')
       }
-      const pdf=await quotePdf(snapshot, {...(typeof assets==='function'?await assets():assets),workshopLogo,templatePdf})
-      return snapshot.workshop.branding?renderHeader(pdf,snapshot.workshop.branding,wid,'quote',ref=>capturedLogo(trustedClient,ref)):pdf
+      return renderQuoteVersion(snapshot,{...(typeof assets==='function'?await assets():assets),workshopLogo,templatePdf},ref=>capturedLogo(trustedClient,ref))
     },
     archive: (path, bytes) => {
       gate()
