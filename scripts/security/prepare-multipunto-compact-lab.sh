@@ -2,7 +2,7 @@
 set -euo pipefail
 export BT_MPF_LAB=${BT_MPF_LAB:-bt-mpf-branding-delta-47001}
 if docker inspect "$BT_MPF_LAB" >/dev/null 2>&1; then echo "Refusing to replace an existing synthetic lab" >&2; exit 1; fi
-export BT_PLAN04BC_EVIDENCE_DIR=/tmp/bt-compact-evidence/current-setup
+export BT_PLAN04BC_EVIDENCE_DIR=${BT_PLAN04BC_EVIDENCE_DIR:-/tmp/bt-compact-evidence/current-setup}
 bash scripts/security/prepare-multipunto-final-lab.sh
 python - <<'PY'
 from pathlib import Path

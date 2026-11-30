@@ -2473,3 +2473,6 @@ Candidato aislado MP6/BT-MP-COMPACT-1: resumen1A4 y expediente inmutable complet
 
 ## BT-ZERO-DOWNTIME-01A · 30/11/2026
 ZD-A: inventario y contrato mínimo documentados; ver docs/architecture/BT_ZERO_DOWNTIME_01A/DIAGNOSTICO_Y_CONTRATO.md. SLO propuestos antes del futuro ensayo. No continuidad alojada acreditada; INSTALL_READY=false. MP compacto es candidato independiente. Reutilización y ANTIPATRONES consultados; ningún cambio productivo.
+
+## BT-ZERO-DOWNTIME-01B · laboratorio 30/11/2026
+Base integrada03278f8: Compacto exacto y ZD-A reconciliado.8grupos nuevos de coexistencia PASS; V2/V3, worker N-1 congelado, cohortes, recuperación/créditos5/6, revocación y rollback conservador. Gate únicamente de laboratorio, no descubrimiento productivo ni cero downtime. Ver docs/architecture/BT_ZERO_DOWNTIME_01B/INFORME.md. WebKit oficial2388PASS por job142010656383; artefacto403, digest reportado. CI completa se acredita sólo con recibo final, sin inferir PASS pendiente. Producto/SQL/Edge/flags/Render/locks/SEC07 intactos; INSTALL_READY=false. Reutilizar procedimientos exactos y evidencia anterior; no repetir nueve grupos Compacto.

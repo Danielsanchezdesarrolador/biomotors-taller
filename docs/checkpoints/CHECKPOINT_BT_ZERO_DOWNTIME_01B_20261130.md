@@ -1,0 +1,7 @@
+# CHECKPOINT BT-ZERO-DOWNTIME-01B
+
+Base oficial03278f8cd9791e1ae5d0640e3edf87f0b472dc09: Compacto exacto+seisdocsZD-A, producto intacto respecto9fa6e77. Pushfast-forwardautorizado; Auto-DeployOFFsegúnreciboDTorden142a59ac, noconsultaCodexRender. CIporrecibosadjuntos; WebKit2388job142010656383/run46464858144SUCCESS. Artifactdownload403, digestGitHubreportado, noauditoríalocaldelZIP.
+
+ZD-B local:8gruposnuevosPASS, matriz8combinaciones, N-1realcongelado/MP5yMP6, guardareadinessantescohorte,denegaciónoldworker503sinconsumo,recuperación/promocióncrédito5/6,sesióndurantestorageread,intercaladorollback+emisión,fuenteobsoleta409. Recuperaciónincrementalpura19tablas+nuevasreferencias5/6 yStorageenRAM4objetosSHA256. TypeScriptPASS. NuevegruposCompactoanterioresreutilizados,norepetidos. CuerposGATE4/ACL,políticasyfuentesproductointactos.
+
+Ver docs/architecture/BT_ZERO_DOWNTIME_01B/INFORME.md y evidence/coexistence-results.json. Gate sólo laboratorio; propagaciónalojada,retiradadeisolates,SLOZD-Dyclientesfísicosnoprobados. NoaceptaciónoficialniINSTALL_READY. NoSQL/Edge/Render/flags/locks/producción/SEC07/respaldosreales/gastos. DeltaZD-BsóloReviewDTK-ERR-056, no pushoficialdeeste código.
