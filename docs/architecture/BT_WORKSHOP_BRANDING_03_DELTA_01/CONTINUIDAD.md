@@ -1,0 +1,8 @@
+# D03 — continuidad corregida, sin inferencia de estado alojado actual
+
+1. **Cierre histórico de instalación branding01:** recibo privado ab90752f35707b8fabbd3a9e62ff04eb435ee2da, BT-WORKSHOP-BRANDING-01-INSTALL-CIERRE. En ese momento enabled/recovery_ready/documents_enabled eran false; servicio listo pero activación posterior todavía pendiente. Ese recibo explica exclusivamente ese instante.
+2. **Estado posterior reportado por Dirección Técnica:** enabled=true, recovery_ready=true, documents_enabled=true; Branding frontend LIVE; logos privados almacenados y versionados; Auto-Deploy OFF. Se incorpora la confirmación expresa D03 del titular del30/11/2026. No se reemplaza por el recibo anterior ni se exige volver a demostrarlo para preparar este delta.
+3. **Estado alojado actual verificado independientemente durante DELTA-01:** NO CONSULTADO. No se ha ejecutado preflight alojado ni lectura de flags/objetos actuales desde este trabajo. El reporte posterior no equivale a una certificación API de vigencia al instante de instalar. Cualquier intervención futura necesita su preflight independiente y autorización correspondientes.
+4. **Nuevo selector Corporate del candidato:** corporate_enabled=false es el default del SQL candidato pendiente de instalación, distinto de los tres gates de branding01 ya reportados activos. No afirma que esa columna exista alojada ni cambia/restablece un flag real. No instalar de nuevo branding01, no desactivarlo ni reactivar servicios para este delta.
+
+La entrega anterior y sus recibos históricos permanecen intactos. Esta corrección documental distingue la secuencia temporal; no modifica producción ni expone inventario de logos o datos de talleres.

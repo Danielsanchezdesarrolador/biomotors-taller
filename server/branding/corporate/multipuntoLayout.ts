@@ -1,4 +1,4 @@
-import {corporateHeader,corporateFooter,type CorporateIdentity} from './chrome'
+import {corporateHeader,corporateFooter,embedCorporateIsotype,type CorporateIdentity} from './chrome'
 /** Approved CP04 drawing instructions, extracted without changing summary geometry.
  * Shared by new server-authorized draft/final jobs. Legacy renderer stays frozen. */
 import {PDFDocument,rgb,degrees,StandardFonts,pushGraphicsState,popGraphicsState,setTextRenderingMode,TextRenderingMode,setLineWidth,setStrokingColor,type RGB as Color,type PDFPage} from 'pdf-lib'
@@ -13,12 +13,12 @@ const clean=(value:string)=>value.replace(/[\u0000-\u001f\u007f]/g,' ').trim()
 const dateText=(value:string)=>{const d=new Date(value);return Number.isFinite(d.valueOf())
  ?d.toLocaleDateString('es-CL',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}):'—'}
 /** Fixed one-page summary. Notes never drive pagination or get discarded from the record. */
-export async function renderMultipuntoLayoutCorporate(model:ReturnType<typeof multipuntoPdfModel>,fontBytes:Uint8Array,logos:MultipuntoPdfAssets,trace:MultipuntoTrace,identity:CorporateIdentity):Promise<Uint8Array>{
+export async function renderMultipuntoLayoutCorporate(model:ReturnType<typeof multipuntoPdfModel>,fontBytes:Uint8Array,_logos:MultipuntoPdfAssets,trace:MultipuntoTrace,identity:CorporateIdentity):Promise<Uint8Array>{
  const pdf=await PDFDocument.create()
  pdf.registerFontkit(fontkit)
- const [font,lightLogo]=await Promise.all([
+ const [font,isotype]=await Promise.all([
    pdf.embedFont(fontBytes,{subset:true}),
-   pdf.embedPng(logos.light)])
+   embedCorporateIsotype(pdf)])
  const ownLogo=identity.logo?await pdf.embedPng(identity.logo):null
  const draft=trace.kind==='draft',date=new Date(trace.createdAt)
  if(!Number.isFinite(date.valueOf()))throw Error('MULTIPUNTO_PDF_DATE_INVALID')
@@ -132,7 +132,6 @@ export async function renderMultipuntoLayoutCorporate(model:ReturnType<typeof mu
  fit('Taller: '+model.workshop,M,791,CW,8,false,6.5)
  fit('OT: '+o.id+'  ·  Patente: '+(v.plate||'—'),M,804,CW,7.5,false,6.5)
  put('Sin X: no evaluado. No certifica reparaciones ni seguridad de circulación.',M,816,7,muted)
- corporateFooter(page,font,lightLogo,{baseline:2})
  // The approved summary stays fixed; detailed content uses coherent A4 annexes.
  const face=font,appendixWidth=CW
  let sheet:PDFPage|undefined,top=0
@@ -185,8 +184,9 @@ export async function renderMultipuntoLayoutCorporate(model:ReturnType<typeof mu
  for(const [i,p]of pdf.getPages().entries())if(i>0){
   p.drawLine({start:{x:M,y:47},end:{x:W-M,y:47},thickness:.5,color:line})
   p.drawText('Revisión · R'+trace.revision+' · '+(i+1)+'/'+pdf.getPageCount(),{x:M,y:31,size:8,font,color:muted})
-  corporateFooter(p,font,lightLogo,{baseline:8})
+  corporateFooter(p,font,isotype,{baseline:8,pageLabel:'MP · R'+trace.revision+' · '+(i+1)+'/'+pdf.getPageCount()})
  }
+ corporateFooter(page,font,isotype,{baseline:2,pageLabel:'MP · R'+trace.revision+' · 1/'+pdf.getPageCount()})
  const watermarkFont=await pdf.embedFont(StandardFonts.HelveticaBold)
  if(draft)for(const sheet of pdf.getPages())sheet.drawText('BORRADOR',{x:72,y:290,size:82,font:watermarkFont,rotate:degrees(38),opacity:.16,color:rgb(.18,.35,.52)})
  // Mode is supplied only by the trusted server job; never by an HTTP clean flag.

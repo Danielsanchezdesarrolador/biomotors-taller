@@ -78,7 +78,6 @@ export async function closingDocumentPdfCorporate(
     strong('COPIA INFORMATIVA · NO TRIBUTARIA · SIN FIRMA DEL CLIENTE',m+43,60,7.5)
     text('No acredita pago, conformidad ni entrega física verificada.',m+43,45,7.5,gray)
     page.drawLine({start:{x:W-m-106,y:40},end:{x:W-m-106,y:68},thickness:.5,color:rgb(.6,.75,.9)});icon('file',W-m-95,65,17)
-    corporateFooter(page,font,logo,{baseline:12})
     y=H-94
   }
   function ensure(h:number){if(y-h<83)start()}
@@ -170,7 +169,7 @@ export async function closingDocumentPdfCorporate(
   paragraph(scopeText,8)
   // This renderer runs before archive commit: never claim an archive already exists.
   paragraph(backupText,7.5,gray)
-  doc.getPages().forEach((p,i)=>p.drawText('Página '+(i+1)+' de '+doc.getPageCount(),{x:W-m-72,y:51,font,size:8,color:gray}))
+  doc.getPages().forEach((p,i)=>{corporateFooter(p,font,logo,{baseline:12,pageLabel:ref+' · '+(kind==='report'?'Informe':'Entrega')+' · '+(i+1)+'/'+doc.getPageCount()});p.drawText('Página '+(i+1)+' de '+doc.getPageCount(),{x:W-m-72,y:51,font,size:8,color:gray})})
   return doc.save({ useObjectStreams: false })
 }
 

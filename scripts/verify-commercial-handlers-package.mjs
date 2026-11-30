@@ -9,7 +9,7 @@ import {Buffer} from 'node:buffer'
 if(process.env.BT_DELTA_ESM_CHILD!=='true'){
  const temp=await mkdtemp('/tmp/bt-delta-esm-'),stub=join(temp,'synthetic-sdk.mjs'),loader=join(temp,'loader.mjs')
  await writeFile(stub,'export const createClient=(...args)=>globalThis.__btSyntheticCreateClient(...args);\n')
- const aliases={'npm:@supabase/supabase-js@2.119.0':pathToFileURL(stub).href,'npm:pdf-lib@1.17.1':import.meta.resolve('pdf-lib'),'npm:@pdf-lib/fontkit@1.1.1':import.meta.resolve('@pdf-lib/fontkit')}
+ const aliases={'npm:@supabase/supabase-js@2.119.0':pathToFileURL(stub).href,'npm:pdf-lib@1.17.1':import.meta.resolve('pdf-lib'),'npm:@pdf-lib/fontkit@1.1.1':import.meta.resolve('@pdf-lib/fontkit'),'npm:@pdf-lib/upng@1.0.1':import.meta.resolve('@pdf-lib/upng')}
  await writeFile(loader,'const aliases='+JSON.stringify(aliases)+';export async function resolve(specifier,context,next){return aliases[specifier]?{url:aliases[specifier],shortCircuit:true}:next(specifier,context);}')
  execFileSync(process.execPath,['--experimental-loader',loader,new URL(import.meta.url).pathname,...process.argv.slice(2)],{stdio:'inherit',env:{...process.env,BT_DELTA_ESM_CHILD:'true'}})
  process.exit(0)
@@ -40,7 +40,7 @@ for(const name of ma.services){
  globalThis.__btSyntheticCreateClient=(api,_key,options)=>{assert.equal(api,env.SUPABASE_URL);return options.global?user:trusted}
  globalThis.fetch=()=>{network++;throw Error('REAL_NETWORK_FORBIDDEN')}
  const code=await readFile(entry,'utf8');assert.ok(!code.includes('import.meta.env'))
- for(const specifier of [...code.matchAll(/from ["']([^"']+)["']/g)].map(m=>m[1]))assert.ok(['npm:@supabase/supabase-js@2.119.0','npm:pdf-lib@1.17.1','npm:@pdf-lib/fontkit@1.1.1','node:buffer'].includes(specifier),'Unpinned/unresolved dependency '+specifier)
+ for(const specifier of [...code.matchAll(/from ["']([^"']+)["']/g)].map(m=>m[1]))assert.ok(['npm:@supabase/supabase-js@2.119.0','npm:pdf-lib@1.17.1','npm:@pdf-lib/fontkit@1.1.1','npm:@pdf-lib/upng@1.0.1','node:buffer'].includes(specifier),'Unpinned/unresolved dependency '+specifier)
  await import(url.href);assert.equal(typeof handler,'function')
  const body=name==='bt-cp05-documents'?{action:'download',workshopId:wid,revisionId:rid,requestId}:name==='bt-final-archive'?{action:'download',kind:'quote',workshopId:wid,revisionId:rid,requestId}:{action:'multipunto',workshopId:wid,orderId:oid,requestId}
  const req=()=>new Request(origin+'/documents',{method:'POST',headers:{origin,authorization:'Bearer synthetic','content-type':'application/json'},body:JSON.stringify(body)})

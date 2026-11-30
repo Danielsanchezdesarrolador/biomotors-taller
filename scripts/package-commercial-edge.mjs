@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {build} from 'rolldown'
 const out=resolve(process.argv[2]||'');assert.ok(out.startsWith('/tmp/')&&!out.includes('..'),'Exclusive /tmp output required')
 await mkdir(out);const root=join(out,'supabase/functions/bt-commercial-documents');await mkdir(join(root,'assets'),{recursive:true})
-const packages={'@supabase/supabase-js':'npm:@supabase/supabase-js@2.119.0','pdf-lib':'npm:pdf-lib@1.17.1','@pdf-lib/fontkit':'npm:@pdf-lib/fontkit@1.1.1'}
+const packages={'@supabase/supabase-js':'npm:@supabase/supabase-js@2.119.0','pdf-lib':'npm:pdf-lib@1.17.1','@pdf-lib/fontkit':'npm:@pdf-lib/fontkit@1.1.1','@pdf-lib/upng':'npm:@pdf-lib/upng@1.0.1'}
 await build({input:'server/commercial/edgeEntryCandidate.ts',platform:'neutral',plugins:[{name:'pinned-deno-imports',resolveId(source){if(packages[source])return {id:packages[source],external:true}}}],output:{file:join(root,'index.js'),format:'es'}})
 for(const [source,name] of [['public/cp05/DejaVuSans.ttf','DejaVuSans.ttf'],['assets/brand/generated/icon-192.png','icon-192.png'],['apps/android/assets/brand/logo-horizontal.png','logo-light.png'],['apps/android/assets/brand/logo-horizontal-dark.png','logo-dark.png'],['public/cp05/FONT-LICENSE.txt','FONT-LICENSE.txt']])await copyFile(source,join(root,'assets',name))
 await writeFile(join(out,'supabase/config.toml'),'# OFFLINE CANDIDATE ONLY; not installed.\n[functions.bt-commercial-documents]\nverify_jwt = true\nentrypoint = "./functions/bt-commercial-documents/index.js"\nstatic_files = ["./functions/bt-commercial-documents/assets/*"]\n')

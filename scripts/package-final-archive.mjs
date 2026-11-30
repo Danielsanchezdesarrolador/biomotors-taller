@@ -40,7 +40,7 @@ await mkdir(join(functionPath, 'assets'), { recursive: true })
 const packages = {
   '@supabase/supabase-js': 'npm:@supabase/supabase-js@2.119.0',
   'pdf-lib': 'npm:pdf-lib@1.17.1',
-  '@pdf-lib/fontkit': 'npm:@pdf-lib/fontkit@1.1.1'
+  '@pdf-lib/fontkit': 'npm:@pdf-lib/fontkit@1.1.1','@pdf-lib/upng':'npm:@pdf-lib/upng@1.0.1'
 }
 await build({
   input: 'server/com/finalArchiveEntry.ts',

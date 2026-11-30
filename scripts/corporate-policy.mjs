@@ -2,7 +2,8 @@
 import{readFile,writeFile}from'node:fs/promises';import{createHash}from'node:crypto'
 const hash=b=>createHash('sha256').update(b).digest('hex');const base='server/branding/corporate/'
 const policy={renderer:'BT-BRANDING-CORPORATE-2',templateContract:'BT-DOCUMENT-CONTRACT-1',templateVersion:'CorporatePremium/1'}
-for(const[key,file]of Object.entries({rendererSource:'chrome.ts',quoteSource:'quote.ts',closingSource:'closing.ts',layoutSource:'multipuntoLayout.ts',snapshotRendererSource:'multipunto.ts',validatorSource:'capture.ts',dispatchSource:'dispatch.ts'}))policy[key]=hash(await readFile(base+file))
+for(const[key,file]of Object.entries({rendererSource:'chrome.ts',quoteSource:'quote.ts',closingSource:'closing.ts',layoutSource:'multipuntoLayout.ts',snapshotRendererSource:'multipunto.ts',validatorSource:'capture.ts',dispatchSource:'dispatch.ts',markSource:'isotype.json'}))policy[key]=hash(await readFile(base+file))
+policy.isotype=JSON.parse(await readFile(base+'isotype.json','utf8')).sha256
 const json=JSON.stringify(policy,null,2)+'\n'
 if(process.argv.includes('--write'))await writeFile(base+'policy.json',json)
 else if(json!==await readFile(base+'policy.json','utf8'))throw Error('CORPORATE_POLICY_SOURCE_DRIFT')

@@ -1,3 +1,5 @@
+> Nota de continuidad30/11/2026: este documento describe la entrega inicial4406731, cuya cabecera blanca fue observada por DT. Composición/diagnóstico/estado posterior se corrigen en [DELTA-01](../BT_WORKSHOP_BRANDING_03_DELTA_01/INFORME.md) y su [continuidad](../BT_WORKSHOP_BRANDING_03_DELTA_01/CONTINUIDAD.md). El cierreOFF histórico no describe la activación posterior reportada con3gatesTRUE,frontendLIVE ylogosversionados. No se verificó estadoalojadoactual independientemente en este delta.
+
 # BT-WORKSHOP-BRANDING-03 — Corporate Premium A
 
 29/11/2026, Chile. Candidato local de implementación consolidada; propuesta A aprobada por el titular. Sin instalación, integración oficial ni intervención productiva. Base exacta: `451250b40b8022feb0e4c4849277c272b78a8fc8` (branding01 + CI-FIX). El recibo externo identifica SHA/árbol finales para evitar autorreferencia del commit.
