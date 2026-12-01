@@ -1,0 +1,95 @@
+name: DTK-CI-FALLBACK-01 - SELFREG synthetic WebKit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BT_SELFREG_SOURCE: /tmp/bt-ci-fallback-selfreg-source
+      BT_SELFREG_EVIDENCE: /tmp/bt-ci-fallback-selfreg-evidence
+      BT_SELFREG_BROWSER: webkit
+      NODE_PATH: /tmp/bt-ci-fallback-selfreg-playwright/node_modules
+      SOURCE_URL: https://github.com/Danielsanchezdesarrolador/biomotors-taller.git
+      SOURCE_COMMIT: c827c769a81b0f865b97aa34e038c097df7ff18a
+      SOURCE_TREE: ed444c18e9375a0b1b30bb08cef642da43a66208
+      SOURCE_PARENT: d9e33fed982b9ba43ffe68b3e576764d27f99541
+      VERIFIER: docs/ci-fallback/BT-CLIENT-SELFREG-WEBKIT-CLOSE-01/notice-perimeter.cjs
+      VERIFIER_BLOB: 4a53cd00bce50db9ce150626891f21f562c58a94
+      VERIFIER_SHA256: fce6216bbe3535e7aa1f5ce29d283ada2116d223def2d19358d72174df52cfef
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Exact pins and independently public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "HEAD:$VERIFIER")" = "$VERIFIER_BLOB"
+          printf '%s  %s\n' "$VERIFIER_SHA256" "$VERIFIER" | sha256sum -c -
+          mkdir -p "$BT_SELFREG_EVIDENCE"
+          git init "$BT_SELFREG_SOURCE"
+          # Separate checkout from the workflow commit. The pinned source must already be public.
+          export GIT_TERMINAL_PROMPT=0
+          git -c credential.helper= -C "$BT_SELFREG_SOURCE" fetch --no-tags --depth 2 "$SOURCE_URL" "$SOURCE_COMMIT"
+          git -C "$BT_SELFREG_SOURCE" checkout --detach FETCH_HEAD
+          cd "$BT_SELFREG_SOURCE"
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test "$(git rev-parse 'HEAD^')" = "$SOURCE_PARENT"
+          printf '%s  %s\n' 'ae7bdb121364b75783a527827b597b610b24e019e6c084b1d3831f30c6556e58' 'package-lock.json' 'c6ffa97a34160c288822a496be29a1d462294c837c5b1df2f69c9058f9ccca02' 'package.json' | sha256sum -c -
+      - name: Locked dependencies and native WebKit 2388
+        working-directory: /tmp/bt-ci-fallback-selfreg-source
+        run: |
+          npm ci
+          npm install --prefix /tmp/bt-ci-fallback-selfreg-playwright --no-package-lock playwright@1.65.1
+          /tmp/bt-ci-fallback-selfreg-playwright/node_modules/.bin/playwright install --with-deps webkit
+      - name: Exact synthetic loopback verifier and sanitized receipt
+        working-directory: /tmp/bt-ci-fallback-selfreg-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e 'const p=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");assert.equal(require("playwright/package.json").version,"1.65.1");assert.equal(process.versions.node.split(".")[0],"24");assert.match(p.webkit.executablePath(),/webkit-2388/);assert.ok(fs.existsSync(p.webkit.executablePath()))'
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          export BT_SELFREG_UI_RECEIPT="$tmp/results.json"
+          export NODE_RUNTIME="$(node --version)"
+          set +e
+          node "$GITHUB_WORKSPACE/$VERIFIER" > "$tmp/verifier.log" 2>&1
+          rc=$?
+          set -e
+          export VERIFIER_EXIT="$rc"
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          out=pathlib.Path(os.environ['BT_SELFREG_EVIDENCE'])
+          result=pathlib.Path(os.environ['BT_SELFREG_UI_RECEIPT'])
+          data=json.loads(result.read_bytes()) if result.is_file() else {}
+          expected=[{'noticeApproved':False,'result':'PASS'},{'noticeApproved':True,'result':'PASS'}]
+          code=int(os.environ['VERIFIER_EXIT'])
+          ok=code==0 and data.get('browser')=='webkit' and data.get('playwright')=='1.65.1' and data.get('status')=='PASS' and data.get('results')==expected
+          receipt={'status':'FALLBACK_PUBLIC_CI_PASS_SCOPE' if ok else 'NOT_VERIFIED',
+                   'candidate':os.environ['SOURCE_COMMIT'],'tree':os.environ['SOURCE_TREE'],
+                   'source_parent':os.environ['SOURCE_PARENT'],'public_test_commit':os.environ['GITHUB_SHA'],
+                   'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],
+                   'job':os.environ['GITHUB_JOB'],'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                   'runtime':{'node':os.environ['NODE_RUNTIME'],'playwright':'1.65.1','webkit_revision':2388},
+                   'verifier_blob':os.environ['VERIFIER_BLOB'],'verifier_sha256':os.environ['VERIFIER_SHA256'],
+                   'verifier_exit':code,'synthetic_cases':expected if ok else [],
+                   'command':'BT_SELFREG_BROWSER=webkit node notice-perimeter.cjs',
+                   'result_sha256':hashlib.sha256(result.read_bytes()).hexdigest() if result.is_file() else None}
+          payload=(json.dumps(receipt,indent=2)+'\n').encode()
+          (out/'webkit-receipt.json').write_bytes(payload)
+          print('BROWSER_RECEIPT',receipt['status'],hashlib.sha256(payload).hexdigest())
+          if not ok: raise SystemExit('FALLBACK_BROWSER_NOT_VERIFIED')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dtk-ci-fallback-selfreg-webkit-synthetic
+          path: /tmp/bt-ci-fallback-selfreg-evidence/webkit-receipt.json
+          if-no-files-found: ignore
