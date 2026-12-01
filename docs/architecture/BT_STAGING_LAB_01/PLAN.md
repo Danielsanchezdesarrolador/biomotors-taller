@@ -1,6 +1,6 @@
 # BT-STAGING-LAB-01 — Laboratorio permanente de desarrollo y aceptación
 
-30/11/2026 · PLANIFICADO, NO INICIADO. Primera prioridad tras entrega y aceptación del piloto real Ignacio/BIOMOTORS, antes de implementar R3 Premium. Complementa BT-ZERO-DOWNTIME-01 (compatibilidad y continuidad pre-piloto) y BT-DEVOPS-01 (automatización avanzada post-piloto). No autoriza ejecución, contratación, publicación ni cambios alojados.
+30/11/2026 · SUSPENDIDO / POST-PILOTO. Existe un proyecto Supabase independiente ByteTorque Lab (Free, vacío según último readback); seguridad/configuración/instalación no iniciadas. Primera prioridad tras entrega y aceptación del piloto real Ignacio/BIOMOTORS, junto con BT-LAB-SECURITY-01 y antes de reanudar BT-ZERO-DOWNTIME-01; coordinar BT-DEVOPS-01 y R3. [Decisión vigente](../../checkpoints/CHECKPOINT_BT_PILOT_PRIORITY_20261130.md). No autoriza ejecución, contratación, publicación ni cambios alojados.
 
 ## Objetivo
 

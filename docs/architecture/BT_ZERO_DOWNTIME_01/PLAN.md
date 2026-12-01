@@ -1,15 +1,15 @@
 # BT-ZERO-DOWNTIME-01 — Actualizaciones compatibles con continuidad del servicio
 
-30/11/2026 · Estado: PLANIFICADO, NO INICIADO. Prioridad pre-piloto real, después del cierre técnico y funcional Corporate Premium. No constituye autorización de instalación ni de contratación.
+30/11/2026 · Estado vigente: SUSPENDIDO / POST-PILOTO por decisión del titular. No es requisito de entrega de Ignacio. Los criterios y evidencias se conservan; las prioridades antiguas que siguen son históricas y quedan sustituidas por el [checkpoint vigente](../../checkpoints/CHECKPOINT_BT_PILOT_PRIORITY_20261130.md). No autoriza instalación, ensayo ni contratación.
 
-## Alcance mínimo antes del piloto
+## Alcance técnico conservado para la reanudación post-piloto
 
 - ZD-A: inventario de rutas, versiones, dependencias SQL, clientes web/PWA/Android, operaciones en vuelo y recuperador; definir presupuesto, SLO y criterios medibles de disponibilidad, latencia, errores y compatibilidad. Reutilizar clasificador D/E, CI y procedimientos acreditados. Determinar necesidad real de staging/branching Supabase o proyecto separado; datos sintéticos, aislamiento de secretos, Storage y servicios externos. No comprar plan ni copiar datos de clientes sin autorización.
 - ZD-B: laboratorio de coexistencia de versiones. Expand/Contract: cambios aditivos compatibles, backfill acotado y verificable cuando proceda, contratos N/N-1; evitar DDL bloqueante mediante análisis de locks y límites de espera; retirar contratos únicamente cuando no existan clientes ni trabajos dependientes. Versionar endpoints/dispatch si el análisis lo exige, mantener RLS, sesión, cuotas, políticas de documentos, idempotencia y recuperación versionada. No duplicar bases de producción ni dual-write improvisado. Probar clientes antiguos, PWA cacheada y Android instalado.
 - ZD-C: activación por taller desde servidor, deny-by-default, alcance por membresía/plan sin bypass; QA sintética, taller de pruebas, piloto voluntario y expansión por cohortes con observabilidad y umbrales de parada; rollback conservador de nuevas capturas, preservar trabajos ya admitidos con su versión/política. Retener contratos y originales recuperables.
 - ZD-D: ensayar despliegue de una actualización compatible bajo carga concurrente sintética: órdenes/autoguardado, inspección, emisión y descarga, créditos/reintentos/ZIP, revocación, cambios de sesión y acceso entre talleres, fallos y reversión. Comprobar cero pérdidas y duplicados, cero egresos no autorizados, conservación de bytes históricos y recuperación compatible; cuantificar disponibilidad/latencia y fijar umbrales antes del ensayo, no inferir disponibilidad por CI verde. Mantener comprobación focalizada de nuevos módulos antes del piloto y QA física móvil conforme a su bloque.
 
-## Puertas y prioridades
+## Puertas y prioridades históricas (sustituidas por BT-PILOT-PRIORITY-01)
 
 1. Cerrar Corporate Premium con el procedimiento actual acreditado. No alterar su ventana, lock, paquetes ni autorizaciones.
 2. Diseño y base mínima validada ZD-A–D antes de construir registro autónomo y correo, para aplicar contratos compatibles desde el comienzo. Si el diagnóstico acredita que una fase puede diferirse sin afectar esos contratos, registrar el motivo y mantener la puerta final obligatoria antes del piloto real.
