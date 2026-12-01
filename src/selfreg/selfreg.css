@@ -1,0 +1,17 @@
+.selfreg-public{font-family:var(--bt-font-family,system-ui,sans-serif);min-height:100dvh;padding:clamp(1rem,4vw,3.5rem);color:#0d2442;background:linear-gradient(135deg,#e7f1ff,#f5f8fc 56%,#e8f0fa)}
+.selfreg-brand{display:flex;align-items:center;gap:.55rem;margin:0 auto 1.3rem;max-width:54rem;color:#0b3971;font-weight:800;font-size:1.35rem}
+.selfreg-brand img{display:block;width:min(230px,100%);height:auto}
+.selfreg-card{max-width:54rem;margin:auto;padding:clamp(1.1rem,4vw,2rem);background:#fff;border:1px solid #d2e2f7;border-radius:1rem;box-shadow:0 16px 46px #12375f16}
+.selfreg-admin{max-width:none;margin:1rem 0;text-align:left}
+.selfreg-heading{display:flex;align-items:center;gap:1rem;margin:1.2rem 0;color:var(--bt-navy,#061c39)}
+.selfreg-heading>span{display:grid;place-items:center;width:3rem;height:3rem;flex:0 0 3rem;border-radius:.75rem;background:#e8f2ff;color:var(--bt-blue,#0469f6)}
+.selfreg-heading h1{font-size:clamp(1.35rem,4vw,2.1rem);margin:0}.selfreg-heading p{margin:.25rem 0;color:#3d5675}
+.selfreg-fields{width:100%;min-inline-size:0;margin:1.1rem 0;padding:1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;background:#f8fbff;border:1px solid #d4e2f4;border-radius:.75rem}
+.selfreg-fields legend{padding:0 .35rem;font-weight:750}.selfreg-fields label,.selfreg-link{display:grid;gap:.3rem;font-weight:600}
+.selfreg-fields input,.selfreg-fields select,.selfreg-link input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #b2c8e5;border-radius:.45rem;background:white;color:#132e50;padding:.55rem .7rem;font:inherit}
+.selfreg-check{display:flex;align-items:flex-start;gap:.55rem;margin:1rem 0}.selfreg-check input{margin-top:.24rem}
+.selfreg-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}.selfreg-primary{min-height:44px;padding:.65rem 1rem;color:white;background:var(--bt-blue,#0469f6);border:0;border-radius:.55rem;font:inherit;font-weight:700}
+.selfreg-list{list-style:none;padding:0}.selfreg-list li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.75rem;border-bottom:1px solid #dce8f8}
+.selfreg-trap{position:absolute;clip-path:inset(100%);pointer-events:none;width:1px;height:1px}.selfreg-card [role=alert]{color:#96201e;font-weight:650}
+.selfreg-card :focus-visible{outline:3px solid #0a6eef;outline-offset:2px}
+@media(max-width:580px){.selfreg-fields{grid-template-columns:1fr}.selfreg-list li{align-items:flex-start;flex-direction:column}.selfreg-primary{width:100%}}

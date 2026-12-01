@@ -48,6 +48,9 @@ const recordsEnabled = process.env.VITE_BT_RECORDS_PRIVATE_ENABLED === 'true'
 if(recordsEnabled) assert.equal(process.env.VITE_BT_CP03_PRIVATE_ENABLED,'true','Record management requires private directory')
 else assert.ok(modules.every(id=>!id.includes('src/records/')),'Record management must stay excluded until approved rollout')
 const cp03PrivateEnabled = process.env.VITE_BT_CP03_PRIVATE_ENABLED === 'true'
+const selfregEnabled = process.env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'
+if(selfregEnabled) assert.equal(cp03PrivateEnabled,true,'Client registration requires CP03')
+else assert.ok(modules.every(id=>!id.includes('src/selfreg/')),'Client registration must stay excluded while OFF')
 const cp05PrivateEnabled = process.env.VITE_BT_CP05_PRIVATE_ENABLED === 'true'
 const flowLiveEnabled = process.env.VITE_BT_FLOW_LIVE_02_ENABLED === 'true'
 const closingReviewEnabled = process.env.VITE_BT_COM_01D_PREVIEW_ENABLED === 'true'
@@ -119,6 +122,7 @@ assert.ok(
   modules.every(
     (id) =>
       id.endsWith('.css') ||
+      (selfregEnabled&&/^src\/selfreg\/(?:contracts\.ts|Fields\.tsx|PublicRegistration\.tsx|WorkshopRegistration\.tsx)$/.test(id)) ||
       (cp04PrivateEnabled && /src\/multipunto\/(?:repository\.ts|MultipuntoDocuments\.tsx)$/.test(id)) ||
       (cp04PrivateEnabled && /src\/documents\/(?:operation\.ts|DocumentOperationNotice\.tsx|PdfViewer\.tsx)$/.test(id)) ||
       (creatorPrivateEnabled && /src\/creator\//.test(id)) ||

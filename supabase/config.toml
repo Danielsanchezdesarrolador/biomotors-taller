@@ -16,3 +16,7 @@ verify_jwt = true
 # R2-A6: endpoint interno SOLO candidato, siempre 503, NO desplegado.
 [functions.bt-invite-worker]
 verify_jwt = true
+
+# Public token ingress candidate. Handler and registration gates are OFF by default.
+[functions.bt-client-selfreg-submit]
+verify_jwt = false

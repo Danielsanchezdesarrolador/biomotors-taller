@@ -327,12 +327,31 @@ function currentSafeEntryPath() {
   })
   return scrubbed ?? publicEntryPath(window.location)
 }
+const PublicRegistration = import.meta.env.VITE_BT_CLIENT_SELFREG_ENABLED === 'true' ? lazy(()=>import('./selfreg/PublicRegistration')) : null
+function readSelfregLink(){
+  if(!PublicRegistration||typeof window==='undefined')return null
+  const [path,query='']=window.location.hash.slice(1).split('?')
+  if(path!=='/registro-cliente')return null
+  const params=new URLSearchParams(query)
+  return params.size===1 ? params.get('t')??'' : ''
+}
 export default function App({ authController }: { authController?: AuthController } = {}) {
+  const [registration,setRegistration]=useState(readSelfregLink)
   const [path, setPath] = useState(() =>
     typeof window === 'undefined' ? accessPaths.login : currentSafeEntryPath()
   )
   useEffect(() => {
     const pop = () => {
+      const token=readSelfregLink()
+      if(token!==null){
+        if(window.location.hash.includes('?')){
+          setRegistration(token)
+          window.history.replaceState(null,'','/#/registro-cliente')
+        }
+        return
+      }
+      setRegistration(null)
+
       if (publicAccessPath(window.location) === '/') {
         window.history.replaceState(
           null,
@@ -355,6 +374,7 @@ export default function App({ authController }: { authController?: AuthControlle
     setPath(path)
     window.scrollTo({ top: 0 })
   }
+  if(PublicRegistration&&registration!==null)return <Suspense fallback={<p role="status">Cargando registro…</p>}><PublicRegistration key={registration} token={registration}/></Suspense>
   const route = resolveAccessPath(path)
   if (route)
     return <RealAccess key={path} {...route} onNavigate={navigate} controller={authController} />

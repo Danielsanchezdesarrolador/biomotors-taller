@@ -16,10 +16,13 @@ const RecordsLoader = import.meta.env.VITE_BT_RECORDS_PRIVATE_ENABLED === 'true'
 
 const FinalArchiveLoader = import.meta.env.VITE_BT_FINAL_ARCHIVE_ENABLED === 'true' ? lazy(() => import('../expedientes/FinalArchiveLoader')) : null
 
+const SelfregPanel = import.meta.env.VITE_BT_CLIENT_SELFREG_ENABLED === 'true' ? lazy(() => import('../selfreg/WorkshopRegistration')) : null
+
 type Binding = ReturnType<typeof cp03PilotAccessBinding>
 
 function BoundDirectory({ binding, client, onAccessLost, onVehicleQuotes, onGuided }: { binding: Binding; client:SupabaseClient; onAccessLost:()=>void; onGuided?: (id:string)=>void; onVehicleQuotes?: (id:string)=>void }) {
   const [administration, setAdministration] = useState(false)
+  const [selfregOpen,setSelfregOpen]=useState(false)
   const [archiveOpen,setArchiveOpen]=useState(false)
   const [directoryRevision, setDirectoryRevision] = useState(0)
   const access = useSyncExternalStore(binding.subscribe,binding.getSnapshot,() => null)
@@ -29,12 +32,16 @@ function BoundDirectory({ binding, client, onAccessLost, onVehicleQuotes, onGuid
   const canReadArchive=FinalArchiveLoader&&['owner','admin'].includes(context.role)
   const showArchive=!!canReadArchive&&archiveOpen
   const showAdministration = !!canManage && administration
+  const canSelfreg=SelfregPanel&&['owner','admin'].includes(context.role)
+  const showSelfreg=!!canSelfreg&&selfregOpen
   return <div className="cp03-private-panel">
-    {canReadArchive&&!administration&&!archiveOpen&&<button className="cp03-secondary" onClick={()=>setArchiveOpen(true)}>Expedientes anteriores · documentos originales</button>}
+    {canSelfreg&&!showAdministration&&!showArchive&&!showSelfreg&&<button className="cp03-secondary" onClick={()=>setSelfregOpen(true)}>Registro de clientes</button>}
+    {showSelfreg&&SelfregPanel&&<Suspense fallback={<p role="status">Cargando bandeja…</p>}><SelfregPanel key={context.userId+'-'+context.workshop.id} client={client} userId={context.userId} workshopId={context.workshop.id} onBack={()=>setSelfregOpen(false)} onAccepted={()=>setDirectoryRevision(n=>n+1)}/></Suspense>}
+    {canReadArchive&&!administration&&!archiveOpen&&!showSelfreg&&<button className="cp03-secondary" onClick={()=>setArchiveOpen(true)}>Expedientes anteriores · documentos originales</button>}
     {showArchive&&FinalArchiveLoader&&<Suspense fallback={<p>Abriendo archivo privado…</p>}><FinalArchiveLoader client={client} context={context} onBack={()=>setArchiveOpen(false)}/></Suspense>}
-    {canManage && !administration && !archiveOpen && <button className="cp03-secondary" onClick={()=>setAdministration(true)}>Administrar registros</button>}
+    {canManage && !administration && !archiveOpen && !showSelfreg && <button className="cp03-secondary" onClick={()=>setAdministration(true)}>Administrar registros</button>}
     {administration && canManage && <Suspense fallback={<p role="status">Preparando administración…</p>}><RecordsLoader client={client} context={context} onBack={()=>{setAdministration(false); setDirectoryRevision(n=>n+1)}}/></Suspense>}
-    <div hidden={showAdministration||showArchive} inert={showAdministration||showArchive}>
+    <div hidden={showAdministration||showArchive||showSelfreg} inert={showAdministration||showArchive||showSelfreg}>
     <Cp03PilotDirectoryView refreshRevision={directoryRevision} key={context.userId+'-'+context.workshop.id+'-'+context.role}
     renderHistory={import.meta.env.VITE_BT_CP06_PRIVATE_ENABLED==='true'?(vehicle,onBack)=><Cp06HistoryLoader key={vehicle.id} client={client} context={context} vehicleId={vehicle.id} onBack={onBack} onAccessLost={onAccessLost}/>:undefined}
     onGuided={onGuided} onVehicleQuotes={onVehicleQuotes} repository={repository} role={context.role} workshopName={context.workshop.name}
