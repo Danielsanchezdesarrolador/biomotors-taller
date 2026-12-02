@@ -1,0 +1,7 @@
+# BT-EXECUTOR-REUSE-01 — regla permanente (02/12/2026)
+
+Dirección General aprueba el estándar transversal [DTK-EXECUTOR-REUSE-01](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/c3d47064f38d8b30952f18e1f11dfe5d492f6804/AGENTS.md), complementario a BT-PROCEDURE-REUSE-01. Conservar tres entregables: original exacto y hash bajo custodia autorizada (sin secretos en Git), ejecutor parametrizado sin credenciales incrustadas y validado en su entorno objetivo, y ficha de trazabilidad con alcance PASS, diferencias, requisitos, errores y antipatrones. No equiparar una referencia sanitizada a una herramienta ejecutable. Si falta el original, recuperar desde custodia o declarar bloqueo. No transferir PASS a una adaptación sin pruebas. Aplicación progresiva al reutilizar herramientas, sin repetir suites históricas.
+
+Caso motivador DTK-TOOL-036/ERR-063: referencia sanitizada conservada; original y versión reutilizable validada pendientes. La aprobación normativa no autoriza ejecutar contra producción.
+
+Base oficial y frontend LIVE previo: 5d8675e4deafdc50942511d1fdb04922a4aafa0c. Auto-Deploy OFF confirmado antes de intervención. Este checkpoint es exclusivamente documental; no modifica código, SQL, Edge, Cloudflare, Render, flags, secretos, recuperación ni estado de SELFREG. No requiere redeploy por sí solo; conservar el pin de instalación y distinguir HEAD documental posterior. Continuar BT-CLIENT-SELFREG-FINAL-CONTRAST-01, pendientes negativos HTTP/RPC y contraste de exposición automática de tablas. Activación separada.
