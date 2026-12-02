@@ -1,3 +1,7 @@
+## 02/12/2026 — BT-CLIENT-SELFREG-FINAL-CONTRAST-01 — INSTALLED_CLOSED_VERIFIED
+
+Instalación 5/5 cerrada, contraste Data API post-SQL (esquema privado excluido y exposición automática OFF, capturas titular), frontend/correo OFF (titular), negativos HTTP/RPC 4/4 PASS con sonda PS5.1 validada y conciliación SQL directa posterior de nueve tablas vacías. [Checkpoint consolidado](docs/checkpoints/CHECKPOINT_BT_CLIENT_SELFREG_CLOSED_INSTALL_20261202.md). ACTIVATION_READY=false; no activar sin rotación coordinada de clave perimetral, aviso versionado aprobado, alcance BIOMOTORS, decisión WAF y riesgos residuales documentados y autorización separada. No repetir instalaciones ni suites PASS. Pin LIVE 5d8675e4deafdc50942511d1fdb04922a4aafa0c, Auto-Deploy OFF; HEAD documental no requiere redespliegue. QA/correo OFF.
+
 ## 02/12/2026 — BT-EXECUTOR-REUSE-01 (regla permanente aprobada)
 
 Conservar original exacto bajo custodia autorizada, ejecutor parametrizado validado y ficha técnica trazable. Referencia sanitizada no equivale a ejecutor; no transferir PASS sin pruebas. Aplicar de forma progresiva, sin repetir suites. [Checkpoint](docs/checkpoints/CHECKPOINT_BT_EXECUTOR_REUSE_20261202.md) · AGENTS.md. Actualización documental: conservar pin del frontend LIVE 5d8675e4deafdc50942511d1fdb04922a4aafa0c; no desplegar por esta regla. SELFREG sigue cerrado.
