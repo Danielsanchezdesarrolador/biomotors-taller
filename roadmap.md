@@ -1,3 +1,7 @@
+## 02/12/2026 — BT-WORKSHOP-PRIVACY-01 — WEBKIT_NATIVE_WINDOWS_PASS
+
+WebKit 2388 nativo 2/2 en Windows PowerShell 5.1 con el candidato exacto. Originales SHA-256 y pines Git cotejados. RPC sintéticas en loopback con SELFREG público OFF. Evidencia bajo custodia privada. Aprobaciones jurídica y visual pendientes. INSTALL_READY=false y ACTIVATION_READY=false. [Checkpoint](docs/checkpoints/CHECKPOINT_BT_WORKSHOP_PRIVACY_01_WEBKIT_CLOSE_20261202.md)
+
 ## 02/12/2026 — BT-CORPORATE-LEGAL-01 — constitución y coordinación legal
 
 ByteTorque SpA constituida el 02/12/2026, según comunicación de Dirección Corporativa. CORPORATE-01 COMPLETADA con pendientes documentales; CORPORATE-02 PREPARACIÓN (inicio de actividades diferido solo mientras legalmente procedente); CORPORATE-03/04 PENDIENTES; CORPORATE-05 Protección de datos ACTIVO Y PRIORITARIO; CORPORATE-06/07 PENDIENTES. [Checkpoint corporativo](docs/checkpoints/CHECKPOINT_BT_CORPORATE_LEGAL_20261202.md). Continuar BT-WORKSHOP-PRIVACY-01 y SELFREG sin incorporar datos reales en código. Antes de autorregistro real, aprobación corporativa de privacidad y documentación contractual; revisar efectos tributarios del piloto y operaciones relevantes, comercialización, cobros y Flow. Implementación no equivale a aprobación legal. Mantener SELFREG/QA/correo OFF, WAF vigente, Auto-Deploy OFF. ACTIVATION_READY=false. Custodia privada de originales; no publicar datos personales ni certificados. Resolución documental, no autorización de producción.
