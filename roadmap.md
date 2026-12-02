@@ -1,3 +1,7 @@
+## 02/12/2026 — BT-WORKSHOP-PRIVACY-01 — VISUAL_ACCEPTANCE_PASS
+
+Dirección General aceptó las ocho capturas y los seis criterios visuales. SHA-256 de PREP 6/6 y del delta 2/2 cotejados. Se conservan identidad R2 Premium, revisión técnica en alcance y WebKit nativo Windows 2/2. VISUAL_ACCEPTANCE_PENDING=false. Aprobación jurídica, QA física completa, preflight y autorizaciones de integración, instalación y activación pendientes. INSTALL_READY=false y ACTIVATION_READY=false. [Checkpoint](docs/checkpoints/CHECKPOINT_BT_WORKSHOP_PRIVACY_01_VISUAL_CLOSE_20261202.md)
+
 ## 02/12/2026 — BT-WORKSHOP-PRIVACY-01 — WEBKIT_NATIVE_WINDOWS_PASS
 
 WebKit 2388 nativo 2/2 en Windows PowerShell 5.1 con el candidato exacto. Originales SHA-256 y pines Git cotejados. RPC sintéticas en loopback con SELFREG público OFF. Evidencia bajo custodia privada. Aprobaciones jurídica y visual pendientes. INSTALL_READY=false y ACTIVATION_READY=false. [Checkpoint](docs/checkpoints/CHECKPOINT_BT_WORKSHOP_PRIVACY_01_WEBKIT_CLOSE_20261202.md)
