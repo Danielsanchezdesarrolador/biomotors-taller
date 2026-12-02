@@ -1,3 +1,7 @@
+## 02/12/2026 — BT-EXECUTOR-REUSE-01 (regla permanente aprobada)
+
+Conservar original exacto bajo custodia autorizada, ejecutor parametrizado validado y ficha técnica trazable. Referencia sanitizada no equivale a ejecutor; no transferir PASS sin pruebas. Aplicar de forma progresiva, sin repetir suites. [Checkpoint](docs/checkpoints/CHECKPOINT_BT_EXECUTOR_REUSE_20261202.md) · AGENTS.md. Actualización documental: conservar pin del frontend LIVE 5d8675e4deafdc50942511d1fdb04922a4aafa0c; no desplegar por esta regla. SELFREG sigue cerrado.
+
 ## 30/11/2026 — BT-ANTIABUSE-01 / BT-SECURITY-CENTER-01 — APROBADO PARA ROADMAP POST-PILOTO
 
 Decisión del titular: conservar los hallazgos de BT-ANTIABUSE-RESEARCH-01 y crear ByteTorque Security Center, módulo privado del Creador. Seguridad comercial focalizada y avanzada se implementará **después de la entrega y aceptación del piloto Ignacio/BIOMOTORS**, antes de apertura comercial amplia. No es autorización de implementar, instalar, contratar ni desplegar ahora. Se conserva BT-PILOT-PRIORITY-01: registro autónomo, correo/documentos, móvil y QA primero. Antes de habilitar cada capacidad del piloto, mantener sus controles esenciales y resolver solo riesgos concretos de la superficie nueva. Registro general de talleres/trial/pagos sin apertura masiva hasta sus propias puertas; no confundir confianza en Ignacio con ausencia de terceros en formularios públicos.
