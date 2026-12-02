@@ -48,9 +48,11 @@ const recordsEnabled = process.env.VITE_BT_RECORDS_PRIVATE_ENABLED === 'true'
 if(recordsEnabled) assert.equal(process.env.VITE_BT_CP03_PRIVATE_ENABLED,'true','Record management requires private directory')
 else assert.ok(modules.every(id=>!id.includes('src/records/')),'Record management must stay excluded until approved rollout')
 const cp03PrivateEnabled = process.env.VITE_BT_CP03_PRIVATE_ENABLED === 'true'
+const privacyEnabled = process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'
 const selfregEnabled = process.env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'
+if(process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED!=='true') assert.ok(modules.every(id=>!id.includes('src/workshops/privacy/')),'Privacy must stay excluded while OFF')
 if(selfregEnabled) assert.equal(cp03PrivateEnabled,true,'Client registration requires CP03')
-else assert.ok(modules.every(id=>!id.includes('src/selfreg/')),'Client registration must stay excluded while OFF')
+else assert.ok(modules.every(id=>!id.includes('src/selfreg/')||privacyEnabled&&!/PublicRegistration\.tsx$/.test(id)),'Public registration must stay excluded while OFF')
 const cp05PrivateEnabled = process.env.VITE_BT_CP05_PRIVATE_ENABLED === 'true'
 const flowLiveEnabled = process.env.VITE_BT_FLOW_LIVE_02_ENABLED === 'true'
 const closingReviewEnabled = process.env.VITE_BT_COM_01D_PREVIEW_ENABLED === 'true'
@@ -105,12 +107,15 @@ if (cp03PrivateEnabled)
     'true',
     'Private CP03 requires R1 authenticated build'
   )
+// The privacy inbox retains the pure validation used by SELFREG.
+const privacyValidation = /^src\/clientes\/(?:cp03PilotContracts|kilometres)\.ts$/
 // CP03 is an unapproved data-access candidate: no customers may be loaded
 // or written by the deployed official presentation until the Director gates it.
 if (!cp03PrivateEnabled) {
   assert.ok(
     modules.every(
       (id) =>
+        (privacyEnabled && privacyValidation.test(id)) ||
         !/(?:Cp06HistoryLoader|Cp03PrivatePanel|cp03Pilot(?:Repository|Contracts|DirectoryView|AccessBinding))\.(?:ts|tsx|js)/.test(
           id
         )
@@ -122,7 +127,10 @@ assert.ok(
   modules.every(
     (id) =>
       id.endsWith('.css') ||
-      (selfregEnabled&&/^src\/selfreg\/(?:contracts\.ts|Fields\.tsx|PublicRegistration\.tsx|WorkshopRegistration\.tsx)$/.test(id)) ||
+      (privacyEnabled && privacyValidation.test(id)) ||
+      ((selfregEnabled||process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true')&&/^src\/lib\/chileanRut\.ts$/.test(id)) ||
+      (selfregEnabled&&/^src\/selfreg\/PublicRegistration\.tsx$/.test(id)) ||
+      ((selfregEnabled||privacyEnabled)&&/^src\/selfreg\/(?:contracts\.ts|operations\.ts|Fields\.tsx|WorkshopRegistration\.tsx|LinkQr\.tsx)$/.test(id)) ||
       (cp04PrivateEnabled && /src\/multipunto\/(?:repository\.ts|MultipuntoDocuments\.tsx)$/.test(id)) ||
       (cp04PrivateEnabled && /src\/documents\/(?:operation\.ts|DocumentOperationNotice\.tsx|PdfViewer\.tsx)$/.test(id)) ||
       (creatorPrivateEnabled && /src\/creator\//.test(id)) ||

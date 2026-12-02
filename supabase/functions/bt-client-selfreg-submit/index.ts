@@ -10,6 +10,7 @@ const noticeVersion=Deno.env.get('BT_SELFREG_NOTICE_VERSION')??''
 const origin=Deno.env.get('BT_SELFREG_ALLOWED_ORIGIN')??''
 const url=Deno.env.get('SUPABASE_URL')??''
 const secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')??''
-const enabled=Deno.env.get('BT_SELFREG_INGRESS_ENABLED')==='true'&&/^https:\/\/[^/]+$/.test(origin)&&!!url&&!!secret&&perimeterKeyPattern.test(perimeterKey)&&approvedNoticePattern.test(noticeVersion)
+const privacy=Deno.env.get('BT_SELFREG_WORKSHOP_NOTICE_ENABLED')==='true'
+const enabled=Deno.env.get('BT_SELFREG_INGRESS_ENABLED')==='true'&&/^https:\/\/[^/]+$/.test(origin)&&!!url&&!!secret&&perimeterKeyPattern.test(perimeterKey)&&(privacy||approvedNoticePattern.test(noticeVersion))
 const client=enabled?createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}}):null
-Deno.serve(requireSelfregPerimeter(perimeterKey,selfregIngress({origin,enabled,noticeVersion,rpc:(name,args)=>client?client.rpc(name,args):Promise.resolve({data:null,error:true})})))
+Deno.serve(requireSelfregPerimeter(perimeterKey,selfregIngress({origin,enabled,noticeVersion,privacy,rpc:(name,args)=>client?client.rpc(name,args):Promise.resolve({data:null,error:true})})))

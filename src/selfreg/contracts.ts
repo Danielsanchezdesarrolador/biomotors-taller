@@ -1,3 +1,5 @@
+import { rutKey } from '../lib/chileanRut.ts'
+export { rutKey } from '../lib/chileanRut.ts'
 import { customerPayload, vehiclePayload, UUID } from '../clientes/cp03PilotContracts.ts'
 import { parseKilometres } from '../clientes/kilometres.ts'
 
@@ -20,17 +22,6 @@ export function selfregFragment(hash: string) {
 }
 export function isUUID(s: unknown): s is string { return typeof s === 'string' && UUID.test(s) }
 export const sha256 = async (value: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,'0')).join('')
-
-export function rutKey(raw: string) {
-  if(raw.length>16||!/^[0-9.]+-?[0-9kK]$/.test(raw))throw Error('INVALID_RUT')
-  const value=raw.replaceAll('.','').replace('-','').toUpperCase(), body=value.slice(0,-1)
-  if(!/^[1-9][0-9]{6,7}$/.test(body))throw Error('INVALID_RUT')
-  let sum=0, multiplier=2
-  for(const digit of [...body].reverse()){sum+=Number(digit)*multiplier;multiplier=multiplier===7?2:multiplier+1}
-  const n=11-sum%11, check=n===11?'0':n===10?'K':String(n)
-  if(check!==value.at(-1))throw Error('INVALID_RUT')
-  return body+'-'+check
-}
 
 export function normalizeSelfreg(input: unknown): Payload {
   if(!input||typeof input!=='object'||Array.isArray(input))throw Error('INVALID')

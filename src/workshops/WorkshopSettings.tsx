@@ -3,7 +3,7 @@ import {WorkshopLogoView} from './presentation/WorkshopLogoView'
 import {CommercialFailure} from '../plans/commercialErrors'
 import {Store,UsersRound,Crown,FileText} from 'lucide-react'
 import {CommercialHeader,PlanBenefits,parseCommercial} from './commercialPresentation'
-import { useEffect,useRef,useState,type FormEvent } from 'react'
+import { lazy,Suspense,useEffect,useRef,useState,type FormEvent } from 'react'
 import type { AuthController } from '../auth/controller'
 import { parseTeam,requestIdentity,workshopRpc,type Team } from './client'
 import './workshops.css'
@@ -11,8 +11,11 @@ import {
   validPdfTemplateStatus, uploadWorkshopPdfTemplate, restoreOfficialPdfTemplate,
   type PdfTemplateStatus
 } from './pdfTemplate'
+const Privacy = import.meta.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'?lazy(()=>import('./privacy/WorkshopPrivacy')):null
 export function WorkshopSettings({controller,planSnapshot,isActive=true}:{controller:AuthController;planSnapshot?:string;isActive?:boolean}) {
-  const wid=controller.getSnapshot().context?.workshop.id
+  const context=controller.getSnapshot().context
+  const wid=context?.workshop.id
+  const canPrivacy=Privacy&&wid&&context&&['owner','admin'].includes(context.role)
   const [tab,setTab]=useState('commercial'),[teamQuery,setTeamQuery]=useState(''),[teamFilter,setTeamFilter]=useState('all'),[inviting,setInviting]=useState(false)
   const [commercial,setCommercial]=useState<unknown>(null)
   const [savedProfile,setSavedProfile]=useState<{name:string;address:string}|null>(null)
@@ -61,9 +64,10 @@ export function WorkshopSettings({controller,planSnapshot,isActive=true}:{contro
   async function save(e:FormEvent){e.preventDefault();if(locked.current||!wid)return;locked.current=true;setBusy(true)
     try{await workshopRpc(controller,'bt_plan04_update_profile',{p_workshop_id:wid,p_name:profile.name,p_email:profile.email,p_phone:profile.phone,p_address:profile.address});setNotice('Guardado correctamente.');await load()}
     catch{setNotice('No se pudo guardar. Verifica sesión y permisos.')}finally{locked.current=false;setBusy(false)}}
+  if(tab==='privacy'&&canPrivacy&&Privacy&&wid)return <><button type="button" onClick={()=>setTab('commercial')}>Volver a Mi taller</button><Suspense fallback={<p>Cargando privacidad…</p>}><Privacy key={wid+'-'+context?.userId} workshopId={wid} controller={controller}/></Suspense></>
   return <div className="workshop-settings"><header className="commercial-heading"><div><span className="official-eyebrow">Administración del taller</span><h1>Mi taller</h1><p>Administra la información, el equipo y el plan de tu negocio.</p></div><button type="button" disabled={busy} onClick={()=>void load()}>Actualizar datos del taller</button>{notice&&<p role="status">{notice}</p>}</header>
     <CommercialHeader logoUrl={logo.selected?undefined:logo.url} name={savedProfile?.name||controller.getSnapshot().context?.workshop.name||'Mi taller'} address={savedProfile?.address??''} status={commercial} team={team}/>
-    <div className="commercial-tabs" role="tablist" aria-label="Administración del taller">{([['commercial','Información comercial',Store],['team','Mi equipo',UsersRound],['plan','Plan y beneficios',Crown],['documents','Documentos e identidad',FileText]] as const).map(([id,label,Icon])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)}><Icon size={18} aria-hidden="true"/><span>{label}</span></button>)}</div>
+    <div className="commercial-tabs" role="tablist" aria-label="Administración del taller">{canPrivacy&&<button role="tab" aria-selected={false} onClick={()=>setTab('privacy')}><FileText size={18} aria-hidden="true"/> Datos empresariales y privacidad</button>}{([['commercial','Información comercial',Store],['team','Mi equipo',UsersRound],['plan','Plan y beneficios',Crown],['documents','Documentos e identidad',FileText]] as const).map(([id,label,Icon])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)}><Icon size={18} aria-hidden="true"/><span>{label}</span></button>)}</div>
     <section hidden={tab!=='commercial'} className="dashboard-card"><h2>Información comercial</h2><div className="commercial-profile-layout"><form className="commercial-profile-form" onSubmit={e=>void save(e)}>{(['name','email','phone','address'] as const).map((key,i)=><label key={key}>{['Nombre comercial','Correo del taller','Teléfono','Dirección'][i]}<input disabled={busy||!team} value={profile[key]} maxLength={[120,254,30,240][i]} type={key==='email'?'email':'text'} required={key==='name'} onChange={e=>setProfile({...profile,[key]:e.target.value})}/></label>)}<button disabled={busy||!team} className="rp-primary">Guardar cambios</button><button type="button" disabled={busy} onClick={()=>void load()}>Cancelar</button></form><aside><WorkshopLogoView {...logo}/></aside></div></section>
     {import.meta.env.VITE_BT_CP05_CUSTOM_TEMPLATES_ENABLED==='true' && 
     <section hidden={tab!=='documents'} className="dashboard-card"><h2>Plantilla PDF de cotizaciones</h2>

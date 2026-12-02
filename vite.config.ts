@@ -41,6 +41,11 @@ export default defineConfig(({ mode }) => {
   if(env.VITE_BT_AGENDA_ENABLED==='true'&&['VITE_BT_AUTH_R1_ENABLED','VITE_BT_CP03_PRIVATE_ENABLED','VITE_BT_CP04_PRIVATE_ENABLED','VITE_BT_CP05_PRIVATE_ENABLED','VITE_BT_CP06_PRIVATE_ENABLED','VITE_BT_CP05_DOCUMENTS_ENABLED','VITE_BT_FLOW_LIVE_02_ENABLED','VITE_BT_FINAL_ARCHIVE_ENABLED','VITE_BT_RECORDS_PRIVATE_ENABLED'].some(flag=>env[flag]!=='true'))throw new Error('Agenda requires verified private intake, quotes, history and final archive.')
   if(env.VITE_BT_MULTIPUNTO_V2_ENABLED==='true'&&env.VITE_BT_CP04_PRIVATE_ENABLED!=='true')throw new Error('Multipunto V2 requires authenticated private CP04.')
   if(env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'&&env.VITE_BT_CP03_PRIVATE_ENABLED!=='true')throw new Error('Client registration requires CP03.')
+  if(env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'&&env.VITE_BT_PLAN04_WORKSHOPS_ENABLED!=='true')
+    throw new Error('Workshop privacy requires the private workshop surface.')
+  if(env.VITE_BT_SELFREG_WORKSHOP_NOTICE_ENABLED==='true'&&
+     (env.VITE_BT_WORKSHOP_PRIVACY_ENABLED!=='true'||env.VITE_BT_CLIENT_SELFREG_ENABLED!=='true'))
+    throw new Error('Workshop-specific registration notices require both privacy and SELFREG.')
   const key = env.VITE_SUPABASE_PUBLISHABLE_KEY
   if (key && !/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))
     throw new Error('Only a Supabase publishable key may be included in the frontend.')
@@ -67,10 +72,14 @@ export default defineConfig(({ mode }) => {
             (id) =>
               /\.test\./.test(id) ||
               (sharedPlanPresentation.test(id) && !sharedPlanPresentationEnabled) ||
+              (id.includes('/src/workshops/privacy/') && env.VITE_BT_WORKSHOP_PRIVACY_ENABLED!=='true') ||
               (!id.endsWith('.css') &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/multipunto\/(?:repository\.ts|MultipuntoDocuments\.tsx)$/.test(id)) &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/documents\/(?:operation\.ts|DocumentOperationNotice\.tsx|PdfViewer\.tsx)$/.test(id)) &&
-                !(env.VITE_BT_CLIENT_SELFREG_ENABLED==='true' && /\/src\/selfreg\/(?:contracts\.ts|Fields\.tsx|PublicRegistration\.tsx|WorkshopRegistration\.tsx)$/.test(id)) &&
+                !((env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'||env.VITE_BT_CLIENT_SELFREG_ENABLED==='true') && /\/src\/lib\/chileanRut\.ts$/.test(id)) &&
+                !(env.VITE_BT_CLIENT_SELFREG_ENABLED==='true' && /\/src\/selfreg\/PublicRegistration\.tsx$/.test(id)) &&
+                !((env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'||env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true') &&
+                  /\/src\/selfreg\/(?:contracts\.ts|operations\.ts|Fields\.tsx|WorkshopRegistration\.tsx|LinkQr\.tsx)$/.test(id)) &&
                 !(env.VITE_BT_AGENDA_ENABLED==='true' && /\/src\/agenda\//.test(id)) &&
                 !(env.VITE_BT_FINAL_ARCHIVE_ENABLED==='true' && env.VITE_BT_FLOW_LIVE_02_ENABLED==='true' && /\/src\/guided\/(?:GuidedWorkspace|progress|continuity|OperationsCenter|operations)\.(?:tsx|ts)$/.test(id)) &&
                 !(env.VITE_BT_FINAL_ARCHIVE_ENABLED==='true' && /\/src\/expedientes\//.test(id)) &&
@@ -114,6 +123,7 @@ export default defineConfig(({ mode }) => {
                   )
                 ) &&
                 !((env.VITE_BT_CP03_PRIVATE_ENABLED==='true'||env.VITE_BT_CP04_PRIVATE_ENABLED==='true')&&/\/src\/clientes\/kilometres\.ts$/.test(id)) &&
+                !(env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true' && /\/src\/clientes\/(?:cp03PilotContracts|kilometres)\.ts$/.test(id)) &&
                 !(sharedPlanPresentationEnabled && sharedPlanPresentation.test(id)) &&
                 !/\/src\/plans\/(?:planStatus\.ts|commercialContract\.ts|commercialErrors\.ts|PlanBadge\.tsx)$/.test(id) &&
                 !(env.VITE_BT_PLAN04_PRIVATE_ENABLED==='true' && /\/src\/plans\/planChanges\.ts$/.test(id)) &&
