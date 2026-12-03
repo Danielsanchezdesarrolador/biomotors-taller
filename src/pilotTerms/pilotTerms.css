@@ -1,0 +1,53 @@
+.bt-terms-card {
+  box-sizing: border-box;
+  width: min(48rem, calc(100% - 2rem));
+  margin: 1rem auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #d6e2f2;
+  border-radius: 1rem;
+  background: #fff;
+  color: #10284a;
+  box-shadow: 0 8px 26px #142f5d12;
+  overflow-wrap: anywhere;
+}
+.bt-terms-card header { display: flex; gap: .85rem; align-items: center; }
+.bt-terms-card h1, .bt-terms-card h2 { margin: 0; color: #081c37; }
+.bt-terms-card header svg { color: #0054c7; flex: none; }
+.bt-terms-card header p { margin: .25rem 0 0; }
+.bt-terms-card details {
+  background: #f4f7fb;
+  border: 1px solid #d6e2f2;
+  border-radius: .65rem;
+  padding: .65rem .8rem;
+  margin: .55rem 0;
+}
+.bt-terms-card summary { cursor: pointer; font-weight: 650; padding: .3rem 0; }
+.bt-terms-text { white-space: pre-wrap; line-height: 1.6; max-height: 22rem; overflow: auto; padding: .7rem 0; }
+.bt-terms-card button, .bt-terms-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  border: 1px solid #b9cee8;
+  border-radius: .6rem;
+  background: #f5f8fc;
+  color: #123662;
+  padding: .45rem .8rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.bt-terms-card button.bt-terms-primary { background: #0054c7; color: white; border-color: #0054c7; }
+.bt-terms-card button:disabled { cursor: default; opacity: .62; }
+.bt-terms-card :focus-visible, .bt-terms-toolbar :focus-visible { outline: 3px solid #2073da; outline-offset: 3px; }
+.bt-terms-consent { display: flex; align-items: flex-start; gap: .7rem; margin: 1rem 0; line-height: 1.5; cursor: pointer; }
+.bt-terms-consent input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: #0054c7; }
+.bt-terms-actions, .bt-terms-history li { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .8rem; }
+.bt-terms-history { padding-left: 0; }
+.bt-terms-history li { justify-content: space-between; border-top: 1px solid #d6e2f2; padding-top: .65rem; }
+.bt-terms-history span, .bt-terms-field { display: block; }
+.bt-terms-field { margin: .65rem 0; }
+.bt-terms-field input, .bt-terms-field select { display: block; box-sizing: border-box; width: 100%; margin-top: .25rem; min-height: 44px; font: inherit; }
+.bt-terms-toolbar { padding: .65rem 1rem; background: #f4f7fb; text-align: right; }
+.bt-terms-toolbar[hidden] { display: none; }

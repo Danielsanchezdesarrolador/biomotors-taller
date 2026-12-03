@@ -1,0 +1,27 @@
+import { multipuntoRepository } from '../../../src/multipunto/repository'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { UUID } from '../../../src/clientes/cp03PilotContracts'
+import type { MPDocument } from '../../../server/multipunto/protocol'
+
+export function originals(client:SupabaseClient,workshopId:string,orderId:string,assertCurrent:()=>void,
+ authorize:()=>Promise<void>,hash:(b:Uint8Array)=>Promise<string>){
+ const repository=multipuntoRepository(client,workshopId,assertCurrent)
+ async function list(){
+  await authorize();assertCurrent()
+  const info=await repository.info(orderId)
+  if(info?.version!==2||info.workshopId!==workshopId||info.orderId!==orderId||
+   !Array.isArray(info.originals)||info.originals.some(d=>!UUID.test(d.id)||d.workshop_id!==workshopId||d.order_id!==orderId||
+   !Number.isSafeInteger(d.revision)||d.revision<1||!/^[a-f0-9]{64}$/.test(d.pdf_hash)||d.byte_length<12||d.byte_length>20_000_000))
+   throw Error('PDF_SCOPE')
+  return info.originals
+ }
+ return {list,read:async(doc:MPDocument)=>{
+  const current=await list()
+  const match=current.find(d=>d.id===doc.id&&d.revision===doc.revision&&d.pdf_hash===doc.pdf_hash&&d.byte_length===doc.byte_length)
+  if(!match)throw Error('PDF_SCOPE')
+  const bytes=await repository.read(orderId,{documentId:match.id})
+  if(bytes.byteLength!==match.byte_length||await hash(bytes)!==match.pdf_hash)throw Error('PDF_INTEGRITY')
+  await authorize();assertCurrent()
+  return bytes
+ }}
+}

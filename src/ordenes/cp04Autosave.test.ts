@@ -232,3 +232,25 @@ describe('CP04 successive states preserve history without provisional OK notes',
   }finally{vi.useRealTimers()}
  })
 })
+
+it('uses the exact versioned path and retains the original OFF producer',async()=>{
+ vi.useFakeTimers()
+ try{
+   const {port}=lab()
+   const item=template[0]
+   const found={id:'12345678-1234-4234-8234-000000000015',workshop_id:b,order_id:a,vehicle_id:b,
+     category:'Multipunto · '+item.name,result:'ok',resolution:'not_applicable',note:null,recorded_by:a,
+     created_at:'2026-12-01T12:00:00Z',updated_at:'2026-12-01T12:00:00Z',resolved_at:null} satisfies Finding
+   const saveVersionedPoint=vi.fn().mockResolvedValueOnce(found).mockResolvedValueOnce(null)
+   const queue=new Cp04AutosaveQueue({scope,initialFindings:[],port:{...port,saveVersionedPoint},store:null})
+   queue.start()
+   queue.select(item.id,'ok')
+   await flush()
+   expect(saveVersionedPoint).toHaveBeenNthCalledWith(1,a,b,item.id,'ok','',null)
+   expect(port.createFinding).not.toHaveBeenCalled()
+   queue.select(template[1].id,'ok')
+   await flush()
+   expect(port.createFinding).toHaveBeenCalledTimes(1)
+   queue.stop()
+ }finally{vi.useRealTimers()}
+})

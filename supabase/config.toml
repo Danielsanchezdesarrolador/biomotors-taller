@@ -20,3 +20,24 @@ verify_jwt = true
 # Public token ingress candidate. Handler and registration gates are OFF by default.
 [functions.bt-client-selfreg-submit]
 verify_jwt = false
+
+[functions.bt-email-dispatch]
+verify_jwt = true
+
+# Resend authenticates raw payloads with Standard Webhooks signatures.
+[functions.bt-email-events]
+verify_jwt = false
+
+# Public possession challenge. The endpoint only accepts the one-time proof protocol.
+[functions.bt-email-confirm]
+verify_jwt = false
+
+[functions.bt-email-worker]
+verify_jwt = true
+
+[functions.bt-pilot-terms-worker]
+verify_jwt = true
+
+# The separate contractual channel authenticates the original webhook bytes.
+[functions.bt-pilot-terms-events]
+verify_jwt = false

@@ -77,7 +77,9 @@ def restore(manifest_path, gnupg, image='postgres:17'):
                      ['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', owner, '-d', 'postgres'], gnupg)
         decrypt_into(manifest_path.parent / 'database.dump.gpg', prefix +
                      ['pg_restore', '--exit-on-error', '-U', owner, '-d', 'postgres'], gnupg)
-        sql = Path(__file__).with_name('verify_restore.sql').read_bytes()
+        sql = (Path(__file__).with_name('verify_email_restore.sql').read_bytes() + b'\n'
+               + Path(__file__).with_name('verify_pilot_restore.sql').read_bytes() + b'\n'
+               + Path(__file__).with_name('verify_restore.sql').read_bytes())
         result = subprocess.run(prefix + ['psql', '-X', '-q', '-A', '-t', '-v',
                                 'ON_ERROR_STOP=1', '-U', owner, '-d', 'postgres'],
                                 input=sql, capture_output=True)

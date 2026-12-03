@@ -39,6 +39,15 @@ if (process.env.VITE_BT_CREATOR_PRIVACY_ENABLED === 'true') {
 } else {
   assert.equal(creatorPrivacyModules.length,0,'Creator privacy must stay excluded while OFF')
 }
+const pilotTermsModules = modules.filter(id => id.startsWith('src/pilotTerms/'))
+if (process.env.VITE_BT_PILOT_TERMS_ENABLED === 'true') {
+  assert.equal(process.env.VITE_BT_CREATOR_PRIVACY_ENABLED, 'true', 'Pilot terms require Creator privacy')
+  assert.equal(process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED, 'true', 'Pilot terms require Workshop privacy')
+  for (const module of ['CreatorTerms.tsx','WorkshopTerms.tsx','repository.ts'])
+    assert.ok(pilotTermsModules.includes('src/pilotTerms/' + module), 'Missing scoped pilot terms module: ' + module)
+} else {
+  assert.equal(pilotTermsModules.length, 0, 'Pilot terms must stay excluded while OFF')
+}
 const plan04PrivateEnabled = process.env.VITE_BT_PLAN04_PRIVATE_ENABLED === 'true'
 if (plan04PrivateEnabled) {
   assert.equal(process.env.VITE_BT_CREATOR_PRIVATE_ENABLED,'true','Personal plan UI needs private creator gate')
@@ -56,6 +65,10 @@ if(recordsEnabled) assert.equal(process.env.VITE_BT_CP03_PRIVATE_ENABLED,'true',
 else assert.ok(modules.every(id=>!id.includes('src/records/')),'Record management must stay excluded until approved rollout')
 const cp03PrivateEnabled = process.env.VITE_BT_CP03_PRIVATE_ENABLED === 'true'
 const privacyEnabled = process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'
+const archivedEmailEnabled=process.env.VITE_BT_ARCHIVED_EMAIL_ENABLED==='true'
+assert.ok(modules.every(id=>!id.includes('src/email/') ||
+  (archivedEmailEnabled&&/^src\/email\/(?:ConfirmRecipient\.tsx|confirmRecipient\.css)$/.test(id))),
+  'Only the gated recipient confirmation may enter the public bundle')
 const selfregEnabled = process.env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'
 if(process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED!=='true') assert.ok(modules.every(id=>!id.includes('src/workshops/privacy/')),'Privacy must stay excluded while OFF')
 if(selfregEnabled) assert.equal(cp03PrivateEnabled,true,'Client registration requires CP03')
@@ -101,7 +114,7 @@ if (!cp04PrivateEnabled) {
   assert.ok(
     modules.every(
       (id) =>
-        !/(?:Cp04(?:PrivatePanel|OrdersView|MultipuntoChecklist|MultipuntoPdfPreview)|cp04(?:Contracts|Repository|Draft|Multipunto|Autosave|InspectionPdf))\.(?:ts|tsx|js)/.test(
+        !/(?:Cp04(?:PrivatePanel|OrdersView|MultipuntoChecklist|MultipuntoPdfPreview|PcPending)|cp04(?:Contracts|Repository|Draft|Multipunto|Autosave|InspectionPdf|DesktopWrite|VersionedWrite|PcRepository))\.(?:ts|tsx|js)/.test(
           id
         )
     ),
@@ -134,6 +147,8 @@ assert.ok(
   modules.every(
     (id) =>
       id.endsWith('.css') ||
+      (archivedEmailEnabled && /^src\/email\/ConfirmRecipient\.tsx$/.test(id)) ||
+      (process.env.VITE_BT_PILOT_TERMS_ENABLED === 'true' && /^src\/pilotTerms\/(?:CreatorTerms\.tsx|WorkshopTerms\.tsx|repository\.ts)$/.test(id)) ||
       (privacyEnabled && privacyValidation.test(id)) ||
       ((selfregEnabled||process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true')&&/^src\/lib\/chileanRut\.ts$/.test(id)) ||
       (selfregEnabled&&/^src\/selfreg\/PublicRegistration\.tsx$/.test(id)) ||
@@ -167,7 +182,7 @@ assert.ok(
           id
         )) ||
       (cp04PrivateEnabled &&
-        /src\/ordenes\/(?:Cp04(?:PrivatePanel|OrdersView|MultipuntoChecklist|MultipuntoPdfPreview)|cp04(?:Contracts|Repository|Draft|Multipunto|Autosave|InspectionPdf))\.(?:ts|tsx|js)/.test(
+        /src\/ordenes\/(?:Cp04(?:PrivatePanel|OrdersView|MultipuntoChecklist|MultipuntoPdfPreview|PcPending)|cp04(?:Contracts|Repository|Draft|Multipunto|Autosave|InspectionPdf|DesktopWrite|VersionedWrite|PcRepository))\.(?:ts|tsx|js)/.test(
           id
         )) ||
       (cp04PrivateEnabled &&

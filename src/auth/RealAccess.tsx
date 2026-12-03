@@ -1,5 +1,5 @@
 import {invalidateDocuments,setDocumentAuthority} from './documentAccess'
-import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react'
 import { AccessScreens } from '../access/AccessScreens'
 import { TechnicianReview } from '../access/TechnicianReview'
 import type { AccessPage, AccessPresentation } from '../access/accessContract'
@@ -12,6 +12,9 @@ import { clearPrivateScreen, clearOperationalDrafts } from '../official/privateS
 import { clearCp03Draft } from '../official/privateDraft'
 import './auth.css'
 import { PersonalHome } from './PersonalHome'
+const WorkshopTerms = import.meta.env.VITE_BT_PILOT_TERMS_ENABLED === 'true'
+  ? lazy(() => import('../pilotTerms/WorkshopTerms')) : null
+
 const roleNames: Record<Role, string> = {
   owner: 'Propietario',
   admin: 'Administrador',
@@ -196,8 +199,16 @@ export function RealAccess({
   const creatorView = CreatorPanel
     ? <CreatorPanel key={privateScope} controller={controller} onBack={()=>{setCreatorOpen(false);refreshAccess()}}/>
     : <p role="status">{creatorLoadError?'No se pudo cargar el panel del creador.':'Cargando panel privado del creador…'}</p>
+  const withContract=(workspace:ReactNode)=>{
+    const terms = state.context
+    if (!WorkshopTerms || !terms) return workspace
+    return <Suspense fallback={<p role="status">Consultando el contrato del taller…</p>}>
+      <WorkshopTerms key={privateScope} controller={controller} workshop={terms.workshop.id}
+        owner={terms.role === 'owner'} onAccepted={refreshAccess}>{workspace}</WorkshopTerms>
+    </Suspense>
+  }
   const withAccountViews=(workspace:ReactNode)=><>
-    <div hidden={(creatorOpen&&creatorAccess)||personalOpen} inert={(creatorOpen&&creatorAccess)||personalOpen}>{workspace}</div>
+    <div hidden={(creatorOpen&&creatorAccess)||personalOpen} inert={(creatorOpen&&creatorAccess)||personalOpen}>{withContract(workspace)}</div>
     {personalVisited&&<div hidden={!personalOpen||(creatorOpen&&creatorAccess)} inert={!personalOpen||(creatorOpen&&creatorAccess)}>{personalView}</div>}
     {creatorOpen&&creatorAccess&&creatorView}
   </>
@@ -215,7 +226,7 @@ export function RealAccess({
     const { workshop, role } = state.context
     if(role==='mechanic' && import.meta.env.VITE_BT_PLAN04_WORKSHOPS_ENABLED==='true' && Mechanic) return withAccountViews(<Mechanic key={privateScope} controller={controller} plan={planStatus} controls={controls}/>)
     if (role === 'mechanic')
-      return (
+      return withContract(
         <TechnicianReview
           onNavigate={logout}
           session={

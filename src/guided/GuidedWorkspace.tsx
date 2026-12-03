@@ -8,7 +8,8 @@ import type {AuthController,Context} from '../auth/controller'
 import type {SupabaseClient} from '@supabase/supabase-js'
 import {cp03PilotRepository} from '../clientes/cp03PilotRepository'
 import {Cp03PilotDirectoryView} from '../clientes/cp03PilotDirectoryView'
-import {cp04Repository} from '../ordenes/cp04Repository'
+import {cp04PcRepository} from '../ordenes/cp04PcRepository'
+import {Cp04PcPending} from '../ordenes/Cp04PcPending'
 import {type OrderWithVehicle,type Finding} from '../ordenes/cp04Contracts'
 import {Cp04MultipuntoPdfPreview} from '../ordenes/Cp04MultipuntoPdfPreview'
 import {Cp04MultipuntoChecklist} from '../ordenes/Cp04MultipuntoChecklist'
@@ -29,17 +30,17 @@ const findingResolutions={not_applicable:'Sin reparación pendiente',pending:'Re
 const actions=['Guardar y continuar a recepción','Confirmar e iniciar inspección','Finalizar inspección y preparar cotización','Emitir y continuar a aprobación','Confirmar e iniciar trabajos','Finalizar trabajos y preparar entrega','Confirmar entrega y abrir expediente','Confirmar expediente definitivo']
 const stages=['Cliente y vehículo','Recepción','Inspección multipunto','Cotización','Aprobación del cliente','Ejecución de trabajos','Entrega del vehículo','Expediente final']
 const empty:Evidence={order:false,inspection:false,issued:false,approval:false,execution:false,handover:false,archive:false}
-function ports(client:SupabaseClient,context:Context){
- const directory=cp03PilotRepository(client,context),orders=cp04Repository(client,context),quotes=cp05Repository(client,context),archive=finalArchiveRepository(client,context)
+function ports(client:SupabaseClient,context:Context,controller:AuthController){
+ const directory=cp03PilotRepository(client,context),orders=cp04PcRepository(client,context,controller),quotes=cp05Repository(client,context),archive=finalArchiveRepository(client,context)
  const live=flowLiveCandidate(client,context,{explicitlyApproved:true})
  return {directory,orders,quotes,archive,live,dispose(){directory.dispose();orders.dispose();quotes.dispose();archive.dispose();live.dispose()}}
 }
 type Ports=ReturnType<typeof ports>
 export default function GuidedWorkspace({controller,onClose,start,onAgenda,isActive=true,onPendingChange,onVisitChange}:{controller:AuthController;onClose:()=>void;onAgenda?:()=>void;isActive?:boolean;onPendingChange?:(pending:boolean)=>void;onVisitChange?:(identity:{orderId:string;vehicleId:string})=>void;start?:{vehicleId?:string;orderId?:string}}){
  const [bound,setBound]=useState<{client:SupabaseClient;context:Context;p:Ports}|null>(null),[denied,setDenied]=useState(false)
- useEffect(()=>{let alive=true;let p:Ports|undefined;let boundScope=""
-  const unsubscribe=controller.subscribe(()=>{const s=controller.getSnapshot();if(!['authorized','restricted'].includes(s.phase)||!s.context||!canOpen(s.context)||(boundScope!==""&&boundScope!==s.context.userId+":"+s.context.workshop.id+":"+s.context.role)){setDenied(true);p?.dispose()}else if(s.context)setBound(previous=>previous&&previous.context!==s.context?{...previous,context:s.context!}:previous)})
-  void controller.directoryClient().then(client=>{const s=controller.getSnapshot();if(!alive)return;if(!client||!s.context||!canOpen(s.context))return setDenied(true);boundScope=s.context.userId+":"+s.context.workshop.id+":"+s.context.role;p=ports(client,s.context);setBound({client,context:s.context,p})}).catch(()=>setDenied(true))
+ useEffect(()=>{let alive=true;let p:Ports|undefined;let boundScope="";let boundAuthority:number|undefined
+  const unsubscribe=controller.subscribe(()=>{const s=controller.getSnapshot();if(!['authorized','restricted'].includes(s.phase)||!s.context||!canOpen(s.context)||(boundScope!==""&&(boundScope!==s.context.userId+":"+s.context.workshop.id+":"+s.context.role||boundAuthority!==s.authorityVersion))){setDenied(true);p?.dispose()}else if(s.context)setBound(previous=>previous&&previous.context!==s.context?{...previous,context:s.context!}:previous)})
+  void controller.directoryClient().then(client=>{const s=controller.getSnapshot();if(!alive)return;if(!client||!s.context||!canOpen(s.context))return setDenied(true);boundScope=s.context.userId+":"+s.context.workshop.id+":"+s.context.role;boundAuthority=s.authorityVersion;p=ports(client,s.context,controller);setBound({client,context:s.context,p})}).catch(()=>setDenied(true))
   return()=>{alive=false;unsubscribe();p?.dispose()}
  },[controller])
  return denied?<div role="alert">No está habilitado este recorrido para tu sesión o taller. <button onClick={onClose}>Cerrar</button></div>:bound?<Workspace {...bound} start={start} onClose={onClose} onAgenda={onAgenda} isActive={isActive} onPendingChange={onPendingChange} onVisitChange={onVisitChange}/>:<p role="status">Verificando acceso al recorrido…</p>
@@ -63,7 +64,8 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
  const vehicleSelection=useRef('')
  const selectVehicle=useCallback((id:string)=>{vehicleSelection.current=id;setVehicle(id)},[])
  const [findings,setFindings]=useState<Finding[]>([]),[quote,setQuote]=useState<Quote|null>(null),[revision,setRevision]=useState<Revision|null>(null)
- const [evidence,setEvidence]=useState(empty),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[outstanding,setOutstanding]=useState(0),[incomplete,setIncomplete]=useState(false)
+ const [evidence,setEvidence]=useState(empty),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[queueOutstanding,setOutstanding]=useState(0),[pcPending,setPcPending]=useState(0),[incomplete,setIncomplete]=useState(false)
+ const outstanding=queueOutstanding+pcPending
  const [archiveRow,setArchiveRow]=useState<ArchiveRow|undefined>()
  const [quotePending,setQuotePending]=useState(false)
  const [customerName,setCustomerName]=useState('')
@@ -195,6 +197,7 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
    {step===0&&order&&<section className="guided-reception"><h3>Cliente y vehículo de esta visita</h3><p>{customerName}</p><p>{order.vehicle.plate} · {order.vehicle.make} {order.vehicle.model}</p><p>La OT conserva su cliente y vehículo originales. Para otro ingreso, guarda y sal e inicia una visita nueva.</p></section>}
    {step===0&&!order&&<><details><summary>Continuar trabajo confirmado</summary>{orders.map(x=><button key={x.order.id} disabled={busy} onClick={()=>void resume(x.order.id)}>{x.vehicle.plate??'Sin patente'} · {x.order.complaint} · Continuar</button>)}</details><Cp03PilotDirectoryView onSelectedVehicle={selectVehicle} guided initialVehicleId={vehicle||undefined} registerSave={registerSave} onPendingChange={setQuotePending} vehicleActionLabel="Usar este vehículo en el recorrido" repository={p.directory} role={context.role} workshopName={context.workshop.name} draftScope={{userId:context.userId,workshopId:context.workshop.id}} onVehicleQuotes={id=>{selectVehicle(id);setNotice('Vehículo seleccionado; confirma el vínculo para continuar.')}}/>{vehicle&&<p>Vehículo seleccionado para este recorrido.</p>}</>}
    {step===1&&<section className="guided-reception"><label>Motivo de ingreso<textarea value={complaint} disabled={!!order||busy} onChange={e=>setComplaint(e.target.value)}/></label><label>Kilometraje<input aria-label="Kilometraje" inputMode="numeric" value={km} disabled={!!order||busy} onChange={e=>setKm(e.target.value)}/>{(()=>{try{parseKilometres(km);return null}catch(e){return <small role="alert">{(e as Error).message}</small>}})()}</label>{order&&<p>Recepción ya registrada. No se creará otra orden.</p>}{orders.filter(x=>x.vehicle.id===vehicle&&x.order.status!=='closed').map(x=><button key={x.order.id} onClick={()=>void resume(x.order.id)} disabled={busy}>Continuar OT {x.order.id.slice(0,8)}</button>)}</section>}
+   {step===2&&order&&context.inspectionEnabled!==false&&<Cp04PcPending repository={p.orders} orderId={order.order.id} vehicleId={order.vehicle.id} onRefreshed={setFindings} onPending={setPcPending}/>}
    {step===2&&context.inspectionEnabled!==false&&order&&<p role="status">{inspectionSummary.recorded?'Inspección registrada':'Sin inspección registrada'} · {inspectionSummary.reviewed} revisados · {inspectionSummary.notChecked} declarados sin revisar · {inspectionSummary.resolved} resueltos. Los restantes conservan su estado.</p>}
    {step===2&&context.inspectionEnabled===false&&<p>Tu plan no incluye inspección multipunto. Continúa a cotización; no se generan hallazgos.</p>}
    {step===2&&context.inspectionEnabled===false&&<BasicInspectionPromotion/>}{step===2&&order&&['ready','closed'].includes(order.order.status)&&<p role="status">{blockMessages.readonly}</p>}{step===2&&context.inspectionEnabled!==false&&order&&<Cp04MultipuntoChecklist findings={findings} repository={p.orders} scope={{userId:context.userId,workshopId:context.workshop.id,orderId:order.order.id,vehicleId:order.vehicle.id}} onSaved={f=>setFindings(rows=>[...rows.filter(x=>x.id!==f.id),f])} onQueueChange={(n,i)=>{setOutstanding(n);setIncomplete(i)}} onBack={()=>{if(!outstanding&&!incomplete)setStep(1)}} disabled={busy} readOnly={['ready','closed'].includes(order.order.status)} plate={order.vehicle.plate}/>}

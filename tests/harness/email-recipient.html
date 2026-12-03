@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Correo sintético</title></head>
+<body><main id="root"></main><script type="module">
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { ArchivedEmailAction } from '../../src/expedientes/ArchivedEmailAction.tsx'
+const kinds=['quote','report','handover']
+const names={quote:'Cotización',report:'Informe de ejecución',handover:'Constancia de entrega'}
+const stages=new Map()
+window.approveSyntheticEmail=(kind)=>{if(stages.get(kind)==='mailbox_pending')stages.set(kind,'mailbox_authorized')}
+const repository={
+ emailStatus:async(_,kind)=>stages.get(kind)??'not_requested',
+ sendEmail:async(_,kind,intent)=>{
+  if(!/^[a-f0-9-]{36}$/.test(intent))throw Error('INTENT')
+  const next=stages.get(kind)==='mailbox_authorized'?'accepted':'mailbox_pending'
+  stages.set(kind,next)
+  return next
+ },
+}
+createRoot(document.getElementById('root')).render(kinds.map(kind=>React.createElement('section',{key:kind,'aria-label':names[kind]},
+ React.createElement(ArchivedEmailAction,{repository,revisionId:'synthetic-revision',kind}))))
+</script></body></html>

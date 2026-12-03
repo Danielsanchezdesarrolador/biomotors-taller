@@ -16,6 +16,9 @@ export default defineConfig(({ mode }) => {
   if (env.VITE_BT_PLAN04_PRIVATE_ENABLED === 'true' &&
       (env.VITE_BT_CREATOR_PRIVATE_ENABLED !== 'true' || env.VITE_BT_AUTH_R1_ENABLED !== 'true'))
     throw new Error('Personal plans require verified R1 Auth and private Creator permissions.')
+  const pilotTermsEnabled = env.VITE_BT_PILOT_TERMS_ENABLED === 'true'
+  if (pilotTermsEnabled && (env.VITE_BT_CREATOR_PRIVACY_ENABLED !== 'true' || env.VITE_BT_WORKSHOP_PRIVACY_ENABLED !== 'true'))
+    throw new Error('Pilot terms require the private Workshop and Creator privacy surfaces.')
   if (env.VITE_BT_CREATOR_PRIVACY_ENABLED === 'true' && env.VITE_BT_CREATOR_PRIVATE_ENABLED !== 'true')
     throw new Error('Creator privacy requires the private Creator console.')
   if (env.VITE_BT_CREATOR_PRIVATE_ENABLED === 'true' && env.VITE_BT_AUTH_R1_ENABLED !== 'true')
@@ -58,6 +61,27 @@ export default defineConfig(({ mode }) => {
       visualBoundaries(),
       react(),
       {
+        name:'cp04-private-csp',
+        apply:'build',
+        transformIndexHtml(){
+          if(env.VITE_BT_CP04_PRIVATE_ENABLED!=='true')return
+          const connect=["'self'"]
+          if(env.VITE_SUPABASE_URL){
+            const backend=new URL(env.VITE_SUPABASE_URL)
+            if(backend.protocol!=='https:'&&!(backend.protocol==='http:'&&['127.0.0.1','localhost'].includes(backend.hostname)))
+              throw Error('Unsafe CP04 API origin')
+            connect.push(backend.origin,backend.origin.replace(/^http/,'ws'))
+          }
+          const csp=[
+            "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data: blob: "+(connect[1]??''), "font-src 'self' data:",
+            "connect-src "+connect.join(' '), "frame-src 'self' blob:", "worker-src 'self' blob:",
+            "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+          ].join('; ')
+          return [{tag:'meta',attrs:{'http-equiv':'Content-Security-Policy',content:csp},injectTo:'head-prepend' as const}]
+        },
+      },
+      {
         name: 'official-public-boundary',
         generateBundle() {
           const files = [...this.getModuleIds()].map((id) => normalizePath(id))
@@ -74,12 +98,17 @@ export default defineConfig(({ mode }) => {
             (id) =>
               /\.test\./.test(id) ||
               (sharedPlanPresentation.test(id) && !sharedPlanPresentationEnabled) ||
+              (id.includes('/src/email/') && (env.VITE_BT_ARCHIVED_EMAIL_ENABLED!=='true' ||
+                !/\/src\/email\/(?:ConfirmRecipient\.tsx|confirmRecipient\.css)$/.test(id))) ||
+              (id.includes('/src/pilotTerms/') && !pilotTermsEnabled) ||
               (id.includes('/src/workshops/privacy/') && env.VITE_BT_WORKSHOP_PRIVACY_ENABLED!=='true') ||
               (/\/src\/creator\/(?:CreatorPrivacy\.tsx|creatorPrivacy\.css)$/.test(id) && env.VITE_BT_CREATOR_PRIVACY_ENABLED!=='true') ||
               (!id.endsWith('.css') &&
+                !(pilotTermsEnabled && /\/src\/pilotTerms\/(?:CreatorTerms\.tsx|WorkshopTerms\.tsx|repository\.ts)$/.test(id)) &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/multipunto\/(?:repository\.ts|MultipuntoDocuments\.tsx)$/.test(id)) &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/documents\/(?:operation\.ts|DocumentOperationNotice\.tsx|PdfViewer\.tsx)$/.test(id)) &&
                 !((env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'||env.VITE_BT_CLIENT_SELFREG_ENABLED==='true') && /\/src\/lib\/chileanRut\.ts$/.test(id)) &&
+                !(env.VITE_BT_ARCHIVED_EMAIL_ENABLED==='true' && /\/src\/email\/ConfirmRecipient\.tsx$/.test(id)) &&
                 !(env.VITE_BT_CLIENT_SELFREG_ENABLED==='true' && /\/src\/selfreg\/PublicRegistration\.tsx$/.test(id)) &&
                 !((env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'||env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true') &&
                   /\/src\/selfreg\/(?:contracts\.ts|operations\.ts|Fields\.tsx|WorkshopRegistration\.tsx|LinkQr\.tsx)$/.test(id)) &&
@@ -109,7 +138,7 @@ export default defineConfig(({ mode }) => {
                 ) &&
                 !(
                   env.VITE_BT_CP04_PRIVATE_ENABLED === 'true' &&
-                  /\/src\/ordenes\/(?:Cp04(?:PrivatePanel|OrdersView|MultipuntoChecklist|MultipuntoPdfPreview)|cp04(?:Contracts|Repository|Draft|Multipunto|Autosave|InspectionPdf))\.(?:ts|tsx|js)/.test(
+                  /\/src\/ordenes\/(?:Cp04(?:PrivatePanel|OrdersView|MultipuntoChecklist|MultipuntoPdfPreview|PcPending)|cp04(?:Contracts|Repository|Draft|Multipunto|Autosave|InspectionPdf|DesktopWrite|VersionedWrite|PcRepository))\.(?:ts|tsx|js)/.test(
                     id
                   )
                 ) &&

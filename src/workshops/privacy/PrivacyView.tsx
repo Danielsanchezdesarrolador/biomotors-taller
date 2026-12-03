@@ -4,9 +4,9 @@ import { Button, Surface, StatusMessage } from '../../design-system/primitives'
 import { fieldKeys, profileFields, requiredField, validField, type Notice, type PrivacyState, type Profile } from './model'
 import './privacy.css'
 
-export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTerms,busy,message,registration}:{
+export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTerms,busy,message,registration,digitalContract}:{
   state:PrivacyState;profile:Profile;onEdit:(profile:Profile)=>void;onSave:()=>void;onCancel:()=>void;
-  onRequest:()=>void;onTerms:(rev:number,ref:string,version:string,digest:string)=>void;busy:boolean;message:string;registration?:ReactNode
+  onRequest:()=>void;onTerms:(rev:number,ref:string,version:string,digest:string)=>void;busy:boolean;message:string;registration?:ReactNode;digitalContract?:boolean
 }) {
   const [page,setPage]=useState<'data'|'notice'|'registration'>('data')
   const [confirm,setConfirm]=useState(false)
@@ -20,12 +20,17 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
   const progress = Math.round(complete*100/total)
   const notice=state.notice
   const approved=notice?.status==='approved'
-  const noticeTitle=approved?'Aprobado':notice?.status==='pending'?'Pendiente de aprobación':state.complete?'Borrador':'Incompleto'
+  const noticeTitle=approved?'Aprobado':notice?.status==='pending'?'Pendiente de aprobación':notice?.status==='superseded'?'Sustituido':state.complete?'Borrador':'Incompleto'
   const steps = [
     ['Datos empresariales completos',state.complete],['Aviso de privacidad aprobado',approved],
     ['Condiciones contractuales aceptadas',state.termsAccepted],['Autorización de autorregistro',state.technicalAuthorized],
   ] as const
-  const text=notice?.rendered??state.preview
+  const text=notice?.status==='superseded'?state.preview:notice?.rendered??state.preview
+  const showContract=()=>{
+    const title=document.getElementById('bt-terms-title')
+    if(title)title.scrollIntoView({block:'start'})
+    else document.getElementById('bt-workshop-terms-receipts')?.click()
+  }
   return <div className="bt-privacy">
     <div className="bt-privacy-crumb"><Store size={18} aria-hidden /> Mi taller <ChevronRight size={14} aria-hidden/> Datos empresariales y privacidad</div>
     <header className={'bt-privacy-heading '+(page==='data'?'':'bt-privacy-hero')}>
@@ -107,7 +112,8 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
           <header><Store aria-hidden/><div><strong>{state.profile.name}</strong><p>{state.profile.address}</p></div></header>
           {text.split('\n\n').map((section,index)=>index===0?<h3 key={index}>{section}</h3>:<p key={index}>{section}</p>)}
         </article>:<p>Guarda los datos empresariales para generar el borrador.</p>}
-        {!notice&&state.previewHash&&<div className="bt-privacy-actions">
+        {digitalContract&&<Button onClick={showContract}>Consultar contrato del taller</Button>}
+        {(!notice||notice.status==='superseded')&&state.previewHash&&<div className="bt-privacy-actions">
           <label className="bt-privacy-check"><input checked={confirm} type="checkbox" onChange={e=>setConfirm(e.target.checked)}/> Confirmo los datos mostrados y este texto exacto.</label>
           <Button variant="primary" disabled={busy||!confirm} onClick={onRequest}>Confirmar y solicitar aprobación</Button>
         </div>}
@@ -121,7 +127,12 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
       <div className="bt-privacy-columns"><Surface className="bt-privacy-card"><h2><Link2 aria-hidden/> Generación de enlaces y códigos QR</h2>
         <p>Comparte un enlace con tus clientes para que envíen los datos de su vehículo.</p>
         {registration||<><Button disabled>Generar enlaces y códigos QR</Button><p className="bt-privacy-info">Completa los requisitos pendientes y espera la autorización técnica del servicio.</p></>}
-        {approved&&notice?.terms_ref&&notice.terms_version&&notice.terms_sha256&&!state.termsAccepted&&
+        {digitalContract&&<div className="bt-privacy-actions bt-privacy-contract">
+          <h3>Condiciones contractuales</h3>
+          <p>{state.termsAccepted?'Comprobante electrónico vinculado al aviso.':'El servidor vinculará el comprobante electrónico cuando coincidan taller, referencia, versión y huella.'}</p>
+          <Button onClick={showContract}>Consultar contrato del taller</Button>
+        </div>}
+        {!digitalContract&&approved&&notice?.terms_ref&&notice.terms_version&&notice.terms_sha256&&!state.termsAccepted&&
           <ContractAcceptance key={notice.revision+'-'+notice.terms_sha256} notice={notice} busy={busy} onTerms={onTerms}/>}
       </Surface><Surface className="bt-privacy-card"><h2><ShieldCheck aria-hidden/> Estado del servicio</h2>
         <p>{state.operations.canAdmit?'Autorizado por servidor':'No activo'}</p><p>{state.eligible?'Plan comercial elegible.':'El plan actual no habilita la recepción por enlace.'}</p>

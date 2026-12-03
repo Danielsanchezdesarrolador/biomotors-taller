@@ -143,7 +143,7 @@ function PrivacyPanel({controller}:{controller:AuthController}){
         {!n.currentProfile&&<p role="status">La identidad cambió. Debe solicitarse un nuevo aviso.</p>}
         {n.status==='pending'&&!n.templateApproved&&<p>El taller debe solicitar otra versión con una plantilla aprobada.</p>}
         <p className="creator-help">Condiciones: {n.termsAccepted?'Aceptadas':'Pendientes'} · Autorización: {n.technicalAuthorized?'Registrada':'No registrada'} · Admisión SQL: {n.admissionConfigured?'Configurada':'Cerrada'}</p>
-        {!workshop?<button className="creator-refresh" type="button" onClick={()=>open(n.workshopId)}>Revisar solicitud e historial</button>:<NoticeActions key={n.version+':'+n.sha256+':'+n.status+':'+n.technicalAuthorized} notice={n} busy={busy} run={perform}/>}
+        {!workshop?<button className="creator-refresh" type="button" onClick={()=>open(n.workshopId)}>Revisar solicitud e historial</button>:<NoticeActions key={n.version+':'+n.sha256+':'+n.status+':'+n.technicalAuthorized} notice={n} busy={busy} run={perform} controller={controller}/>}
       </article>)}</div>
       <div className="creator-privacy-toolbar">
         <button className="creator-refresh" type="button" disabled={busy||offset===0} onClick={()=>setOffset(Math.max(0,offset-25))}>Anterior</button>
@@ -154,7 +154,9 @@ function PrivacyPanel({controller}:{controller:AuthController}){
   </>
 }
 type Run=(name:string,args:Record<string,unknown>,verify:(x:Overview)=>boolean)=>Promise<void>
-function NoticeActions({notice:n,busy,run}:{notice:Notice;busy:boolean;run:Run}){
+function NoticeActions({notice:n,busy,run,controller}:{notice:Notice;busy:boolean;run:Run;controller:AuthController}){
+  const [digital,setDigital]=useState<{ref:string;version:string;hash:string}|null|undefined>(
+    import.meta.env.VITE_BT_PILOT_TERMS_ENABLED==='true'?undefined:null)
   const [verified,setVerified]=useState(false)
   const [ref,setRef]=useState('')
   const [version,setVersion]=useState('')
@@ -168,6 +170,18 @@ function NoticeActions({notice:n,busy,run}:{notice:Notice;busy:boolean;run:Run})
     if(n.rendered!==null)void hashBytes(new TextEncoder().encode(n.rendered).buffer).then(h=>{if(active)setVerified(h===n.sha256)}).catch(()=>{})
     return()=>{active=false;fileEpoch.current++}
   },[n.rendered,n.sha256])
+  useEffect(()=>{
+    if(import.meta.env.VITE_BT_PILOT_TERMS_ENABLED!=='true')return
+    let active=true
+    void rpc(controller,'bt_pilot_terms_creator_state',{w:n.workshopId}).then(value=>{
+      if(!active)return
+      const next=value as {currentOffer:unknown;privacyRef:string;version:string;termsSha:string}
+      if(next.currentOffer===null)setDigital(null)
+      else if(refPattern.test(next.privacyRef)&&docVersionPattern.test(next.version)&&digest.test(next.termsSha))
+        setDigital({ref:next.privacyRef,version:next.version,hash:next.termsSha})
+    }).catch(()=>{})
+    return()=>{active=false}
+  },[controller,n.workshopId])
   async function hashDocument(file:File|undefined){
     const current=++fileEpoch.current
     setDocHash('');setConfirmed(false);setFileError('');setFileBusy(false)
@@ -187,7 +201,16 @@ function NoticeActions({notice:n,busy,run}:{notice:Notice;busy:boolean;run:Run})
     <div className="creator-privacy-text">{n.rendered}</div>
     <p className="creator-help">SHA-256: <code>{n.sha256}</code> · {verified?'Texto verificado':'Texto no verificado'}</p>
     {n.termsRef&&<p className="creator-help">Referencia contractual: {n.termsRef} · {n.termsVersion} · <code>{n.termsSha256}</code></p>}
-    {canApprove&&<div className="creator-privacy-fields">
+    {canApprove&&digital===undefined&&<p role="status">Verifica la oferta electrónica vigente antes de aprobar el aviso.</p>}
+    {canApprove&&digital&&<div className="creator-privacy-fields">
+      <p>Oferta {digital.version} · {digital.ref} · <code>{digital.hash}</code></p>
+      <label className="creator-privacy-check"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>
+        Confirmo la revisión del aviso exacto para este taller.</label>
+      <button className="creator-submit" type="button" disabled={busy||!confirmed}
+        onClick={()=>void run('bt_pilot_terms_approve_notice',{w:n.workshopId,rev:n.revision},
+          x=>match(x)?.status==='approved'&&match(x)?.termsRef===digital.ref&&match(x)?.termsSha256===digital.hash)}>Aprobar aviso</button>
+    </div>}
+    {canApprove&&digital===null&&<div className="creator-privacy-fields">
       <label>Referencia privada e inmutable del contrato<input value={ref} maxLength={180} onChange={e=>{setRef(e.target.value);setConfirmed(false)}}/></label>
       <label>Versión contractual<input value={version} maxLength={80} onChange={e=>{setVersion(e.target.value);setConfirmed(false)}}/></label>
       <label>Seleccionar ejemplar contractual exacto (no se sube)<input type="file" disabled={busy||fileBusy} onChange={e=>void hashDocument(e.target.files?.[0])}/></label>

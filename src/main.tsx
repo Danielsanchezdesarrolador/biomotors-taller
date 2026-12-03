@@ -6,6 +6,18 @@ import './styles.css'
 import './premium.css'
 
 async function boot() {
+ const [entryRoute, entryQuery] = window.location.hash.slice(1).split('?')
+ if (import.meta.env.VITE_BT_ARCHIVED_EMAIL_ENABLED === 'true' && entryRoute === '/confirmar-correo') {
+   const fragment = new URLSearchParams(entryQuery)
+   const token = fragment.size === 1 ? fragment.get('t') ?? '' : ''
+   window.history.replaceState(null, '', '/#/confirmar-correo')
+   const root = document.getElementById('root')
+   if (!root) throw new Error('No se encontró el contenedor principal')
+   const { default: ConfirmRecipient } = await import('./email/ConfirmRecipient')
+   createRoot(root).render(<ConfirmRecipient token={token} />)
+   return
+ }
+
  const receivedAt=Date.now()
  let entry = import.meta.env.VITE_BT_PLAN04_WORKSHOPS_ENABLED === 'true'
    ? {pathname:window.location.pathname,search:window.location.search,hash:window.location.hash} : null

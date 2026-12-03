@@ -9,6 +9,7 @@ import { PrivacyView } from './PrivacyView'
 const Registration = lazy(()=>import('../../selfreg/WorkshopRegistration'))
 const publicSelfreg=import.meta.env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'
 export default function WorkshopPrivacy({controller,workshopId}:{controller:AuthController;workshopId:string}){
+  const [digitalContract,setDigitalContract]=useState(import.meta.env.VITE_BT_PILOT_TERMS_ENABLED==='true')
   const [state,setState]=useState<PrivacyState|null>(null)
   const [profile,setProfile]=useState<Profile>(blankProfile)
   const [client,setClient]=useState<SupabaseClient|null>(null)
@@ -23,6 +24,12 @@ export default function WorkshopPrivacy({controller,workshopId}:{controller:Auth
     setBusy(true);setMessage('')
     try{
       const response=await workshopRpc(controller,name,{w:workshopId,...args}) as PrivacyState
+      if(import.meta.env.VITE_BT_PILOT_TERMS_ENABLED==='true'){
+        try{
+          const terms=await workshopRpc(controller,'bt_pilot_terms_state',{w:workshopId}) as {workshopId?:string;status?:string}
+          if(current===revision.current)setDigitalContract(terms?.workshopId!==workshopId||terms.status!=='off')
+        }catch{if(current===revision.current)setDigitalContract(true)}
+      }
       if(current!==revision.current)return
       if(response?.workshopId!==workshopId||!Number.isSafeInteger(response.revision)||!Array.isArray(response.history))throw Error('INVALID_RESPONSE')
       setState(response);setProfile({...blankProfile,...response.profile})
@@ -46,7 +53,7 @@ export default function WorkshopPrivacy({controller,workshopId}:{controller:Auth
     {message&&<button type="button" onClick={()=>void perform('bt_privacy_read')}>Volver a cargar</button>}</section>
   const userId=controller.getSnapshot().context?.userId
   const operations={...state.operations,canAdmit:publicSelfreg&&state.operations?.canAdmit===true}
-  return <PrivacyView state={{...state,operations}} profile={profile} busy={busy} message={message} onEdit={setProfile}
+  return <PrivacyView state={{...state,operations}} profile={profile} digitalContract={digitalContract} busy={busy} message={message} onEdit={setProfile}
     onSave={()=>{try{void perform('bt_privacy_save',{expected:state.revision,p:normalizedProfile(profile)},true)}catch{setMessage('Revisa los campos requeridos, el RUT y los correos electrónicos.')}}}
     onCancel={()=>{setProfile({...blankProfile,...state.profile});setMessage('')}}
     onRequest={()=>void perform('bt_privacy_request',{expected:state.revision,confirmed:true,preview_hash:state.previewHash},true)}

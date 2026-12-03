@@ -10,9 +10,7 @@ import {latestForMultipuntoItem} from './cp04Multipunto'
 import {resultLabels} from '../informes/multipunto/multipuntoTemplate'
 import '../informes/multipunto/multipunto.css'
 
-export function Cp04MultipuntoChecklist({
- guided=false,workspacePresentation=false,findings,repository,scope,onSaved,onBack,onQueueChange,disabled,readOnly,plate
-}:{
+type ChecklistProps={
  guided?:boolean
  workspacePresentation?:boolean
  findings:readonly Finding[]
@@ -24,12 +22,30 @@ export function Cp04MultipuntoChecklist({
  disabled:boolean
  readOnly:boolean
  plate:string|null
-}){
+}
+export function Cp04MultipuntoChecklist(props:ChecklistProps){
+ const {repository,scope}=props
+ const identity=scope.orderId+':'+scope.vehicleId
+ const [mode,setMode]=useState<{identity:string;kind:'legacy'|'cp04-write-v1'|'error'}>()
+ useEffect(()=>{
+   if(!repository.pcMode)return
+   let alive=true
+   void repository.pcMode(scope.orderId,scope.vehicleId)
+     .then(kind=>{if(alive)setMode({identity,kind})},()=>{if(alive)setMode({identity,kind:'error'})})
+   return ()=>{alive=false}
+ },[repository,identity,scope.orderId,scope.vehicleId])
+ if(repository.pcMode&&mode?.identity!==identity)return <p role="status">Consultando modo de inspección…</p>
+ if(repository.pcMode&&mode?.kind==='error')return <p role="alert">No se pudo verificar el modo de escritura. Reabre la inspección para consultar.</p>
+ return <MultipuntoEditor {...props} protectNotes={!!repository.pcMode&&mode?.kind==='cp04-write-v1'}/>
+}
+function MultipuntoEditor({
+ guided=false,workspacePresentation=false,findings,repository,scope,onSaved,onBack,onQueueChange,disabled,readOnly,plate,protectNotes
+}:ChecklistProps&{protectNotes:boolean}){
  const [category,setCategory]=useState('general')
  const [part,setPart]=useState(0)
  const queue=useMemo(()=>new Cp04AutosaveQueue({
-   scope,initialFindings:findings,port:repository
- }),[scope.userId,scope.workshopId,scope.orderId,scope.vehicleId,repository])
+   scope,initialFindings:findings,port:repository,store:protectNotes?null:undefined
+ }),[scope.userId,scope.workshopId,scope.orderId,scope.vehicleId,repository,protectNotes])
  const entries=useSyncExternalStore(queue.subscribe,queue.snapshot,queue.snapshot)
  useEffect(()=>{
    queue.setOnSaved(onSaved)

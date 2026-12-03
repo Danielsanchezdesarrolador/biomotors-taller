@@ -33,6 +33,8 @@ type Port={
  createFinding(input:NewFinding):Promise<Finding>
  updateFindingNote(id:string,stamp:string,note:string):Promise<Finding>
  findingsForOrder(id:string):Promise<Finding[]>
+ saveVersionedPoint?(orderId:string,vehicleId:string,id:string,state:Result,note:string,shown:Finding|null):Promise<Finding|null>
+ pcMode?(orderId:string,vehicleId:string):Promise<'legacy'|'cp04-write-v1'>
 }
 export type QueueConfig={
  scope:AutosaveScope;initialFindings:readonly Finding[];port:Port
@@ -277,7 +279,12 @@ export class Cp04AutosaveQueue {
    this.emit()
    try{
      const item=template.find(x=>x.id===id)!
-     if(this.uncertain.has(id)){
+     const scoped=this.config.scope
+     const shown=latestForMultipuntoItem(item,this.finds,scoped)
+     const versioned=this.config.port.saveVersionedPoint
+       ? await this.config.port.saveVersionedPoint(scoped.orderId,scoped.vehicleId,id,entry.state,entry.note,shown) : undefined
+     if(!this.active||generation!==this.generation)return
+     if(!versioned&&this.uncertain.has(id)){
        // A network failure is ambiguous: first inspect the remote order to
        // avoid blindly issuing a second INSERT for a request that committed.
        const remote=await this.config.port.findingsForOrder(this.config.scope.orderId)
@@ -298,9 +305,9 @@ export class Cp04AutosaveQueue {
      if(!this.active||generation!==this.generation)return
      // Reconcile server first when draft was restored after an interrupted
      // request; the original INSERT might already have reached PostgreSQL.
-     let row=latestForMultipuntoItem(item,this.finds,this.config.scope)
+     let row=versioned??latestForMultipuntoItem(item,this.finds,this.config.scope)
      const desired=encodedNote(entry.state,entry.note)
-     if(row&&multipuntoSavedState(row)===entry.state&&row.note===desired){
+     if(versioned||(row&&multipuntoSavedState(row)===entry.state&&row.note===desired)){
         // Already committed (possibly during Auth focus revalidation).
      }else if(row&&multipuntoSavedState(row)===entry.state&&
        row.resolution!=='resolved'&&entry.state!=='unreviewed'){

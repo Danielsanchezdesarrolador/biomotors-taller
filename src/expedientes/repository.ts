@@ -52,6 +52,28 @@ export function finalArchiveRepository(client:SupabaseClient,context:Context){
     return {bytes,fileName:archiveZipName(set)}
    }catch(error){bytes.fill(0);throw error}
   },
+  ...(import.meta.env.VITE_BT_ARCHIVED_EMAIL_ENABLED==='true'?{
+   async emailStatus(rid:string,kind:DocumentKind):Promise<string>{
+    const fence=documentFence();await guard()
+    const result=await client.rpc('bt_email_challenge_status',{p_workshop:wid,p_revision:archiveId(rid),p_kind:kind})
+    valid();fence.assert();if(result.error)error(result.error.code)
+    if(typeof result.data!=='string')throw new ArchiveFailure('unavailable')
+    return result.data
+   },
+   async sendEmail(rid:string,kind:DocumentKind,intentId:string):Promise<string>{
+    const fence=documentFence();await guard()
+    const result=await client.functions.invoke('bt-email-dispatch',{body:{workshopId:wid,revisionId:archiveId(rid),kind,intentId:archiveId(intentId)}})
+    valid();fence.assert()
+    if(result.error){
+     const response=(result.error as {context?:Response}).context
+     if(response?.status===429)return 'verification_limited'
+     if(response?.status===403&&(await response.clone().json().catch(()=>null))?.error==='EMAIL_PROOF_REQUIRED')return 'proof_required'
+     throw await archiveDownloadFailure(result.error)
+    }
+    if(typeof result.data?.state!=='string')throw new ArchiveFailure('unavailable')
+    return result.data.state
+   },
+  }:{}),
   async archive(row:ArchiveRow,requestId:string){
    if(row.workshopId!==wid||!row.deliveryId||!row.canArchive)throw new ArchiveFailure('invalid')
    await guard()

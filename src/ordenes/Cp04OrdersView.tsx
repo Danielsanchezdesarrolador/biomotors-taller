@@ -47,6 +47,8 @@ import {
 import { readCp04Draft, writeCp04Draft, emptyCp04Draft, rememberCp04Position, rememberCp04PanelPosition } from './cp04Draft'
 import { Cp04MultipuntoChecklist } from './Cp04MultipuntoChecklist'
 import {MultipuntoDocuments} from '../multipunto/MultipuntoDocuments'
+import {Cp04PcPending} from './Cp04PcPending'
+import type {cp04PcRepository} from './cp04PcRepository'
 import { Cp04MultipuntoPdfPreview } from './Cp04MultipuntoPdfPreview'
 import { hasCurrentProvisionalFindings } from './cp04Autosave'
 import {multipuntoItemsFromFindings,multipuntoDisplayNote} from './cp04Multipunto'
@@ -66,7 +68,9 @@ export type Cp04Port = Pick<
   | 'createFinding'
   | 'updateFindingNote'
   | 'markResolved'
-> & {multipunto?:ReturnType<typeof cp04Repository>['multipunto'];inspectionDocument?:ReturnType<typeof cp04Repository>['inspectionDocument']}
+> & {multipunto?:ReturnType<typeof cp04Repository>['multipunto'];inspectionDocument?:ReturnType<typeof cp04Repository>['inspectionDocument']} & Partial<Pick<ReturnType<typeof cp04PcRepository>,'pcMode'|'saveVersionedPoint'|'recoverPc'>> & {
+  markResolved:(id:string,stamp:string,resolved:boolean,shown?:Finding)=>Promise<Finding>
+}
 
 const statusNext: Record<OrderStatus, OrderStatus[]> = {
   received: ['inspecting', 'closed'],
@@ -128,6 +132,16 @@ export function Cp04OrdersView({
   const [category, setCategory] = useState(initial.category)
   const [result, setResult] = useState<FindingResult>(initial.result)
   const [note, setNote] = useState(initial.note)
+  const [pcPending,setPcPending]=useState(0)
+  const [draftMode,setDraftMode]=useState<{id:string;legacy:boolean}|null>(null)
+  useEffect(()=>{
+    if(!repository.pcMode||!selected)return
+    let active=true
+    void repository.pcMode(selected.order.id,selected.vehicle.id).then(mode=>{
+      if(active)setDraftMode({id:selected.order.id,legacy:mode==='legacy'})
+    },()=>{if(active)setDraftMode({id:selected.order.id,legacy:false})})
+    return ()=>{active=false}
+  },[repository,selected])
   const [multipuntoOpen, setMultipuntoOpen] = useState(initial.multipunto?.open ?? false)
   const [detailTab,setDetailTab]=useState<'summary'|'inspection'|'pending'|'history'>(initial.detailTab??(initial.multipunto?.open?'inspection':'summary'))
   const panelScroll=useRef(initial.detailScroll??{})
@@ -182,6 +196,7 @@ export function Cp04OrdersView({
   // send unsaved descriptions to the server or store an authorization token.
   useEffect(() => {
     if (!viewRoot.current?.isConnected) return
+    if(repository.pcMode&&selected&&draftMode?.id!==selected.order.id)return
     writeCp04Draft(scope, {
       detailTab,detailScroll:panelScroll.current,
       scrollY: scrollPosition.current,
@@ -191,7 +206,7 @@ export function Cp04OrdersView({
       intakeOdometer: intake,
       category,
       result,
-      note,
+      note:!repository.pcMode || selected?.order.id===draftMode?.id&&draftMode?.legacy ? note : '',
       multipunto: { open: multipuntoOpen, choice: { itemId: null, state: 'unreviewed', note: '' } }
     })
   }, [
@@ -205,7 +220,7 @@ export function Cp04OrdersView({
     category,
     result,
     note,
-    multipuntoOpen,detailTab
+    multipuntoOpen,detailTab,draftMode,repository.pcMode
   ])
 
   useEffect(() => {
@@ -470,7 +485,7 @@ export function Cp04OrdersView({
           vehicle_id: order.vehicle_id,
           category,
           result,
-          note: note.trim() || null
+          note: repository.pcMode ? note : note.trim() || null
         }),
         saved => {
           if (!active.current) return
@@ -560,7 +575,7 @@ export function Cp04OrdersView({
     try {
       const order = selected.order
       const outcome = await commitAndRefresh(
-        () => repository.markResolved(item.id, item.updated_at, true),
+        () => repository.pcMode ? repository.markResolved(item.id,item.updated_at,true,item) : repository.markResolved(item.id,item.updated_at,true),
         saved => {
           if (!active.current) return
           multipuntoCommitted(saved)
@@ -900,6 +915,7 @@ export function Cp04OrdersView({
           aria-busy={loading}
           inert={loading}
         >
+          {canInspect&&<Cp04PcPending repository={repository} orderId={selected.order.id} vehicleId={selected.vehicle.id} onRefreshed={setFindings} onPending={setPcPending}/>}
           <div className="cp04-workspace-toolbar" ref={toolbar}>
           <div className="cp04-detail-head">
             <div>
@@ -957,7 +973,7 @@ export function Cp04OrdersView({
             workshopName={context.workshop.name}
             order={selected}
             findings={findings}
-            outstanding={multipuntoOutstanding}
+            outstanding={multipuntoOutstanding+pcPending}
             incomplete={multipuntoIncomplete}
             disabled={busy || loading || context.inspectionEnabled===false}
           />}
