@@ -20,6 +20,7 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.035
 .draft-notice { border: 1px solid #c4d6f6; border-left: 4px solid #266bff; border-radius: 12px; padding: 18px 22px; background: #eaf1ff; }
 .draft-notice p { margin: 4px 0 0; }
 .legal-layout { max-width: 1120px; margin: 0 auto 56px; padding: 0 28px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
+.legal-layout-single { grid-template-columns: minmax(0, 760px); }
 .legal-index { padding: 22px; border: 1px solid #dae5f7; border-radius: 16px; background: white; }
 .legal-index h2 { font-size: 1rem; margin: 0 0 12px; }
 .legal-index ol { margin: 0; padding-left: 22px; font-size: .9rem; }

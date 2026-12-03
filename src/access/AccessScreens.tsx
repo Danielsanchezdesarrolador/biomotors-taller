@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BarChart3,
   CarFront,
-  CalendarDays,
   Check,
   ExternalLink,
   Eye,
@@ -38,7 +37,6 @@ export type AccessDraft = {
   password: string
   confirmPassword: string
   name: string
-  birthDate: string
   phone: string
   workshop: string
   terms: boolean
@@ -49,7 +47,6 @@ const blank: AccessDraft = {
   password: '',
   confirmPassword: '',
   name: '',
-  birthDate: '',
   phone: '',
   workshop: '',
   terms: false,
@@ -149,7 +146,7 @@ export function AccessScreens({
                     ? 'current-password'
                     : 'off'
                 : realRegistration
-                  ? key === 'name' ? 'name' : key === 'birthDate' ? 'bday' : key === 'email' ? 'email' : secret ? 'new-password' : 'off'
+                  ? key === 'name' ? 'name' : key === 'email' ? 'email' : secret ? 'new-password' : 'off'
                   : 'off'
             }
             autoCapitalize={type === 'email' ? 'none' : undefined}
@@ -218,7 +215,7 @@ export function AccessScreens({
       }
       let profile: RegistrationProfile
       try {
-        profile = parseRegistrationProfile({ fullName: draft.name, dateOfBirth: draft.birthDate })
+        profile = parseRegistrationProfile({ fullName: draft.name })
       } catch (error) {
         setMessage(error instanceof Error ? error.message : 'Revisa tus datos personales.')
         return
@@ -390,13 +387,16 @@ export function AccessScreens({
                     )}
                     {page === 'register' && (
                       <>
-                        {field('name', 'Nombre completo', 'Ingresa tu nombre y apellido')}
                         {realRegistration && (
-                          <>
-                            {field('birthDate', 'Fecha de nacimiento', 'Selecciona tu fecha de nacimiento', 'date', <CalendarDays />)}
-                            <p className="access-profile-notice">Tu fecha de nacimiento se guarda en tu cuenta y no concede acceso a talleres.</p>
-                          </>
+                          <p className="access-profile-notice">
+                            Usamos tu nombre, correo y contraseña para crear y proteger tu cuenta. El registro
+                            por sí solo no concede acceso a talleres.{' '}
+                            <a href="/privacidad-cuenta.html" target="_blank" rel="noopener noreferrer">
+                              Aviso de privacidad de cuenta (otra pestaña)
+                            </a>.
+                          </p>
                         )}
+                        {field('name', 'Nombre completo', 'Ingresa tu nombre y apellido')}
                       </>
                     )}
                     {page !== 'newPassword' &&

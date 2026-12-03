@@ -85,7 +85,7 @@ describe('R1 UI boundary · synthetic authorized contexts only', () => {
     expect(view).not.toContain('Vista de revisión — sin autenticación real')
     for (const input of view.match(/<input[^>]*>/g) || []) expect(input).toContain('disabled=""')
   })
-  it('shows personal fields on the real signup form without collecting roles', () => {
+  it('shows the minimized signup and its account privacy notice', () => {
     const html = renderToStaticMarkup(
       <AccessScreens
         page="register"
@@ -96,9 +96,9 @@ describe('R1 UI boundary · synthetic authorized contexts only', () => {
       />
     )
     expect(html).toContain('Nombre completo')
-    expect(html).toContain('Fecha de nacimiento')
-    expect(html).toContain('name="birthDate"')
-    expect(html).toContain('type="date"')
+    expect(html).not.toMatch(/fecha de nacimiento|birthDate|type="date"|autoComplete="bday"/i)
+    expect(html).toContain('href="/privacidad-cuenta.html"')
+    expect(html.indexOf('Aviso de privacidad de cuenta')).toBeLessThan(html.indexOf('name="name"'))
     expect(html).toContain('no concede acceso a talleres')
   })
   it.each(['register', 'recover', 'newPassword'] as const)(

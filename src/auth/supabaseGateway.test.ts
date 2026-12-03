@@ -70,24 +70,23 @@ describe('Official Supabase SDK adapter · mocked client only', () => {
     await g.signOut()
     expect(c.auth.signOut).toHaveBeenCalledWith({ scope: 'local' })
   })
-  it('stores name and birth date only as account metadata at signup, never roles', async () => {
+  it('transmits only the name in signup metadata even if a legacy caller includes more', async () => {
     const { gateway: g, client: c } = fixture()
-    await g.register?.('qa@example.invalid', 'synthetic-password', {
-      fullName: '  Paula   González ', dateOfBirth: '1997-06-27'
-    })
+    const legacyProfile = { fullName: '  Paula   González ', dateOfBirth: '1997-06-27' }
+    await g.register?.('qa@example.invalid', 'synthetic-password', legacyProfile)
     expect(c.auth.signUp).toHaveBeenCalledWith({
       email: 'qa@example.invalid', password: 'synthetic-password',
       options: {
         emailRedirectTo: 'https://bytetorque.cl/#/auth/confirmacion',
-        data: { full_name: 'Paula González', date_of_birth: '1997-06-27' }
+        data: { full_name: 'Paula González' }
       }
     })
   })
-  it('prefers the own RLS profile name, falling back to private Auth metadata', async () => {
+  it('uses the RLS name or the legacy Auth name without consuming historical fields', async () => {
     const { gateway: g, client: c, query: q } = fixture()
     c.auth.getUser.mockResolvedValue({ data: { user: {
       id: 'a', email_confirmed_at: 'confirmed',
-      user_metadata: { full_name: 'Paula González', role: 'owner' }
+      user_metadata: { full_name: 'Paula González', role: 'owner', date_of_birth: '1997-06-27' }
     } }, error: null } as never)
     expect(await g.getUser()).toEqual({ id: 'a', confirmed: true, displayName: 'Paula González' })
     q.maybeSingle.mockResolvedValue({ data: { display_name: 'María Pérez' }, error: null })

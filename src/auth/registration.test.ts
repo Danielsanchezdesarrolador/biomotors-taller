@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { AuthController, type AuthGateway } from './controller'
 
-const profile = { fullName: 'Paula González', dateOfBirth: '1997-06-27' }
+const profile = { fullName: 'Paula González' }
 function gateway(): AuthGateway {
   return {
     hasSession: vi.fn(async () => false),

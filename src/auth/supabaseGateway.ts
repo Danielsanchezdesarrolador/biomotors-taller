@@ -60,7 +60,7 @@ export function supabaseGateway(client: SupabaseClient): AuthGateway {
         password,
         options: {
           emailRedirectTo: 'https://bytetorque.cl/#/auth/confirmacion',
-          data: { full_name: personal.fullName, date_of_birth: personal.dateOfBirth }
+          data: { full_name: personal.fullName }
         }
       })
       check(error)
