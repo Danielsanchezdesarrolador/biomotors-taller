@@ -1,9 +1,10 @@
 import {PlanBadge} from '../plans/PlanBadge'
 import {announcePlanChange} from '../plans/planChanges'
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, Crown, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react'
 import type { AuthController } from '../auth/controller'
 import { PersonalAccounts } from './PersonalAccounts'
+const CreatorPrivacy = import.meta.env.VITE_BT_CREATOR_PRIVACY_ENABLED === 'true' ? lazy(()=>import('./CreatorPrivacy')) : null
 import './creator.css'
 type Plan = 'basic' | 'plus' | 'full'
 type Mode = 'grant_days' | 'extend_days' | 'lifetime' | 'revoke' | 'basic'
@@ -205,6 +206,9 @@ export function CreatorConsole({controller,onBack}:{controller:AuthController;on
           </section>
           {import.meta.env.VITE_BT_PLAN04_PRIVATE_ENABLED === 'true' &&
             <PersonalAccounts controller={controller} mfa={mfa} onChanged={()=>void refresh(true)}/>}
+          {CreatorPrivacy && <Suspense fallback={<p role="status">Cargando privacidad…</p>}>
+            <CreatorPrivacy controller={controller} mfa={mfa}/>
+          </Suspense>}
           <section className="creator-section">
             <h2>Talleres y planes efectivos</h2>
             <div className="creator-table-wrap"><table className="creator-table">

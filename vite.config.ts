@@ -16,6 +16,8 @@ export default defineConfig(({ mode }) => {
   if (env.VITE_BT_PLAN04_PRIVATE_ENABLED === 'true' &&
       (env.VITE_BT_CREATOR_PRIVATE_ENABLED !== 'true' || env.VITE_BT_AUTH_R1_ENABLED !== 'true'))
     throw new Error('Personal plans require verified R1 Auth and private Creator permissions.')
+  if (env.VITE_BT_CREATOR_PRIVACY_ENABLED === 'true' && env.VITE_BT_CREATOR_PRIVATE_ENABLED !== 'true')
+    throw new Error('Creator privacy requires the private Creator console.')
   if (env.VITE_BT_CREATOR_PRIVATE_ENABLED === 'true' && env.VITE_BT_AUTH_R1_ENABLED !== 'true')
     throw new Error('Creator private console requires verified R1 Auth.')
   if (env.VITE_BT_CP03_PRIVATE_ENABLED === 'true' && env.VITE_BT_AUTH_R1_ENABLED !== 'true')
@@ -73,6 +75,7 @@ export default defineConfig(({ mode }) => {
               /\.test\./.test(id) ||
               (sharedPlanPresentation.test(id) && !sharedPlanPresentationEnabled) ||
               (id.includes('/src/workshops/privacy/') && env.VITE_BT_WORKSHOP_PRIVACY_ENABLED!=='true') ||
+              (/\/src\/creator\/(?:CreatorPrivacy\.tsx|creatorPrivacy\.css)$/.test(id) && env.VITE_BT_CREATOR_PRIVACY_ENABLED!=='true') ||
               (!id.endsWith('.css') &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/multipunto\/(?:repository\.ts|MultipuntoDocuments\.tsx)$/.test(id)) &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/documents\/(?:operation\.ts|DocumentOperationNotice\.tsx|PdfViewer\.tsx)$/.test(id)) &&

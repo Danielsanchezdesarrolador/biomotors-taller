@@ -32,6 +32,13 @@ if (creatorPrivateEnabled)
 else
   assert.ok(modules.every(id => !id.includes('src/creator/')),
     'Creator privileged console must be absent from the public/off build')
+const creatorPrivacyModules = modules.filter(id => /^src\/creator\/(?:CreatorPrivacy\.tsx|creatorPrivacy\.css)$/.test(id))
+if (process.env.VITE_BT_CREATOR_PRIVACY_ENABLED === 'true') {
+  assert.ok(creatorPrivateEnabled,'Creator privacy requires the private Creator console')
+  assert.ok(creatorPrivacyModules.includes('src/creator/CreatorPrivacy.tsx'),'Creator privacy entry missing while ON')
+} else {
+  assert.equal(creatorPrivacyModules.length,0,'Creator privacy must stay excluded while OFF')
+}
 const plan04PrivateEnabled = process.env.VITE_BT_PLAN04_PRIVATE_ENABLED === 'true'
 if (plan04PrivateEnabled) {
   assert.equal(process.env.VITE_BT_CREATOR_PRIVATE_ENABLED,'true','Personal plan UI needs private creator gate')
