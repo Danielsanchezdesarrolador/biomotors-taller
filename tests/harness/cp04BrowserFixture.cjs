@@ -4,10 +4,13 @@ const assert = require('node:assert/strict')
 const {PDFDocument}=require('pdf-lib')
 const api = 'https://suxcqqnmcjoezfxltoms.supabase.co'
 const operationsStatusPath = '/rest/v1/rpc/bt_plan04_operations_status'
+const capabilitiesPath = '/rest/v1/rpc/bt_cp04_write_capabilities_v1'
+const isCp04CapabilitiesRead = r => r.method === 'POST' && r.path === capabilitiesPath
 const isOperationsStatusRead = r => r.method === 'POST' && r.path === operationsStatusPath
 // Unknown RPCs and all other non-GET business requests still count as writes.
 const businessWrites = requests => requests.filter(r => r.method !== 'GET' &&
   !r.path.startsWith('/auth/v1/') && !isOperationsStatusRead(r) &&
+  !isCp04CapabilitiesRead(r) &&
   !(r.method==='POST'&&r.path==='/functions/v1/bt-commercial-documents'&&['draft','multipunto'].includes(r.action)))
 const userId = '00000000-0000-4000-8000-000000000001',
   tenant = '00000000-0000-4000-8000-000000000011'
@@ -20,7 +23,7 @@ const user = {
   created_at: '2026-11-15T10:00:00Z',
   user_metadata: {}
 }
-const token = () =>
+const token = (expiresAt) =>
   Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url') +
   '.' +
   Buffer.from(
@@ -28,7 +31,7 @@ const token = () =>
       sub: userId,
       aud: 'authenticated',
       role: 'authenticated',
-      exp: Math.floor(Date.now() / 1000) + 3600
+      exp: expiresAt
     })
   ).toString('base64url') +
   '.synthetic'
@@ -89,6 +92,7 @@ async function cp04Page(browser, width, options = {}) {
   // Synthetic server ledger, per page. This models authorized canonical retries,
   // not the full SQL quota/lease model covered by the hardening server suite.
   const documentOperations = new Map(), documentCalls = []
+  const issuedTokens = new Map()
   let serial = 500,
     tick = 0
   const timestamp = () => new Date(Date.UTC(2026, 10, 16, 1, 0, ++tick)).toISOString()
@@ -100,14 +104,18 @@ async function cp04Page(browser, width, options = {}) {
     requests.push({ path: url.pathname, method, ...(url.pathname==='/functions/v1/bt-commercial-documents'?{action:request.postDataJSON().action}:{}) })
     const reply = (data, status = 200) =>
       route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) })
-    if (url.pathname === '/auth/v1/token')
+    if (url.pathname === '/auth/v1/token') {
+      const expiresAt = Math.floor(Date.now() / 1000) + 3600
+      const accessToken = token(expiresAt)
+      issuedTokens.set('Bearer ' + accessToken, expiresAt)
       return reply({
-        access_token: token(),
+        access_token: accessToken,
         refresh_token: 'cp04-synthetic-refresh',
         token_type: 'bearer',
         expires_in: 3600,
         user
       })
+    }
     if (url.pathname === '/auth/v1/user') return reply(user)
     if (url.pathname === '/auth/v1/logout') return reply({})
     if (url.pathname === '/rest/v1/profiles') {
@@ -138,6 +146,24 @@ async function cp04Page(browser, width, options = {}) {
       return reply({workshopId:tenant,operationsEnabled:state.operationsEnabled === true,
         documentsEnabled:state.documentsEnabled === true,
         ...(typeof state.inspectionEnabled==='boolean'?{inspectionEnabled:state.inspectionEnabled}:{})})
+    }
+    if (url.pathname === capabilitiesPath) {
+      assert.equal(method, 'POST')
+      assert.equal(url.search, '')
+      const args = request.postDataJSON()
+      assert.deepEqual(Object.keys(args).sort(), ['p_order', 'p_vehicle', 'p_workshop'])
+      const expiresAt = issuedTokens.get(request.headers().authorization)
+      if (!expiresAt || expiresAt <= Math.floor(Date.now() / 1000))
+        return reply({code:'PGRST301',message:'Synthetic session required'}, 401)
+
+      const order = state.orders.find(o => o.id === args.p_order && o.workshop_id === tenant)
+      const vehicle = state.vehicles.find(v => v.id === args.p_vehicle && v.workshop_id === tenant)
+      if (state.revoked || !['owner', 'admin', 'mechanic', 'reception'].includes(state.role) ||
+          args.p_workshop !== tenant || !order?.updated_at || !vehicle || order.vehicle_id !== vehicle.id)
+        return reply({code:'42501',message:'BT_CP04_DENIED'}, 403)
+
+      // The installed RPC verifies the scope and returns legacy for an order with versioned writes OFF.
+      return reply({mode:'legacy'})
     }
     if(url.pathname==='/functions/v1/bt-commercial-documents'){
       assert.equal(method,'POST');const body=request.postDataJSON()
@@ -278,4 +304,4 @@ async function cp04Page(browser, width, options = {}) {
   await p.locator('.cp04-private').waitFor()
   return { p, state, requests, errors, documentCalls, documentOperations }
 }
-module.exports = { cp04Page, uuid, tenant, userId, operationsStatusPath, isOperationsStatusRead, businessWrites }
+module.exports = { cp04Page, uuid, tenant, userId, operationsStatusPath, isOperationsStatusRead, isCp04CapabilitiesRead, businessWrites }

@@ -131,8 +131,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
+      - name: Instalar dependencias de los módulos compartidos
+        run: npm ci --no-audit --no-fund
       - name: Instalar dependencias Android
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
         working-directory: apps/android
       - name: Verificar TypeScript Android
         run: npm run typecheck

@@ -76,6 +76,8 @@ if(process.env.BT_DOCUMENTS_FOCUS==='sdk'){
  const response=await functions.invoke('bt-final-archive',{body:args});assert.equal(response.error,null);assert.ok(response.data instanceof Blob);const first=new Uint8Array(await response.data.arrayBuffer());await verifyOriginalArchiveZip(first,set);assert.equal(count(),1)
  const retry=await functions.invoke('bt-final-archive',{body:args});assert.equal(retry.error,null);assert.deepEqual(new Uint8Array(await retry.data.arrayBuffer()),first);assert.equal(count(),1);pass('Installed FunctionsClient parses binary ZIP from real SQL/HTTP and retries identical bytes once')
  const repo=finalArchiveRepository({...user,functions} as unknown as SupabaseClient,{userId:owner,role:'owner',workshop:{id:wid,name:'Synthetic',status:'active'}})
+ assert.equal(repo.emailStatus,undefined,'Raw Node repository must keep archived email status closed')
+ assert.equal(repo.sendEmail,undefined,'Raw Node repository must keep archived email sending closed')
  const original=await repo.zip(revision.id),again=await repo.zip(revision.id);assert.deepEqual(original.bytes,again.bytes);assert.equal(count(),2);pass('Real frontend ZIP repository through installed SDK and real handler/SQL validates all originals and keeps one consumption')
  await writeFile(out+'/sdk-results.json',JSON.stringify({status:'PASS',count:2,cases:results,scope:'Installed FunctionsClient custom loopback fetch -> actual HTTP handler -> actual PostgreSQL authorization/ledger + frontend repository; no hosted JWT service'},null,2)+'\n');process.exit(0)
 }

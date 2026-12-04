@@ -52,7 +52,7 @@ export function finalArchiveRepository(client:SupabaseClient,context:Context){
     return {bytes,fileName:archiveZipName(set)}
    }catch(error){bytes.fill(0);throw error}
   },
-  ...(import.meta.env.VITE_BT_ARCHIVED_EMAIL_ENABLED==='true'?{
+  ...(import.meta.env?.VITE_BT_ARCHIVED_EMAIL_ENABLED==='true'?{
    async emailStatus(rid:string,kind:DocumentKind):Promise<string>{
     const fence=documentFence();await guard()
     const result=await client.rpc('bt_email_challenge_status',{p_workshop:wid,p_revision:archiveId(rid),p_kind:kind})
