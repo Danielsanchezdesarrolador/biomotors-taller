@@ -358,6 +358,9 @@ END $$;
 
 -- Dedicated executor inherits authenticated RLS. Its role is never granted
 -- to API callers. Private helpers stay outside PostgREST's exposed schemas.
+GRANT bt_cp04_write_executor TO postgres WITH SET TRUE GRANTED BY postgres;
+GRANT bt_cp04_write_executor TO postgres WITH INHERIT TRUE GRANTED BY postgres;
+GRANT CREATE ON SCHEMA bt_cp04_write_private TO bt_cp04_write_executor;
 ALTER FUNCTION bt_cp04_write_private.capabilities(uuid,uuid,uuid) OWNER TO bt_cp04_write_executor;
 ALTER FUNCTION bt_cp04_write_private.operation(uuid,uuid,uuid,text,uuid) OWNER TO bt_cp04_write_executor;
 ALTER FUNCTION bt_cp04_write_private.apply(uuid,uuid,uuid,text,uuid,text,jsonb) OWNER TO bt_cp04_write_executor;
@@ -389,4 +392,6 @@ REVOKE ALL ON FUNCTION public.bt_cp04_write_capabilities_v1(uuid,uuid,uuid),
 GRANT EXECUTE ON FUNCTION public.bt_cp04_write_capabilities_v1(uuid,uuid,uuid),
   public.bt_cp04_write_operation_v1(uuid,uuid,uuid,text,uuid),
   public.bt_cp04_write_apply_v1(uuid,uuid,uuid,text,uuid,text,jsonb) TO authenticated;
+REVOKE CREATE ON SCHEMA bt_cp04_write_private FROM bt_cp04_write_executor;
+REVOKE bt_cp04_write_executor FROM postgres GRANTED BY postgres;
 COMMIT;
