@@ -1,3 +1,18 @@
+## 05/12/2026 — CIERRE VIGENTE BT-PILOT-FINAL-ACCEPTANCE-01
+
+**Decisión de Dirección General:** entregar BIOMOTORS mediante web para Ignacio y PWA instalable para mecánicos Android e iPhone. La APK nativa ya compilada y verificada se conserva como base; su mejora integral queda post-piloto. Esta decisión y este corte prevalecen sobre los estados históricos inferiores incompatibles. No constituye aceptación final del piloto.
+
+- SaaS autónomo integrado en 89649850d1334b7277ddd84cf99c763795242e61; Render LIVE dep-dca8vtbm8hqs73algjhg, Auto-Deploy OFF. Recuperador incremental 50/50 pines, SQL 04–06 y cuatro Edge instaladas. No repetir.
+- Contratación general BT-LEGAL-SAAS-1.0.2-20261205 activa con document_email=true, según contraste de la ventana. Correo, webhook y ambos Cron activos; ejecuciones SQL exitosas acreditadas. Entrega de correo real y evento firmado persistido pendientes de recorrido autónomo nuevo.
+- SELFREG habilitado, OPTIONS 204 reportado; QA OFF, WAF preservado. QR y registro real pendientes; receipts_enabled=false.
+- APK Android producción: código 771295d2fcaaa7603d01e664136509300d856080, EAS cc625039-7c8b-4b74-b539-339913b749be FINISHED, inventario 42/42, firma/identidad/seguridad PASS, SHA-256 D148C18630D727BFA5527A3A92DC0CF2FC34DCBAB415A8B9312240599FBCBDE7. Titular reporta «Todo funciona» y UI básica; no hay recibos individuales de cada prueba funcional. No recompilar para el piloto. Fotografías y asignación individual pendientes.
+- **BT-ANDROID-PREMIUM-02 — diferido post-piloto:** mejora visual R2 Premium, UX mecánica, paridad web, fotografía, asignación, offline, rendimiento y notificaciones como alcance propuesto. Conservar firma, código y seguridad existentes. No publicar Play ni OTA sin autorización.
+- Incidencias DTK-ERR-080–088 documentadas: Git PS51, raíz EAS, JAVA_HOME, booleanos AAPT2, dependencias Expo, WAF SELFREG, publicación contractual, aislamiento APK QA y error de pegado. Correcciones físicas acreditadas; portar deltas al ejecutor en mantenimiento posterior. Regla permanente DTK-PROCEDURE-REUSE-01.
+
+**Siguiente paso exacto:** abrir bytetorque.cl en incógnito y registrar cuenta nueva bajo control del titular (no Ignacio); confirmar email, crear taller, datos empresa, aceptar contrato, verificar recepción real y evento firmado, enviar documento, probar QR SELFREG, instalar PWA Android/iPhone y entregar a Ignacio. Conceder Full permanente cuando corresponda. No repetir etapas acreditadas ni introducir nuevos bloqueos administrativos. Supabase Free, Auto-Deploy OFF y ZD/laboratorio diferidos.
+
+[Checkpoint e incidencias en Development Toolkit](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/1fedfef434aad50f5798cf7f69b98ecacba6ace3/06-evidencias/BT-PILOT-CHECKPOINT-20261205/CHECKPOINT.md). Cierre documental; no se modifican código funcional, infraestructura, gates ni el pin LIVE.
+
 ## 05/12/2026 — BT-GOVERNANCE-AUTHORITY-01 — REGLA PERMANENTE VIGENTE
 
 Dirección General aprueba la [Frontera de Autoridad](agent.md#frontera-de-autoridad-seguridad-técnica-vs-decisiones-de-fundador): rigor máximo y detención ante riesgos concretos de ingeniería y seguridad (RLS y aislamiento multitenant, secretos, integridad, concurrencia, idempotencia y superficie de ataque); decisiones legales, contractuales externas, comerciales y prioridades corresponden al fundador. Reutilizar componentes ya acreditados dentro de su alcance; evitar revalidaciones y autorizaciones administrativas repetitivas, salvo cambios, regresiones o riesgos técnicos concretos.
