@@ -104,7 +104,7 @@ export default defineConfig(({ mode }) => {
               (id.includes('/src/workshops/privacy/') && env.VITE_BT_WORKSHOP_PRIVACY_ENABLED!=='true') ||
               (/\/src\/creator\/(?:CreatorPrivacy\.tsx|creatorPrivacy\.css)$/.test(id) && env.VITE_BT_CREATOR_PRIVACY_ENABLED!=='true') ||
               (!id.endsWith('.css') &&
-                !(pilotTermsEnabled && /\/src\/pilotTerms\/(?:CreatorTerms\.tsx|WorkshopTerms\.tsx|repository\.ts)$/.test(id)) &&
+                !(pilotTermsEnabled && /\/src\/pilotTerms\/(?:CreatorTerms\.tsx|CreatorGlobalRelease\.tsx|WorkshopTerms\.tsx|repository\.ts)$/.test(id)) &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/multipunto\/(?:repository\.ts|MultipuntoDocuments\.tsx)$/.test(id)) &&
                 !(env.VITE_BT_CP04_PRIVATE_ENABLED==='true' && /\/src\/documents\/(?:operation\.ts|DocumentOperationNotice\.tsx|PdfViewer\.tsx)$/.test(id)) &&
                 !((env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'||env.VITE_BT_CLIENT_SELFREG_ENABLED==='true') && /\/src\/lib\/chileanRut\.ts$/.test(id)) &&

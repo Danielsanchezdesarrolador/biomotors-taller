@@ -2275,3 +2275,7 @@ Ejecuta sin bloquear ni condicionar entregas por:
 ### Aplicación operativa
 
 Reutilizar las evidencias acreditadas dentro de su alcance; comprobar únicamente el delta afectado y los riesgos técnicos concretos. Escalar excepciones al fundador con causa, impacto y solución propuesta. No fabricar aprobaciones, resultados ni estados operativos. La directriz sustituye instrucciones históricas incompatibles sobre revisiones administrativas y legales repetitivas; no altera estados técnicos ni constituye por sí sola un despliegue.
+
+### Alta SaaS autónoma — continuidad de Fase 1
+
+Usar el catálogo global versionado, la creación comercial existente y los pines de Review. La publicación central requiere sesión legítima del Creador con MFA AAL2 y aprobación asociada a los bytes exactos. La aceptación sigue siendo del representante del taller. Mantener separación de remisión, entrega autenticada, autorizaciones de destinatarios y consentimiento SELFREG. Preservar los intentos uncertain y conservar rollback por componente, sin eliminar evidencia. El candidato aislado no acredita operación alojada.
