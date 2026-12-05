@@ -8,7 +8,8 @@ export { address as contractRecipientPattern }
 
 export function contractResendTransport({ request, apiKey, from, channel, allowedRecipient }) {
   return {
-    async sendExact({ descriptor, wireHash, content }) {
+    async sendExact({ descriptor, wireHash, content }, report) {
+      report?.('local_validation')
       if (!validSender(from) || descriptor.purpose !== 'contract_confirmation' ||
           descriptor.channel !== channel || !uuid.test(descriptor.receiptId) ||
           !address.test(descriptor.recipient) || descriptor.recipient.length > 254 ||
@@ -24,7 +25,7 @@ export function contractResendTransport({ request, apiKey, from, channel, allowe
           tags: [{ name: 'purpose', value: 'contract_confirmation' }, { name: 'receipt', value: descriptor.receiptId },
             { name: 'descriptor_sha256', value: wireHash }],
         }),
-      })
+      }, report)
       return { providerId }
     },
   }

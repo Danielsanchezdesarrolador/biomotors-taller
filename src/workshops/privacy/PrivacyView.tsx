@@ -4,9 +4,9 @@ import { Button, Surface, StatusMessage } from '../../design-system/primitives'
 import { fieldKeys, profileFields, requiredField, validField, type Notice, type PrivacyState, type Profile } from './model'
 import './privacy.css'
 
-export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTerms,busy,message,registration,digitalContract}:{
+export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTerms,busy,message,registration,digitalContract,automaticContract}:{
   state:PrivacyState;profile:Profile;onEdit:(profile:Profile)=>void;onSave:()=>void;onCancel:()=>void;
-  onRequest:()=>void;onTerms:(rev:number,ref:string,version:string,digest:string)=>void;busy:boolean;message:string;registration?:ReactNode;digitalContract?:boolean
+  onRequest:()=>void;onTerms:(rev:number,ref:string,version:string,digest:string)=>void;busy:boolean;message:string;registration?:ReactNode;digitalContract?:boolean;automaticContract?:boolean
 }) {
   const [page,setPage]=useState<'data'|'notice'|'registration'>('data')
   const [confirm,setConfirm]=useState(false)
@@ -115,7 +115,7 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
         {digitalContract&&<Button onClick={showContract}>Consultar contrato del taller</Button>}
         {(!notice||notice.status==='superseded')&&state.previewHash&&<div className="bt-privacy-actions">
           <label className="bt-privacy-check"><input checked={confirm} type="checkbox" onChange={e=>setConfirm(e.target.checked)}/> Confirmo los datos mostrados y este texto exacto.</label>
-          <Button variant="primary" disabled={busy||!confirm} onClick={onRequest}>Confirmar y solicitar aprobación</Button>
+          <Button variant="primary" disabled={busy||!confirm} onClick={onRequest}>{automaticContract ? 'Confirmar aviso' : 'Confirmar y solicitar aprobación'}</Button>
         </div>}
       </Surface>
     </div>}

@@ -25,3 +25,9 @@ Bloqueos técnicos observados: CreatorTerms exige publicar por taller la versió
 ## Gobierno vigente — BT-GOVERNANCE-AUTHORITY-01 (05/12/2026)
 
 Dirección General establece como regla permanente la [Frontera de Autoridad](agent.md#frontera-de-autoridad-seguridad-técnica-vs-decisiones-de-fundador), incorporada también al [roadmap](roadmap.md#05122026--bt-governance-authority-01--regla-permanente-vigente). La IA preserva máxima exigencia en seguridad técnica; el fundador decide asuntos legales, contratos externos, reglas comerciales y prioridades. Reutilizar las verificaciones existentes dentro de su alcance, sin auditorías repetitivas; comprobar únicamente deltas, regresiones o riesgos técnicos concretos. Esta anotación no modifica los estados observados ni acredita nuevas activaciones.
+
+## BT-SAAS-AUTONOMOUS-ONBOARDING-01 — candidato aislado
+
+El candidato concilia los deltas privados de egreso e ingreso Resend sobre el HEAD oficial c00dd282909385f084c3053e557ad4196572ae1f. Incorpora publicación central de condiciones por Creador con MFA AAL2, alta automática vinculada a la creación normal del taller, oferta por perfil y plan, despacho contractual multitenant, conciliación de eventos del canal histórico y aviso SELFREG generado desde una plantilla autorizada tras confirmación del propietario y entrega contractual. El correo documental se provisiona para talleres elegibles solo con autorización central expresa, conservando sus pruebas de destinatario. El candidato conserva los intentos históricos.
+
+La aprobación exacta de los textos generales, el contraste con las fuentes alojadas, la validación de recuperación física incremental y las comprobaciones de extremo a extremo productivas quedan pendientes. No se aplicaron cambios de producción ni se abrió el receptor, los Cron, correo real o QR público en este trabajo. No se declara Fase 1 operativa. Laboratorio independiente postpiloto y mejoras aprobadas conservan su orden.

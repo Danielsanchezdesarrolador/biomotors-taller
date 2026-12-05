@@ -43,7 +43,7 @@ const pilotTermsModules = modules.filter(id => id.startsWith('src/pilotTerms/'))
 if (process.env.VITE_BT_PILOT_TERMS_ENABLED === 'true') {
   assert.equal(process.env.VITE_BT_CREATOR_PRIVACY_ENABLED, 'true', 'Pilot terms require Creator privacy')
   assert.equal(process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED, 'true', 'Pilot terms require Workshop privacy')
-  for (const module of ['CreatorTerms.tsx','WorkshopTerms.tsx','repository.ts'])
+  for (const module of ['CreatorTerms.tsx','CreatorGlobalRelease.tsx','WorkshopTerms.tsx','repository.ts'])
     assert.ok(pilotTermsModules.includes('src/pilotTerms/' + module), 'Missing scoped pilot terms module: ' + module)
 } else {
   assert.equal(pilotTermsModules.length, 0, 'Pilot terms must stay excluded while OFF')
@@ -148,7 +148,7 @@ assert.ok(
     (id) =>
       id.endsWith('.css') ||
       (archivedEmailEnabled && /^src\/email\/ConfirmRecipient\.tsx$/.test(id)) ||
-      (process.env.VITE_BT_PILOT_TERMS_ENABLED === 'true' && /^src\/pilotTerms\/(?:CreatorTerms\.tsx|WorkshopTerms\.tsx|repository\.ts)$/.test(id)) ||
+      (process.env.VITE_BT_PILOT_TERMS_ENABLED === 'true' && /^src\/pilotTerms\/(?:CreatorTerms\.tsx|CreatorGlobalRelease\.tsx|WorkshopTerms\.tsx|repository\.ts)$/.test(id)) ||
       (privacyEnabled && privacyValidation.test(id)) ||
       ((selfregEnabled||process.env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true')&&/^src\/lib\/chileanRut\.ts$/.test(id)) ||
       (selfregEnabled&&/^src\/selfreg\/PublicRegistration\.tsx$/.test(id)) ||

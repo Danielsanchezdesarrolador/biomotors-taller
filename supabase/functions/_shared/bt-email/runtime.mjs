@@ -64,17 +64,28 @@ export async function sendPrepared(ports, job, prepared) {
   } catch { return 'unknown' }
 }
 
-export async function sendResendWire({ request, apiKey }, { key, wire }) {
-  if (!opaque(key) || typeof wire !== 'string' || !apiKey || typeof request !== 'function') return null
-  const response = await request('https://api.resend.com/emails', {
-    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10_000),
-    headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json', 'Idempotency-Key': key },
-    body: wire,
-  })
+export async function sendResendWire({ request, apiKey }, { key, wire }, report) {
+  if (!opaque(key) || typeof wire !== 'string' || !apiKey || typeof request !== 'function') {
+    report?.('local_validation')
+    return null
+  }
+  let response
+  try {
+    response = await request('https://api.resend.com/emails', {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10_000),
+      headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json', 'Idempotency-Key': key },
+      body: wire,
+    })
+  } catch (error) {
+    report?.(error?.name === 'TimeoutError' ? 'request_timeout' : 'request_failed')
+    throw error
+  }
   if (!response.ok) {
+    report?.('resend_http', response.status)
     await response.body?.cancel()
     return null
   }
+  report?.('acknowledgement', response.status)
   const raw = await boundedBody(response, 8192)
   const acknowledgement = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw))
   return opaque(acknowledgement?.id) ? acknowledgement.id : null

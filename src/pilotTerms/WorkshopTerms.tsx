@@ -46,7 +46,7 @@ export default function WorkshopTerms({ controller, workshop, owner, onAccepted,
   }, [reload])
 
   useEffect(() => {
-    if (state?.status !== 'delivery_pending') return
+    if (!state || (!state.onboarding && !['delivery_pending', 'profile_changed'].includes(state.status))) return
     let waiting = false
     let disposed = false
     const refresh = () => {
@@ -58,8 +58,21 @@ export default function WorkshopTerms({ controller, workshop, owner, onAccepted,
     }
     const timer = window.setInterval(refresh, 8000)
     window.addEventListener('focus', refresh)
-    return () => { disposed = true; window.clearInterval(timer); window.removeEventListener('focus', refresh) }
-  }, [reload, state?.status])
+    return () => {
+      disposed = true
+      window.clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [reload, state?.status, state?.onboarding])
+
+  useEffect(() => {
+    const refresh = (event: Event) => {
+      if ((event as CustomEvent<string>).detail !== workshop) return
+      void reload().catch(() => { if (mounted.current) setMessage('No pudimos actualizar las condiciones.') })
+    }
+    window.addEventListener('bt:workshop-privacy-saved', refresh)
+    return () => window.removeEventListener('bt:workshop-privacy-saved', refresh)
+  }, [reload, workshop])
 
   async function execute(work: () => Promise<void>, error = 'No se pudo confirmar la operación. Vuelve a intentarlo.') {
     if (active.current) return
@@ -113,9 +126,12 @@ export default function WorkshopTerms({ controller, workshop, owner, onAccepted,
         {state?.version && <p>Versión {state.version}</p>}
       </div></header>
       {!state && !message && <p role="status">Consultando el estado del contrato…</p>}
-      {state?.status === 'profile_changed' && <p>El perfil del taller cambió. Revisa la configuración y solicita una oferta actualizada.</p>}
+      {state?.status === 'profile_changed' && <p>El perfil del taller cambió. Revisa los datos empresariales para actualizar las condiciones.</p>}
       {state?.status === 'delivery_pending' && <p>Tu aceptación quedó registrada. Puedes guardar el comprobante. El sistema actualizará el estado cuando se confirme la remisión.</p>}
-      {state?.status === 'required' && !state.offer && <p>El representante autorizado del taller debe revisar y aceptar las condiciones.</p>}
+      {state?.onboarding === 'profile_required' && <p>Completa los datos empresariales en Mi taller para ver las condiciones.</p>}
+      {state?.onboarding === 'release_required' && <p>Las condiciones generales todavía no están publicadas.</p>}
+      {state?.status === 'required' && !state.offer && !['profile_required', 'release_required'].includes(state.onboarding ?? '') &&
+        <p>El representante propietario del taller debe revisar y aceptar las condiciones.</p>}
       {state?.status === 'accepted' && <p>El contrato vigente está confirmado.</p>}
       {state?.offer && <>
         <p>Lee y guarda los documentos completos. La aceptación corresponde al taller.</p>

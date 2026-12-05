@@ -3309,3 +3309,7 @@ ZD-A: inventario y contrato mínimo documentados; ver docs/architecture/BT_ZERO_
 
 ## BT-ZERO-DOWNTIME-01B · laboratorio 30/11/2026
 Base integrada03278f8: Compacto exacto y ZD-A reconciliado.8grupos nuevos de coexistencia PASS; V2/V3, worker N-1 congelado, cohortes, recuperación/créditos5/6, revocación y rollback conservador. Gate únicamente de laboratorio, no descubrimiento productivo ni cero downtime. Ver docs/architecture/BT_ZERO_DOWNTIME_01B/INFORME.md. WebKit oficial2388PASS por job142010656383; artefacto403, digest reportado. CI completa se acredita sólo con recibo final, sin inferir PASS pendiente. Producto/SQL/Edge/flags/Render/locks/SEC07 intactos; INSTALL_READY=false. Reutilizar procedimientos exactos y evidencia anterior; no repetir nueve grupos Compacto.
+
+### BT-SAAS-AUTONOMOUS-ONBOARDING-01 — Fase 1 candidata
+
+Alta normal, contratación global, egreso contractual multitenant, recepción por vínculo persistido, aprovisionamiento documental autorizado y QR SELFREG con aviso central. Quedan por acreditar la publicación jurídica general, recuperación física, instalación y comprobación extremo a extremo con webhook firmado y los dos Cron vigentes. El laboratorio independiente postpiloto y las mejoras posteriores mantienen su posición.

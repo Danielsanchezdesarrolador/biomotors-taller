@@ -1,0 +1,20 @@
+name = "bt-resend-ingress-production"
+main = "worker.mjs"
+compatibility_date = "2026-12-03"
+workers_dev = false
+preview_urls = false
+
+[vars]
+INGRESS_MODE = "closed"
+LEGAL_COVERAGE_EFFECTIVE = "false"
+RECIPIENT_MODE = "validation"
+
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = false
+invocation_logs = false
+
+[observability.traces]
+enabled = false

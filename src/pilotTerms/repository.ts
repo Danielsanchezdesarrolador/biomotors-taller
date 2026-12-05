@@ -13,6 +13,7 @@ export type Offer = {
 export type State = {
   workshopId: string
   status: 'off' | 'required' | 'delivery_pending' | 'accepted' | 'profile_changed'
+  onboarding?: 'release_required' | 'profile_required' | 'owner_required'
   enforced?: boolean
   offer?: Offer | null
   version?: string
@@ -32,7 +33,7 @@ export async function contractRpc<T>(controller: AuthController, name: string, a
   return data as T
 }
 
-async function digest(text: string) {
+export async function digest(text: string) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, '0')).join('')
 }

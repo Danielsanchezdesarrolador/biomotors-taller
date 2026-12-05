@@ -5,6 +5,8 @@ import { ArrowLeft, Crown, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-re
 import type { AuthController } from '../auth/controller'
 import { PersonalAccounts } from './PersonalAccounts'
 const CreatorPrivacy = import.meta.env.VITE_BT_CREATOR_PRIVACY_ENABLED === 'true' ? lazy(()=>import('./CreatorPrivacy')) : null
+const CreatorGlobalRelease = import.meta.env.VITE_BT_PILOT_TERMS_ENABLED === 'true'
+  ? lazy(() => import('../pilotTerms/CreatorGlobalRelease')) : null
 const CreatorTerms = import.meta.env.VITE_BT_PILOT_TERMS_ENABLED === 'true' ? lazy(() => import('../pilotTerms/CreatorTerms')) : null
 import './creator.css'
 type Plan = 'basic' | 'plus' | 'full'
@@ -209,6 +211,9 @@ export function CreatorConsole({controller,onBack}:{controller:AuthController;on
             <PersonalAccounts controller={controller} mfa={mfa} onChanged={()=>void refresh(true)}/>}
           {CreatorPrivacy && <Suspense fallback={<p role="status">Cargando privacidad…</p>}>
             <CreatorPrivacy controller={controller} mfa={mfa}/>
+          </Suspense>}
+          {CreatorGlobalRelease && mfa && <Suspense fallback={<p role="status">Cargando condiciones generales…</p>}>
+            <CreatorGlobalRelease controller={controller} />
           </Suspense>}
           {CreatorTerms && mfa && workshop && <Suspense fallback={<p role="status">Cargando contratos…</p>}>
             <CreatorTerms key={workshop} controller={controller} workshop={workshop} />
