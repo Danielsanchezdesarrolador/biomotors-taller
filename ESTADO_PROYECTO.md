@@ -1,27 +1,601 @@
-# Estado del proyecto — ByteTorque / piloto BIOMOTORS
+# ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-Corte: 2026-12-05. Apertura completa solicitada por Dirección; la aprobación normativa se informa asumida externamente por el solicitante. Registro técnico, no certificación jurídica.
+**Fecha de actualización:** 05/12/2026  
+**Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
+**Dominio oficial:** https://bytetorque.cl  
+**Fase vigente:** Fase 1 — Entrega y aceptación del piloto BIOMOTORS  
+**Responsable:** Dirección General de ByteTorque SpA  
+**Bloque vigente:** BT-SAAS-AUTONOMOUS-ONBOARDING-01  
+**Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
-| Capacidad | Estado observado |
+## 1. Propósito y convenciones
+
+Registro centralizado del estado funcional, técnico y operativo de ByteTorque. Mantener continuidad entre agentes, Codex y Dirección General, reutilizando trabajos y evidencias acreditados.
+
+- `[x]` OPERATIVO / ACREDITADO: componente construido, instalado o validado exclusivamente en el alcance descrito.
+- `[ ]` PENDIENTE DE INTEGRACIÓN / ACTIVACIÓN: componente del bloque vigente que todavía no tiene evidencia productiva.
+- `[ ]` ACEPTACIÓN FINAL: comprobación física o recorrido del cliente necesario para la entrega del piloto.
+- DIFERIDO: componente posterior que no condiciona la entrega actual.
+
+Una acreditación en QA no equivale a activación productiva general. No repetir auditorías ni comprobaciones históricas, salvo cambios materiales, regresiones o riesgos técnicos concretos.
+
+# FASE 1 — ENTREGA DEL PILOTO BIOMOTORS
+
+## 2. Infraestructura tecnológica — OPERATIVA / ACREDITADA
+
+- [x] Dominio corporativo bytetorque.cl.
+- [x] Administración DNS mediante Cloudflare.
+- [x] Certificados HTTPS y comunicaciones cifradas.
+- [x] Frontend productivo alojado en Render.
+- [x] Base de datos PostgreSQL mediante Supabase.
+- [x] Supabase Auth.
+- [x] Supabase Edge Functions.
+- [x] Supabase Storage privado.
+- [x] Infraestructura Cloudflare Workers.
+- [x] Protecciones perimetrales y WAF existentes.
+- [x] Infraestructura de correo transaccional Resend.
+- [x] Dominio de envío de correo verificado.
+- [x] Repositorio oficial de código fuente.
+- [x] Repositorio privado de revisión y candidatos.
+- [x] Development Toolkit para procedimientos, incidencias y soluciones.
+- [x] Procedimientos de integración y despliegue controlado.
+- [x] Render Auto-Deploy OFF como configuración de gobierno vigente.
+- [x] Procedimientos de respaldo cifrado y recuperación acreditados en su alcance.
+- [x] Procedimientos de reversión y mantenimiento controlado.
+- [x] Entorno local Windows PowerShell 5.1.
+
+Repositorios:
+
+- [Producto](https://github.com/Danielsanchezdesarrolador/biomotors-taller)
+- [Revisión privada](https://github.com/Danielsanchezdesarrolador/bytetorque-review)
+- [Development Toolkit](https://github.com/Danielsanchezdesarrolador/development-toolkit)
+
+## 3. Identidad, autenticación y seguridad multitenant — OPERATIVAS / ACREDITADAS
+
+- [x] Registro de cuentas personales.
+- [x] Autenticación mediante Supabase Auth.
+- [x] Verificación de correo electrónico.
+- [x] Transporte SMTP Auth mediante Resend.
+- [x] Gestión y recuperación de sesiones.
+- [x] Autenticación JWT.
+- [x] Autenticación reforzada para operaciones privilegiadas.
+- [x] Separación de cuentas personales y talleres.
+- [x] Arquitectura multitenant.
+- [x] Políticas Row Level Security (RLS).
+- [x] Validación de pertenencia al taller.
+- [x] Separación de permisos y funciones por rol.
+- [x] Restricción de acceso a datos de otros talleres.
+- [x] Protección de RPC internos.
+- [x] Protección de credenciales de infraestructura.
+- [x] Eliminación de la fecha de nacimiento como requisito de registro.
+- [x] Controles esenciales de seguridad comercial.
+- [x] Restricciones para evitar reutilización indebida de licencias.
+
+Roles implementados: Creador, propietario/administrador del taller, mecánico y recepción. La seguridad técnica es transversal a todos los planes.
+
+## 4. Gestión de clientes y vehículos — OPERATIVA / ACREDITADA
+
+- [x] Creación de fichas de clientes.
+- [x] Registro de vehículos.
+- [x] Asociación entre clientes y vehículos.
+- [x] Búsqueda y consulta de registros.
+- [x] Edición de información.
+- [x] Historial de vehículos.
+- [x] Consulta de expedientes asociados.
+- [x] Validaciones de pertenencia al taller.
+- [x] Aplicación de restricciones según licencia.
+- [x] Infraestructura de autorregistro SELFREG instalada en modo cerrado.
+- [x] Generación de enlaces y códigos QR SELFREG implementada.
+- [x] Recepción y revisión de solicitudes SELFREG implementada.
+
+Alcance: registro directo operativo; SELFREG construido e instalado, con apertura productiva integral pendiente en el bloque vigente.
+
+## 5. Órdenes de trabajo y flujo del taller — OPERATIVOS / ACREDITADOS
+
+- [x] Creación de órdenes de trabajo.
+- [x] Identificación del cliente y vehículo.
+- [x] Recepción del vehículo.
+- [x] Registro de antecedentes del servicio.
+- [x] Gestión del estado de la orden.
+- [x] Registro de observaciones.
+- [x] Seguimiento de las etapas operativas.
+- [x] Asociación con inspecciones.
+- [x] Asociación con cotizaciones.
+- [x] Registro de aprobaciones.
+- [x] Registro de ejecución.
+- [x] Gestión de entrega.
+- [x] Cierre de órdenes.
+- [x] Vinculación con expediente digital.
+
+Flujo operativo: cliente y vehículo → recepción → inspección → cotización → aprobación → ejecución → entrega → expediente.
+
+## 6. Inspección multipunto — OPERATIVA / ACREDITADA
+
+Referencia: CP04 / Multipunto V2.
+
+- [x] Inspección de 34 componentes.
+- [x] Clasificación del estado de los componentes.
+- [x] Registro de observaciones individuales.
+- [x] Registro de evidencia fotográfica.
+- [x] Autoguardado de información.
+- [x] Persistencia y recuperación de borradores.
+- [x] Continuidad de inspecciones.
+- [x] Generación de informe multipunto.
+- [x] Generación de PDF A4.
+- [x] Custodia del documento emitido.
+- [x] Control de concurrencia.
+- [x] Protección de operaciones de cierre.
+- [x] Recuperación incremental acreditada de Multipunto V2.
+- [x] Controles de aislamiento multitenant.
+
+BT-MP-PDF-COMPACT-01 queda diferido y no condiciona la entrega.
+
+## 7. Cotizaciones y aprobaciones — OPERATIVAS / ACREDITADAS
+
+Referencia: CP05 / BT-FLOW-UX-01.
+
+- [x] Creación de cotizaciones.
+- [x] Registro de partidas, repuestos y servicios.
+- [x] Cálculo de valores.
+- [x] Aplicación de IVA según la cotización.
+- [x] Registro de condiciones comerciales.
+- [x] Generación de cotizaciones PDF.
+- [x] Emisión mediante funciones Edge.
+- [x] Registro de versiones.
+- [x] Historial de documentos emitidos.
+- [x] Conservación de originales.
+- [x] Registro de aprobación de cotizaciones.
+- [x] Vinculación con órdenes de trabajo.
+- [x] Control de emisión según plan.
+- [x] Protección contra duplicación de operaciones.
+- [x] Integridad documental mediante SHA-256.
+
+Los documentos de gestión no se declaran documentos tributarios electrónicos.
+
+## 8. Informes de ejecución y entrega — OPERATIVOS / ACREDITADOS
+
+Referencia: BT-PDF-UX-01.
+
+- [x] Registro de ejecución de trabajos.
+- [x] Registro de actividades realizadas.
+- [x] Registro de observaciones finales.
+- [x] Generación de informes de ejecución.
+- [x] Generación de constancias de entrega.
+- [x] Generación de documentos A4.
+- [x] Consolidación documental.
+- [x] Vinculación de informes con la orden correspondiente.
+- [x] Conservación de documentos originales.
+- [x] Integración con expediente digital.
+
+## 9. Expediente digital — OPERATIVO / ACREDITADO
+
+Referencia: BT-EXP-01 / Final Archive.
+
+- [x] Expediente asociado a la atención del vehículo.
+- [x] Consulta de antecedentes de la orden.
+- [x] Consulta de inspecciones.
+- [x] Consulta de cotizaciones.
+- [x] Consulta de informes de ejecución.
+- [x] Consulta de constancias de entrega.
+- [x] Archivo de originales emitidos.
+- [x] Descarga de documentos originales.
+- [x] Verificación de integridad SHA-256.
+- [x] Conservación del historial documental.
+- [x] Protección contra sustitución de originales.
+- [x] Acceso privado según taller y permisos.
+- [x] Procedimientos de recuperación documental acreditados.
+
+## 10. Identidad visual R2 Premium — OPERATIVA / ACREDITADA
+
+Referencia: BT-VISUAL-ARCHITECTURE-01.
+
+- [x] Identidad visual R2 Premium.
+- [x] Barra lateral azul marino.
+- [x] Superficies y tarjetas blancas.
+- [x] Fondo gris claro.
+- [x] Acentos y botones azules.
+- [x] Navegación principal.
+- [x] Panel de inicio.
+- [x] Módulo Mi taller.
+- [x] Pantallas de clientes y vehículos.
+- [x] Pantallas de órdenes de trabajo.
+- [x] Pantallas de inspección multipunto.
+- [x] Pantallas de configuración.
+- [x] Presentación de planes comerciales.
+- [x] Separación entre arquitectura visual y lógica operativa.
+- [x] Aceptación de navegación habitual en producción.
+
+R2 Premium permanece vigente hasta R3 Premium.
+
+## 11. Personalización y PDF Corporate Premium — OPERATIVOS / ACREDITADOS
+
+Referencia: BT-WORKSHOP-BRANDING / Corporate Premium.
+
+- [x] Identidad empresarial individual por taller.
+- [x] Configuración de datos comerciales.
+- [x] Carga de logotipo.
+- [x] Almacenamiento privado del logotipo.
+- [x] Personalización de documentos.
+- [x] Cabeceras y pies corporativos.
+- [x] Identificación del taller emisor.
+- [x] Formato profesional A4.
+- [x] Personalización de cotizaciones.
+- [x] Personalización de informes multipunto.
+- [x] Personalización de informes de ejecución.
+- [x] Personalización de constancias de entrega.
+- [x] Conservación de documentos históricos.
+- [x] Integridad de originales emitidos.
+- [x] Restricciones y marcas de agua conforme al plan vigente.
+
+## 12. Planes, licencias y gestión comercial — OPERATIVOS / ACREDITADOS
+
+- [x] Plan Básico / Basic.
+- [x] Plan Plus.
+- [x] Plan Full.
+- [x] Gestión de licencias personales.
+- [x] Gestión de licencias asociadas a talleres.
+- [x] Control de elegibilidad para creación de talleres.
+- [x] Asignación de capacidades según plan.
+- [x] Límites comerciales por módulo.
+- [x] Control de cupos de clientes.
+- [x] Control de cupos de mecánicos.
+- [x] Control de emisión documental.
+- [x] Control de cuotas comerciales.
+- [x] Restricciones de reutilización de licencias.
+- [x] Asignación de licencias desde el creador.
+- [x] Concesión de acceso permanente desde el creador.
+- [x] Gestión de vigencia y expiración de licencias.
+
+Las capacidades efectivas proceden del catálogo y controles comerciales instalados. La creación de talleres conserva la elegibilidad vigente (Plus o Full personal activo en la última definición contrastada). La prueba Full de 72 horas es política comercial aprobada, sujeta a configuración efectiva. Full permanente no se asigna automáticamente: Dirección General podrá concedérselo a Ignacio cuando corresponda. Flow permanece postpiloto.
+
+## 13. Panel del creador — OPERATIVO / ACREDITADO
+
+- [x] Acceso privado del creador.
+- [x] Autenticación reforzada.
+- [x] Consulta de cuentas personales.
+- [x] Consulta de talleres.
+- [x] Administración de licencias.
+- [x] Asignación de planes.
+- [x] Concesión de licencias permanentes.
+- [x] Gestión comercial centralizada.
+- [x] Gestión de privacidad.
+- [x] Registro de plantillas de privacidad.
+- [x] Gestión de ofertas contractuales individuales.
+- [x] Consulta de comprobantes contractuales.
+- [x] Supervisión de autorizaciones de talleres.
+
+Publicación contractual global y aprovisionamiento automático pertenecen al bloque vigente. ByteTorque Security Center permanece postpiloto.
+
+## 14. Constitución empresarial — COMPLETADA / ACREDITADA
+
+- [x] Constitución de ByteTorque SpA (02/12/2026).
+- [x] Registro societario.
+- [x] Identificación de razón social.
+- [x] Designación del administrador y representante legal.
+- [x] Definición de capital social y estructura accionaria.
+- [x] Definición de domicilio social.
+- [x] Identidad comercial ByteTorque.
+- [x] Dominio corporativo propio.
+
+Gestión tributaria, contractual externa y administrativa corresponde a Dirección General. No se declara finalizado todo trámite tributario o comercial posterior.
+
+## 15. Documentación contractual y privacidad — CONSTRUIDAS / ACREDITADAS
+
+Referencias: BT-CORPORATE-LEGAL-INTEGRAL-01, BT-WORKSHOP-PRIVACY-01 y BT-PILOT-LEGAL-FINAL-01.
+
+- [x] Documentación contractual SaaS.
+- [x] Contrato y mandato de tratamiento.
+- [x] Anexo de proveedores.
+- [x] Términos y condiciones.
+- [x] Avisos públicos de privacidad.
+- [x] Aviso de privacidad de cuenta.
+- [x] Documentación de privacidad por taller.
+- [x] Modelo de ficha contractual individual.
+- [x] Registro de datos empresariales.
+- [x] Plantillas versionadas de privacidad.
+- [x] Política antiabuso documentada.
+- [x] Política de conservación y eliminación documentada.
+- [x] Procedimientos de incidentes documentados.
+- [x] Documentación sobre proveedores y transferencias.
+- [x] Mecanismo de aceptación electrónica.
+- [x] Declaración expresa de facultades del representante.
+- [x] Generación de comprobante contractual.
+- [x] Conservación de versiones y evidencia de aceptación.
+- [x] Descarga del comprobante.
+- [x] Integridad contractual mediante SHA-256.
+
+Contratación individual existente acreditada. Publicación global y asignación automática pertenecen al bloque vigente. Aprobación legal y contractual externa corresponde a Dirección General conforme a BT-GOVERNANCE-AUTHORITY-01.
+
+## 16. Transporte de correo contractual — OPERATIVO EN QA / ACREDITADO
+
+- [x] Integración con Resend.
+- [x] Dominio de correo verificado.
+- [x] Credencial contractual de envío.
+- [x] Credencial documental de envío.
+- [x] Separación de credenciales por finalidad.
+- [x] Corrección de autenticación JWT del worker.
+- [x] Autenticación interna mediante clave independiente.
+- [x] Corrección de desalineación de credenciales Resend.
+- [x] Verificación de formato y coincidencia de credenciales corregidas.
+- [x] Generación de comprobante contractual.
+- [x] Envío del comprobante mediante Resend.
+- [x] Persistencia del identificador del proveedor.
+- [x] Recepción efectiva del correo de prueba.
+- [x] Protección de originales adjuntos.
+- [x] Reserva transaccional del intento.
+- [x] Idempotencia contractual.
+- [x] Conservación de estados de incertidumbre.
+- [x] Diagnóstico seguro del transporte.
+
+Evidencia: BT-QA-20261205-03, solicitud 16, 05/12/2026 20:48 UTC, HTTP 200, estado accepted, provider_id persistido y recepción confirmada por Dirección General. No consta todavía evento de entrega durable. Conservar las dos tentativas históricas uncertain sin reenvío.
+
+Aceptación por Resend no equivale a confirmación automática de entrega.
+
+# 17. BLOQUE VIGENTE — BT-SAAS-AUTONOMOUS-ONBOARDING-01
+
+**Actualización de continuidad (05/12/2026):** Dirección General informa finalización del trabajo de Codex. Se localizó el [expediente privado](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/b09cb7faf3998f51cefc16aba2412a153434f721/BT-SAAS-AUTONOMOUS-ONBOARDING-01).
+
+- [x] Candidato de desarrollo publicado: `38d50b975e16148b2c69bb651cc92830ad24076a`.
+- [x] Base exacta del candidato: `06aa453f7988a0f2c67a0964b92f3c42b2bd2712`.
+- [x] Validaciones PostgreSQL 17 aisladas, siete pruebas focalizadas Deno, cuatro entrypoints con deno check, builds ON/OFF y comprobación de grafo reportadas por Codex.
+- [x] Ejecutor de reconstrucción, manifiesto, delta y procedimiento publicados.
+- [ ] Integración y activación productiva de los cuatro frentes.
+
+Estado del expediente: CANDIDATE_ISOLATED; INSTALL_READY=false; ACTIVATION_READY=false; productionActivated=false. El ejecutor publicado reconstruye el candidato exacto y reporta estos estados, no realiza por sí solo toda la instalación productiva. Los tres textos generales se entregaron como borradores con huellas pendientes de publicación por Creador. No se declaran nuevas activaciones.
+
+La actualización documental posterior a la base fijada debe conciliarse al integrar el candidato: conservar sus objetos originales y los cambios técnicos exactos; reconciliar ESTADO_PROYECTO.md sin sustituir evidencia ni hacer force push.
+
+## 17.1. Contratación autónoma multitenant
+
+Estado: candidato construido y validado en laboratorio; integración/activación pendiente.
+
+- [ ] Catálogo contractual global activo.
+- [ ] Publicación centralizada de condiciones generales.
+- [ ] Incorporación automática de nuevos talleres.
+- [ ] Generación automática de ficha contractual individual.
+- [ ] Asociación con representante propietario.
+- [ ] Aprovisionamiento automático de canales contractuales.
+- [ ] Worker contractual multitenant.
+- [ ] Eliminación de dependencia productiva de BT_TERMS_WORKSHOP_ID.
+- [ ] Actualización automática del estado contractual en frontend.
+- [ ] Conservación de contratos y aceptaciones históricas en la transición.
+
+El cliente debe contratar sin que el creador publique manualmente una oferta por taller.
+
+## 17.2. Correo documental automático
+
+Estado: candidato preparado; activación productiva pendiente.
+
+- [ ] Activación productiva del envío documental.
+- [ ] Aprovisionamiento automático de controles documentales.
+- [ ] Envío autorizado de cotizaciones.
+- [ ] Envío autorizado de informes.
+- [ ] Envío autorizado de constancias de entrega.
+- [ ] Envío de recibos SELFREG cuando corresponda y esté habilitado.
+- [ ] Aplicación efectiva de permisos, cuotas y verificación del destinatario.
+
+Reutilizar las funciones, credenciales y mecanismos existentes. El recibo SELFREG conserva su gate independiente.
+
+## 17.3. Webhook y automatización Cron
+
+Estado: candidato preparado; apertura y confirmación productiva pendientes.
+
+- [ ] Apertura del Worker bt-resend-ingress-production.
+- [ ] Habilitación del webhook Resend email.delivered.
+- [ ] Confirmación automática de entrega contractual.
+- [ ] Confirmación automática de entrega documental.
+- [ ] Resolución multitenant de eventos en producción.
+- [ ] Activación del Cron bt-resend-email-v1.
+- [ ] Activación del Cron bt-resend-terms-v1.
+- [ ] Operación automática sin intervención rutinaria del creador.
+
+Infraestructura existente: endpoint https://correo-eventos.bytetorque.cl/hooks/resend; evento email.delivered; Cron cada cinco minutos y escalonados; receptor Edge instalado; credenciales bajo custodia; gates de eventos Edge con habilitación reportada. Último contraste: ambos Cron OFF, Worker cerrado y webhook deshabilitado.
+
+No duplicar Workers, webhooks, tareas programadas ni credenciales.
+
+## 17.4. Activación QR SELFREG
+
+Estado: construido e instalado en modo cerrado; candidato autónomo preparado, apertura productiva pendiente.
+
+- [ ] Apertura productiva del autorregistro.
+- [ ] Automatización de condiciones de habilitación por taller.
+- [ ] Vinculación con perfil empresarial y contrato aceptado.
+- [ ] Generación del aviso personalizado vigente.
+- [ ] Disponibilidad efectiva del enlace y QR.
+- [ ] Acceso desde dispositivos externos.
+- [ ] Registro autónomo de clientes y vehículos.
+- [ ] Recepción de solicitudes en el taller.
+- [ ] Emisión automática de recibos cuando corresponda.
+
+Mantener WAF, límites técnicos, aislamiento, trazabilidad y aceptación expresa del aviso por el cliente final. No repetir la instalación cerrada acreditada. QA pública permanece OFF fuera del alcance de prueba autorizado.
+
+# 18. APLICACIONES MÓVILES — DESARROLLO ACREDITADO Y ACEPTACIÓN FÍSICA FINAL
+
+## 18.1. Android nativo
+
+Referencias: BT-MOBILE-02A / BT-MOBILE-02B.
+
+Desarrollo acreditado en su alcance:
+
+- [x] Arquitectura móvil Android.
+- [x] Proyecto Expo configurado.
+- [x] Autenticación y recuperación de sesión.
+- [x] Navegación según rol.
+- [x] Consulta de órdenes y pendientes.
+- [x] Consulta de historial de vehículos.
+- [x] Inspección de 34 componentes.
+- [x] Persistencia de borradores.
+- [x] Conservación de observaciones.
+- [x] Almacenamiento seguro de sesión mediante SecureStore.
+- [x] Reenvío idempotente.
+- [x] Acceso a originales PDF.
+- [x] Verificación de integridad documental.
+- [x] Corrección de dependencia expo-font.
+- [x] APK de desarrollo 0.1.0 generado y verificado según evidencia disponible.
+
+Aceptación física final:
+
+- [ ] Instalación en teléfono Android real.
+- [ ] Inicio de sesión con cuenta correspondiente.
+- [ ] Comprobación del recorrido operativo del mecánico.
+- [ ] Aceptación física de la aplicación.
+
+No exigir emuladores ni repetir compilaciones acreditadas si el artefacto continúa siendo compatible.
+
+## 18.2. iPhone — PWA
+
+Desarrollo acreditado:
+
+- [x] Arquitectura web adaptable.
+- [x] Base PWA implementada.
+- [x] Navegación móvil.
+- [x] Acceso web mediante autenticación.
+- [x] Comprobaciones WebKit acreditadas dentro de su alcance.
+
+Aceptación física final:
+
+- [ ] Acceso desde Safari en iPhone real.
+- [ ] Instalación mediante Añadir a pantalla de inicio.
+- [ ] Inicio de sesión.
+- [ ] Comprobación del recorrido operativo del mecánico.
+- [ ] Aceptación física de la PWA.
+
+No se requiere aplicación nativa iOS para la entrega inicial.
+
+# 19. ACEPTACIÓN INTEGRAL DEL PILOTO BIOMOTORS
+
+Estado: pendiente del recorrido real del cliente. Ignacio todavía debe registrar su propia cuenta y taller; no crearlos en su nombre ni utilizar excepciones específicas para BIOMOTORS.
+
+- [ ] Ignacio ingresa a bytetorque.cl.
+- [ ] Crea su cuenta personal.
+- [ ] Verifica su correo electrónico.
+- [ ] Crea su taller conforme a su elegibilidad comercial.
+- [ ] Completa los datos empresariales de BIOMOTORS.
+- [ ] Visualiza las condiciones contractuales vigentes.
+- [ ] Acepta electrónicamente el contrato.
+- [ ] Recibe automáticamente su comprobante.
+- [ ] Accede a la plataforma.
+- [ ] Recibe Full permanente cuando Dirección General lo determine.
+- [ ] Configura su taller y logotipo.
+- [ ] Invita a sus mecánicos.
+- [ ] Utiliza Android o iPhone PWA según corresponda.
+- [ ] Genera su enlace y QR SELFREG.
+- [ ] Registra clientes y vehículos.
+- [ ] Crea una orden de trabajo.
+- [ ] Realiza una inspección multipunto.
+- [ ] Genera una cotización.
+- [ ] Registra la aprobación.
+- [ ] Registra la ejecución.
+- [ ] Genera los informes correspondientes.
+- [ ] Realiza la entrega del vehículo.
+- [ ] Consulta el expediente digital.
+- [ ] Envía documentos por correo.
+- [ ] Obtiene confirmación automática de entrega.
+- [ ] Confirma la aceptación funcional del piloto.
+
+Este recorrido es aceptación final del cliente, no una nueva auditoría independiente de cada módulo acreditado.
+
+# 20. CRITERIOS DE CIERRE DE FASE 1
+
+- [ ] BT-SAAS-AUTONOMOUS-ONBOARDING-01 integrado y activado.
+- [ ] Contratación autónoma multitenant operativa.
+- [ ] Correo documental automático operativo.
+- [ ] Webhook y ambos Cron operativos.
+- [ ] QR SELFREG operativo.
+- [ ] Android aceptado en dispositivo real.
+- [ ] iPhone PWA aceptada en dispositivo real.
+- [ ] Recorrido integral BIOMOTORS completado.
+- [ ] Aceptación del piloto por Ignacio.
+
+Resultado final esperado: **BYTETORQUE_SAAS_PHASE_1_OPERATIONAL_PASS**. Emitir solo cuando los criterios se cumplan. No condicionar el cierre a proyectos posteriores.
+
+# 21. ROADMAP POSTERIOR AL PILOTO
+
+| Bloque | Proyecto | Estado |
+|---|---|---|
+| BT-STAGING-LAB-01 | Laboratorio permanente independiente | Planificado |
+| BT-LAB-SECURITY-01 | Seguridad y aislamiento del laboratorio | Planificado |
+| BT-ZERO-DOWNTIME-01 | Despliegues con continuidad operativa | Suspendido temporalmente, no cancelado |
+| BT-ANTIABUSE-01 | Sistema antiabuso avanzado | Planificado |
+| BT-SECURITY-CENTER-01 | ByteTorque Security Center | Planificado |
+| BT-DEVOPS-01 | Automatización avanzada | Planificado |
+| BT-PAYMENTS-FLOW-01 | Pasarela de pagos Flow | Planificado |
+| R3 Premium | Evolución visual | Planificado |
+| BT-MP-PDF-COMPACT-01 | Optimización del PDF multipunto | Diferido |
+| Agenda avanzada | Evolución de agenda | Diferido |
+| Lanzamiento comercial | Apertura comercial general | Planificado |
+
+La automatización ordinaria de alta contractual y SELFREG, originalmente postpiloto en BT-PRIVACY-AUTOMATION-01, se adelanta en el alcance definido por BT-SAAS-AUTONOMOUS-ONBOARDING-01. Las mejoras avanzadas restantes conservan su lugar posterior.
+
+Primer bloque posterior a la entrega: BT-STAGING-LAB-01 y BT-LAB-SECURITY-01. Establecer lab.bytetorque.cl como entorno independiente de desarrollo, pruebas y aceptación funcional/visual/documental sin afectar la versión estable de BIOMOTORS. No convertir el laboratorio en requisito previo del piloto.
+
+# 22. GOBIERNO PERMANENTE
+
+Referencia: BT-GOVERNANCE-AUTHORITY-01, commit `06aa453f7988a0f2c67a0964b92f3c42b2bd2712`.
+
+## 22.1. Frontera de autoridad
+
+La IA mantiene máximo rigor en aislamiento multitenant, RLS, autenticación y autorización, secretos y credenciales, integridad de datos, concurrencia, idempotencia, seguridad de endpoints, firmas de webhooks, límites técnicos y prevención de pérdida de información. Ante riesgo concreto, identificar causa, impacto y solución.
+
+Dirección General decide cumplimiento legal y contractual externo, DPA y condiciones de proveedores, precios, planes, concesión de licencias, beneficios, prioridades, roadmap y estrategia empresarial. No convertir estas decisiones en revisiones administrativas repetitivas.
+
+## 22.2. Reutilización de evidencias
+
+Todo componente marcado `[x]` se considera acreditado en el alcance descrito. No solicitar nuevamente capturas de configuraciones acreditadas, auditorías completas, reconstrucciones innecesarias, pruebas históricas, verificaciones de credenciales corregidas ni procedimientos alternativos cuando existe uno exitoso y compatible.
+
+Comprobar únicamente deltas, regresiones observadas y riesgos técnicos concretos.
+
+## 22.3. Regla de ejecución
+
+Reutilizar cada procedimiento exitoso mientras sea compatible. Resolver directamente incidencias técnicas; no generar etapas artificiales ni ampliar alcance sin necesidad demostrada. No fabricar evidencias, resultados, aceptaciones ni estados operativos. Registrar errores nuevos y soluciones efectivas en Development Toolkit.
+
+# 23. REFERENCIAS DE CONTINUIDAD
+
+- Gobierno: [agent.md](agent.md), [roadmap.md](roadmap.md), ESTADO_PROYECTO.md.
+- Base productiva web acreditada: `e214bcf8534a0af8186d4562e6c5945b89b6e88a`.
+- [BT-TERMS-WORKER-403-ROOT-CAUSE-01](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/d7d47e060a1cb76ab32f691c9ba58e19b862f72f/BT-TERMS-WORKER-403-ROOT-CAUSE-01).
+- [BT-TERMS-RESEND-TRANSPORT-FIX-01](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/89b72bdebd1efba59fa3dacf1d16806a97bd5e8c/BT-TERMS-RESEND-TRANSPORT-FIX-01).
+- [BT-EMAIL-PRODUCTION-READY-01](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/b1f014dc81f7eb4ff2decee8f157123493075cfe/BT-EMAIL-PRODUCTION-READY-01).
+- [BT-SAAS-AUTONOMOUS-ONBOARDING-01](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/b09cb7faf3998f51cefc16aba2412a153434f721/BT-SAAS-AUTONOMOUS-ONBOARDING-01): candidato aislado publicado, activación pendiente.
+- BT-GOVERNANCE-AUTHORITY-01: `06aa453f7988a0f2c67a0964b92f3c42b2bd2712`.
+
+# 24. ESTADO CONSOLIDADO
+
+| Área | Estado |
 |---|---|
-| Envío contractual | OPERATIVO en prueba QA: HTTP 200, accepted, provider_id persistido; recepción confirmada por el titular. |
-| Envío automático programado | PENDIENTE DE ACTIVACIÓN: ambos Cron existentes OFF al último contraste. |
-| Correo documental | Instalado y clave corregida; envío extremo a extremo pendiente. |
-| Receptor de entrega | Edge instalado; actualización de flags reportada exitosa. Worker Cloudflare cerrado y webhook pendiente de habilitación y reentrega firmada. |
-| BIOMOTORS real | Alta autónoma pendiente por el propio cliente; no crear cuenta ni taller en su nombre. |
+| Infraestructura y dominio | OPERATIVO / ACREDITADO |
+| Autenticación multitenant | OPERATIVO / ACREDITADO |
+| Clientes y vehículos (registro directo) | OPERATIVO / ACREDITADO |
+| Órdenes de trabajo | OPERATIVO / ACREDITADO |
+| Inspección multipunto | OPERATIVO / ACREDITADO |
+| Cotizaciones y aprobaciones | OPERATIVO / ACREDITADO |
+| Informes y entrega | OPERATIVO / ACREDITADO |
+| Expediente digital | OPERATIVO / ACREDITADO |
+| Identidad visual R2 | OPERATIVO / ACREDITADO |
+| PDF Corporate Premium | OPERATIVO / ACREDITADO |
+| Planes y licencias | OPERATIVO / ACREDITADO |
+| Panel del creador | OPERATIVO / ACREDITADO |
+| Constitución empresarial | COMPLETADA / ACREDITADA |
+| Documentación contractual y privacidad | CONSTRUIDA / ACREDITADA |
+| Transporte contractual | OPERATIVO EN QA / ACREDITADO |
+| Contratación autónoma multitenant | CANDIDATO AISLADO / ACTIVACIÓN PENDIENTE |
+| Correo documental automático | CANDIDATO AISLADO / ACTIVACIÓN PENDIENTE |
+| Webhook y automatización Cron | CANDIDATO AISLADO / ACTIVACIÓN PENDIENTE |
+| Activación QR SELFREG | INSTALADO CERRADO / ACTIVACIÓN PENDIENTE |
+| Android | ACEPTACIÓN FÍSICA FINAL |
+| iPhone PWA | ACEPTACIÓN FÍSICA FINAL |
+| Recorrido integral de Ignacio | ACEPTACIÓN FINAL |
 
-Prueba contractual: BT-QA-20261205-03, solicitud 16, 20:48 UTC, estado accepted. Las dos tentativas históricas uncertain se conservan sin reenvío. No se registra aún evento de entrega durable para la tercera.
+# 25. PRIORIDAD OPERATIVA VIGENTE
 
-Siguiente configuración: abrir receptor existente en modo de validación, habilitar webhook email.delivered, reentregar el evento del envío existente y confirmar su proyección. Activar canal documental y Cron con aprovisionamiento normal por taller y guardas de autorización; no fijar el UUID de BIOMOTORS ni depender de su existencia previa. SELFREG y Auto-Deploy permanecen fuera de esta apertura.
+Integrar el candidato BT-SAAS-AUTONOMOUS-ONBOARDING-01, ejecutar la apertura correspondiente y finalizar la aceptación física Android, iPhone PWA y el recorrido integral de BIOMOTORS.
 
-No se declara operativo un flujo automático hasta comprobar su activación y resultado. No se incluyen secretos ni datos personales en este registro.
+La plataforma debe recibir clientes autónomamente, sin configuraciones individuales rutinarias del fundador. No iniciar nuevos bloques que desvíen recursos, repetir módulos acreditados ni introducir dependencias administrativas innecesarias. Preservar máximo rigor en seguridad técnica.
 
-## Directriz de producto — alta autónoma SaaS (2026-12-05)
+**Objetivo inmediato: entregar ByteTorque como SaaS funcional, automatizado y utilizable mediante el recorrido normal del cliente.**
 
-El titular exige que Ignacio llegue como cliente nuevo: registro y verificación de correo, creación propia del taller, datos empresariales, aceptación electrónica de condiciones, comprobante automático, acceso según plan vigente y eventual concesión Full por el Creador, invitaciones a mecánicos, QR/enlace SELFREG y operación documental. Sin altas manuales ni intervención del Creador por cada cliente, salvo decisiones comerciales voluntarias. QR y envío deben estar disponibles conforme a las guardas de titular, plan y privacidad existentes. No activar recibos SELFREG hasta habilitar y verificar su flujo.
+---
 
-Bloqueos técnicos observados: CreatorTerms exige publicar por taller la versión y representante; WorkshopTerms sin oferta no muestra condiciones aceptables; el worker contractual alojado fija BT_TERMS_WORKSHOP_ID y BT_TERMS_DISPATCH_CHANNEL de QA. Se requiere aprovisionamiento automático y despacho multitenant autorizado, sin eliminar aislamiento, versiones ni evidencia. No se acredita hoy que cambiar flags o Cron permita el recorrido autónomo completo. Priorizar delta focalizado y prueba de alta normal en QA, conservando las tentativas históricas. 
+**FIN DEL DOCUMENTO — ESTADO_PROYECTO.md**
 
-## Gobierno vigente — BT-GOVERNANCE-AUTHORITY-01 (05/12/2026)
-
-Dirección General establece como regla permanente la [Frontera de Autoridad](agent.md#frontera-de-autoridad-seguridad-técnica-vs-decisiones-de-fundador), incorporada también al [roadmap](roadmap.md#05122026--bt-governance-authority-01--regla-permanente-vigente). La IA preserva máxima exigencia en seguridad técnica; el fundador decide asuntos legales, contratos externos, reglas comerciales y prioridades. Reutilizar las verificaciones existentes dentro de su alcance, sin auditorías repetitivas; comprobar únicamente deltas, regresiones o riesgos técnicos concretos. Esta anotación no modifica los estados observados ni acredita nuevas activaciones.
+**ByteTorque SpA · Dirección General**
