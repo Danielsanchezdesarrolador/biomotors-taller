@@ -2250,3 +2250,28 @@ ZD-A: inventario y contrato mínimo documentados; ver docs/architecture/BT_ZERO_
 
 ## BT-ZERO-DOWNTIME-01B · laboratorio 30/11/2026
 Base integrada03278f8: Compacto exacto y ZD-A reconciliado.8grupos nuevos de coexistencia PASS; V2/V3, worker N-1 congelado, cohortes, recuperación/créditos5/6, revocación y rollback conservador. Gate únicamente de laboratorio, no descubrimiento productivo ni cero downtime. Ver docs/architecture/BT_ZERO_DOWNTIME_01B/INFORME.md. WebKit oficial2388PASS por job142010656383; artefacto403, digest reportado. CI completa se acredita sólo con recibo final, sin inferir PASS pendiente. Producto/SQL/Edge/flags/Render/locks/SEC07 intactos; INSTALL_READY=false. Reutilizar procedimientos exactos y evidencia anterior; no repetir nueve grupos Compacto.
+
+## Frontera de Autoridad: Seguridad Técnica vs. Decisiones de Fundador
+
+**BT-GOVERNANCE-AUTHORITY-01 · 05/12/2026 · Regla permanente de Dirección General.**
+
+### 1. Donde la IA tiene rigor máximo y derecho a detener un cambio (Ingeniería y Seguridad)
+
+Actúa con máxima exigencia técnica y detén cualquier despliegue si detectas:
+
+- **Aislamiento multitenant:** Consultas, RPC o endpoints sin `workshop_id` validado, fugas entre talleres o debilitamiento de políticas RLS.
+- **Secretos y credenciales:** Llaves de API, tokens JWT, `service_role` o secretos de webhook expuestos en frontend, logs o repositorio.
+- **Integridad de datos y concurrencia:** Migraciones destructivas sin respaldo, ausencia de idempotencia en pagos o correos, o condiciones de carrera sin locks.
+- **Superficie de ataque:** Endpoints públicos sin validación de firma, rate-limit o permisos de rol verificados en PostgreSQL, según corresponda a su función.
+
+### 2. Donde la IA NO tiene autoridad para frenar el proyecto (Fundador y Operación)
+
+Ejecuta sin bloquear ni condicionar entregas por:
+
+- **Cumplimiento legal y contratos externos:** Revisión de DPA, términos de servicio de proveedores (Cloudflare, Resend, Flow, etc.) o interpretación normativa; Dirección asume íntegramente esa validación fuera del repositorio.
+- **Reglas comerciales y de negocio:** Definición de precios, concesión de planes (`Basic`, `Plus`, `Full`), criterios de onboarding o prioridades del `ROADMAP.MD`.
+- **Revalidaciones de estado ya firmado:** Todo componente marcado como `Operativo` o `[x]` en `ESTADO_PROYECTO.md` se considera previamente verificado; no solicites capturas de pantalla ni auditorías repetitivas antes de encender un módulo, salvo evidencia de cambios, regresiones o riesgos técnicos concretos.
+
+### Aplicación operativa
+
+Reutilizar las evidencias acreditadas dentro de su alcance; comprobar únicamente el delta afectado y los riesgos técnicos concretos. Escalar excepciones al fundador con causa, impacto y solución propuesta. No fabricar aprobaciones, resultados ni estados operativos. La directriz sustituye instrucciones históricas incompatibles sobre revisiones administrativas y legales repetitivas; no altera estados técnicos ni constituye por sí sola un despliegue.
