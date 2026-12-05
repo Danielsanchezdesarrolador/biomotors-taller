@@ -3313,3 +3313,7 @@ Base integrada03278f8: Compacto exacto y ZD-A reconciliado.8grupos nuevos de coe
 ### BT-SAAS-AUTONOMOUS-ONBOARDING-01 — Fase 1 candidata
 
 Alta normal, contratación global, egreso contractual multitenant, recepción por vínculo persistido, aprovisionamiento documental autorizado y QR SELFREG con aviso central. Quedan por acreditar la publicación jurídica general, recuperación física, instalación y comprobación extremo a extremo con webhook firmado y los dos Cron vigentes. El laboratorio independiente postpiloto y las mejoras posteriores mantienen su posición.
+
+### BT-ANDROID-PRODUCTION-01
+
+Cliente conectado con perfil production-apk independiente y procedimiento de firma, inspección y aceptación física. Siguiente hito Android: APK firmada y verificación de operaciones reales con un mecánico autorizado. Fotografías y asignaciones específicas requieren contratos servidor. El procedimiento no publica en Google Play ni habilita OTA.

@@ -22,14 +22,20 @@ export const writable=(row:OrderWithVehicle|null,scope:Scope)=>
   !row.order.cancelled_at && (!row.order.intake_phase||row.order.intake_phase==='received')
 
 export function inspectionWriter(repo:Repo,store:Vault,scope:Scope,assertCurrent:()=>void,digest:(text:string)=>Promise<string>,
- versioned?:{transport:Cp04VersionedWrite;newId:()=>string}){
+ versioned?:{transport:Cp04VersionedWrite;newId:()=>string;requireVerifiedMode?:boolean}){
  let capabilities:Cp04Capabilities|null=null
  async function refresh(){
-   if(!versioned)return
+   if(!versioned)return true
    capabilities=await versioned.transport.capabilities(scope)
    assertCurrent()
+   return modeVerified()
+ }
+ function modeVerified(){
+   return !versioned?.requireVerifiedMode || capabilities?.mode==='cp04-write-v1' ||
+    (capabilities?.mode==='legacy'&&capabilities.serverVerified===true)
  }
  function bind(id:string,baseline:Finding|null){
+   if(!modeVerified())throw Error('CP04_CAPABILITY_UNAVAILABLE')
    const expected=capabilities && cp04VisibleRevision(capabilities,id,baseline)
    if(!expected || !versioned)return undefined
    const operation=versioned.newId()
@@ -91,6 +97,7 @@ export function inspectionWriter(repo:Repo,store:Vault,scope:Scope,assertCurrent
  async function stage(id:string,result:Result,note:string,baseline:Finding|null){
    return exclusive(id,async()=>{
      assertCurrent()
+     if(!modeVerified())throw Error('CP04_CAPABILITY_UNAVAILABLE')
      const previous=await read(id)
      if(previous&&(previous.phase!=='editing'||previous.result!==result||previous.note!==note))throw Error('DRAFT_EXISTS')
      const value=input(id,result,note)
@@ -103,6 +110,7 @@ export function inspectionWriter(repo:Repo,store:Vault,scope:Scope,assertCurrent
  async function edit(id:string,result:'attention'|'immediate',note:string,baseline:Finding|null){
    return exclusive(id,async()=>{
      assertCurrent()
+     if(!modeVerified())throw Error('CP04_CAPABILITY_UNAVAILABLE')
      const previous=await read(id)
      if(previous&&(previous.phase!=='editing'||previous.result!==result))throw Error('DRAFT_EXISTS')
      let version=previous?.version
@@ -154,7 +162,7 @@ export function inspectionWriter(repo:Repo,store:Vault,scope:Scope,assertCurrent
     if(intent.phase==='submitted')return reconcile(id,intent,rows)
     if(!writable(order,scope))return 'read-only' as const
     if(versioned){
-     await refresh()
+     if(!await refresh())return 'read-only' as const
      if((capabilities as Cp04Capabilities|null)?.mode==='cp04-write-v1')return 'conflict' as const
     }
     if(fingerprint(latest(id,rows))!==intent.baseline)return 'conflict' as const

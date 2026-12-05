@@ -6,7 +6,7 @@ type PreviewFile = {
   contentUri: () => Promise<string>
 }
 
-const pdfName = /^bt-mobile-lab-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.pdf$/
+const pdfSuffix = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.pdf$/
 export const previewLifetimeMs = 5 * 60 * 1000
 
 export function previewCustody(port: {
@@ -14,7 +14,7 @@ export function previewCustody(port: {
   files: () => Pick<PreviewFile, 'name' | 'erase'>[]
   open: (uri: string) => Promise<unknown>
   now: () => number
-}) {
+}, prefix: string) {
   const active = new Map<string, { cancel: () => void; deadline: number }>()
   function reap() {
     for (const lease of active.values()) {
@@ -22,7 +22,7 @@ export function previewCustody(port: {
     }
     try {
       for (const file of port.files()) {
-        if (!active.has(file.name) && pdfName.test(file.name)) {
+        if (!active.has(file.name) && file.name.startsWith(prefix) && pdfSuffix.test(file.name.slice(prefix.length))) {
           try { file.erase() } catch { /* Retry orphan cleanup on foreground. */ }
         }
       }

@@ -13,7 +13,7 @@ import type {MPDocument} from '../../../server/multipunto/protocol'
 import {pointItems,inspectionWriter,writable} from './inspection'
 import {originals} from './pdf'
 import {cp04VersionedWrite} from '../../../src/ordenes/cp04VersionedWrite'
-import {runtime,bytesHash,textHash,viewOriginal,protectedDrafts,cleanAbandonedPreviews,closePreviews,newOperationId} from './native'
+import {runtime,production,bytesHash,textHash,viewOriginal,protectedDrafts,cleanAbandonedPreviews,closePreviews,newOperationId} from './native'
 
 const colors={navy:'#061c39',blue:'#0058d9',base:'#f3f7fd',text:'#091a3c',muted:'#425d7e',border:'#d7e3f7'}
 const labels={ok:'OK',attention:'Requiere atención',immediate:'Cambio inmediato',unreviewed:'Sin revisar'}
@@ -73,19 +73,22 @@ export default function App(){
  return <SafeAreaProvider><SafeAreaView style={s.root}><StatusBar barStyle="light-content"/>
   <View style={s.header}><Image source={require('../assets/brand/logo-horizontal-dark.png')} resizeMode="contain" style={s.logo}/>
   {context&&<Text style={s.headerText}>{roleLabels[context.role]}</Text>}</View>
-  <View style={s.lab}><Text style={s.muted}>LABORATORIO ANDROID</Text></View>
+  {!production&&<View style={s.lab}><Text style={s.muted}>LABORATORIO ANDROID</Text></View>}
   {client&&context&&['authorized','restricted'].includes(state.phase)
    ?<Workspace key={[context.userId,context.workshop.id,context.role,state.authorityVersion].join(':')} {...{client,controller,context}}/>
-   :<KeyboardAvoidingView style={s.flex} behavior="height"><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
-    <Text accessibilityRole="header" style={s.title}>Acceso al taller</Text><Text accessibilityLiveRegion="polite" style={s.muted}>{state.message}</Text>
+   :<KeyboardAvoidingView style={s.flex} behavior="height"><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content,production&&s.loginContent]}>
+    <View style={[production&&s.loginCard]}>
+    <Text accessibilityRole="header" style={s.title}>{production?'Inicia sesión':'Acceso al taller'}</Text>
+    <Text accessibilityLiveRegion="polite" style={s.muted}>{state.message}</Text>
     {state.choices?.map(choice=><Button key={choice.workshop.id} title={choice.workshop.name+' · '+roleLabels[choice.role]} onPress={()=>void controller.choose(choice.workshop.id)}/>)}
     {client&&['anonymous','error','unconfirmed','no-membership'].includes(state.phase)&&<>
-     <TextInput accessibilityLabel="Correo" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} style={s.input} placeholder="Correo del laboratorio"/>
-     <TextInput accessibilityLabel="Contraseña" secureTextEntry value={password} onChangeText={setPassword} style={s.input} placeholder="Contraseña"/>
+     <TextInput accessibilityLabel="Correo electrónico" autoCapitalize="none" autoCorrect={false} autoComplete="email" keyboardType="email-address" returnKeyType="next" value={email} onChangeText={setEmail} style={s.input} placeholder={production?'Correo electrónico':'Correo del laboratorio'} placeholderTextColor={colors.muted}/>
+     <TextInput accessibilityLabel="Contraseña" autoComplete="current-password" secureTextEntry value={password} onChangeText={setPassword} style={s.input} placeholder="Contraseña" placeholderTextColor={colors.muted}/>
      <Button primary title="Ingresar" disabled={!email.trim()||!password} onPress={()=>{void controller.login(email,password);setPassword('')}}/>
     </>}
     {state.phase==='offline'&&<Button title="Restablecer sesión" onPress={()=>void controller.validate()}/>}
     {['checking','signing-in','signing-out'].includes(state.phase)&&<Busy/>}
+    </View>
    </ScrollView></KeyboardAvoidingView>}
  </SafeAreaView></SafeAreaProvider>
 }
@@ -268,11 +271,11 @@ function Inspection({row,repo,context,back,assertCurrent,client,onLocalWrite}:{
   check()
   const current=await repo.getOrder(scope.orderId,true)
   if(!current||current.order.vehicle_id!==scope.vehicleId||current.vehicle.id!==scope.vehicleId)throw Error('ORDER_SCOPE')
-  await writer.refresh()
+  const writeMode=await writer.refresh()
   const history=await repo.findingsForOrder(scope.orderId)
   const entries=await readLocal()
   check()
-  setCanWrite(writable(current,scope));setFindings(history);setReady(true)
+  setCanWrite(writeMode&&writable(current,scope));setFindings(history);setReady(true)
   return entries.filter(([,intent])=>intent&&intent.phase!=='editing').map(([id])=>id)
  }
  async function task(work:()=>Promise<void>){
@@ -441,6 +444,8 @@ const s=StyleSheet.create({
  logo:{width:174,height:48},headerText:{color:'#eef5ff',fontSize:13,fontWeight:'700'},
  lab:{padding:9,paddingHorizontal:16,backgroundColor:'#e7f0ff'},
  content:{padding:15,gap:9,backgroundColor:colors.base,flexGrow:1},
+ loginContent:{justifyContent:'center',paddingHorizontal:22,paddingVertical:24},
+ loginCard:{borderRadius:18,borderWidth:1,borderColor:colors.border,backgroundColor:'#fff',padding:20,gap:12},
  title:{color:colors.text,fontSize:26,fontWeight:'800',letterSpacing:-0.6},
  sub:{color:colors.text,fontSize:18,fontWeight:'800',marginTop:8},
  muted:{color:colors.muted,fontSize:13},bold:{color:colors.text,fontSize:15,fontWeight:'700'},

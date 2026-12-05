@@ -87,3 +87,32 @@ Para ejecutar localmente: `cd apps/android && npm install && npm run test:contra
 - Guía transversal de 18 recorridos / 55 pasos con registro en blanco: [BT-PILOT-QA-02](../../docs/qa/BT_PILOT_QA_02_RECORRIDOS_20261118.md).
 - CI [44318146031](https://github.com/Danielsanchezdesarrolador/biomotors-taller/actions/runs/44318146031): **SUCCESS** Web/PWA y Android Expo. Bundle exportado ≠ APK firmada ni prueba en celular.
 - **Ninguna conexión productiva, dato verdadero, actualización OTA o cambio de permisos.** En la matriz P01–P38 las puertas G-* permanecen cerradas.
+
+## BT-ANDROID-PRODUCTION-01 — ByteTorque
+
+El perfil de entrega interna production-apk usa el entrypoint React Native conectado, identidad ByteTorque y paquete cl.bytetorque.app. Metro selecciona en compilación la configuración HTTPS de suxcqqnmcjoezfxltoms.supabase.co. SecureStore separa credenciales y borradores de QA. La credencial que recibe el APK es la publishable del proyecto. La sesión, el taller, las membresías y los permisos los resuelve el backend existente.
+
+La inspección solo escribe con una capacidad identificada por el servidor. En modo versionado usa el UUID persistido y el contrato de reintento existente. En modo legacy una respuesta incierta se conserva y concilia sin repetir la inserción. El visor abre originales Multipunto comprobando longitud y SHA-256, con archivo temporal bajo custodia de la app. CP04 carece de una relación de asignación mecánico–orden y de una ruta autorizada de fotografías; este perfil ofrece la bandeja permitida por el servidor y no habilita fotografías.
+
+### Compilar desde PowerShell 5.1
+
+Usar el checkout oficial exacto y el proyecto EAS existente [bytetorque-android](https://expo.dev/accounts/danielsanchezdesarollador/projects/bytetorque-android/settings). En custodia cotejar disponibilidad de cl.bytetorque.app para ByteTorque, credencial de firma predeterminada para ese paquete, su certificado SHA-256, ausencia de distribución anónima y saldo gratuito. El certificado de la APK QA corresponde a otro paquete y no sustituye ese contraste. EAS CLI 27.11.0 y Build Tools 36.0.0 se reutilizan del equipo acreditado. No usar una clave administrativa ni cambiar la política Restricted.
+
+Desde la raíz del checkout exacto, ejecutar en la misma consola:
+
+    $env:EXPO_PUBLIC_BT_ANDROID_PRODUCTION_PUBLISHABLE_KEY = Read-Host 'Clave publishable del proyecto oficial'
+    $env:BT_ANDROID_CONFIRMED_EAS_PROJECT = '1c0e1527-edfe-47c4-a176-23907fb492bb'
+    $Commit = (git rev-parse HEAD).Trim()
+    $Salida = Join-Path $env:LOCALAPPDATA ('BT-APK-' + $Commit.Substring(0,12))
+    & ([ScriptBlock]::Create((Get-Content -LiteralPath 'apps\android\scripts\Build-Production.ps1' -Encoding UTF8 -Raw))) -Commit $Commit -Salida $Salida -CertificadoSHA256 (Read-Host 'SHA-256 del certificado de cl.bytetorque.app')
+
+El ejecutor copia únicamente los blobs del inventario, exige que la inspección EAS reproduzca el archivo de subida y usa la credencial vigente con freeze-credentials. Verifica firma, paquete, depuración, cleartext y backup antes de nombrar ByteTorque.apk. El recibo incluye ID EAS, ruta y SHA-256. Si el acuse se pierde, conciliar el mismo build en la consola EAS antes de iniciar otro.
+
+### Aceptación física
+
+1. Cotejar SHA-256 y certificado. Conectar el Android autorizado y seleccionar su serie con adb devices -l. Para primera instalación usar adb -s SERIE install RUTA_APK. Si el paquete ya está instalado, comprobar su firma y conciliar acciones pendientes antes de actualizar.
+2. Abrir ByteTorque. Iniciar sesión con una cuenta mecánica autorizada, comprobar taller y permisos, relanzar y verificar SecureStore. Comprobar una cuenta sin acceso y cerrar sesión.
+3. Buscar y abrir una OT autorizada, revisar vehículo e historial, probar estados, observaciones y 34 componentes. Cerrar y reabrir, comprobar sincronización web y verificar un caso de pérdida de red según la modalidad que informe el servidor.
+4. Abrir un PDF original autorizado y comprobar el rechazo de un acceso fuera de alcance. Confirmar limpieza al cerrar sesión. Revocar la autorización USB del PC al terminar.
+
+Verificación focalizada local: configuración Expo introspectada con paquete y marca productivos, cleartext y backup desactivados, Metro/Hermes desde staging de 42 archivos, ausencia del módulo local/DEMO del grafo productivo, tres pruebas del perfil y transporte y 19 regresiones DEMO. TypeScript Android y web comprobados. Quedan pendientes la compilación EAS autenticada y la aceptación en el teléfono.

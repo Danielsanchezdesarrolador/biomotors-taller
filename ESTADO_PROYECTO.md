@@ -599,3 +599,7 @@ La plataforma debe recibir clientes autónomamente, sin configuraciones individu
 **FIN DEL DOCUMENTO — ESTADO_PROYECTO.md**
 
 **ByteTorque SpA · Dirección General**
+
+## BT-ANDROID-PRODUCTION-01
+
+Perfil Android nativo production-apk preparado para ByteTorque con paquete cl.bytetorque.app, HTTPS fijado y SecureStore separado de QA. Se conservan las capacidades CP04 y originales Multipunto autorizados por servidor. Fotografías y asignación específica de órdenes quedan pendientes de sus contratos de backend. Firma, disponibilidad del identificador en custodia y aceptación física de esta APK siguen pendientes. [Compilación y aceptación](apps/android/README.md#bt-android-production-01--bytetorque)

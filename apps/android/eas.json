@@ -1,6 +1,7 @@
 {
   "cli": {
-    "version": ">= 16.0.0"
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
   },
   "build": {
     "preview": {
@@ -16,6 +17,20 @@
       },
       "env": {
         "BT_ANDROID_PHYSICAL_QA": "1"
+      }
+    },
+    "production-apk": {
+      "distribution": "internal",
+      "environment": "production",
+      "credentialsSource": "remote",
+      "autoIncrement": false,
+      "android": {
+        "buildType": "apk",
+        "image": "sdk-57",
+        "resourceClass": "medium"
+      },
+      "env": {
+        "BT_ANDROID_PRODUCTION": "1"
       }
     }
   }
