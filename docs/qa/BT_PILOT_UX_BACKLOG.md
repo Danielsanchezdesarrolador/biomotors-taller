@@ -12,7 +12,7 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 | UX-004 | Validación visual de datos empresariales | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
 | UX-005 | Confirmación explícita de guardado comercial | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
 | UX-006 | Explicar dependencia contractual antes de confirmar aviso de privacidad | Pendiente de priorización | Pendiente |
-| UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Priorizar revisión antes de entrega | Pendiente |
+| UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Antes de entrega | Candidato frontend focalizado |
 | UX-008 | Estados claros de autorización y envío documental | Antes de entrega: validar funcionamiento | Pendiente |
 
 ## UX-001 — Confirmación de registro
@@ -47,7 +47,7 @@ Durante aceptación física del 06/12, confirmar aviso antes de aceptación y re
 
 ## UX-007 — Inspección multipunto en expediente final
 
-Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pero el PDF obtenido conserva marca BORRADOR y debe buscarse manualmente. Expediente final muestra cotización, informe de ejecución y constancia; no muestra inspección. Investigar persistencia/cierre definitivo existente. Exponer finalización explícita y recuperación de PDF original de inspección correspondiente a la misma OT/taller, visualizar y descargar desde expediente, sin sustituir originales ni regenerarlos; evaluar incorporación al ZIP con manifiesto, límites y compatibilidad histórica. No presentar borrador como definitivo ni bloquear órdenes sin inspección sin decisión explícita. Pruebas de cierre, recuperación, relectura, aislamiento y PDF/ZIP cuando corresponda. Cambio pendiente de implementación.
+Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pero el PDF obtenido conserva marca BORRADOR y debe buscarse manualmente. Expediente final muestra cotización, informe de ejecución y constancia; no muestra inspección. Investigar persistencia/cierre definitivo existente. Exponer finalización explícita y recuperación de PDF original de inspección correspondiente a la misma OT/taller, visualizar y descargar desde expediente, sin sustituir originales ni regenerarlos; evaluar incorporación al ZIP con manifiesto, límites y compatibilidad histórica. No presentar borrador como definitivo ni bloquear órdenes sin inspección sin decisión explícita. Pruebas de cierre, recuperación, relectura, aislamiento y PDF/ZIP cuando corresponda. Candidato: la etapa guiada usa la emisión V2/V3 existente y separa el aviso de borrador de la decisión de continuar. El archivo vincula por la OT autorizada la última revisión multipunto custodiada, conserva el ZIP3 original y añade un cuarto original verificado cuando existe. La aceptación productiva se registra después del despliegue autorizado.
 
 ## UX-008 — Claridad del envío documental
 

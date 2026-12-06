@@ -30,7 +30,7 @@ export function archiveMessage(error:unknown){if(error instanceof CommercialFail
  integrity:'El documento no coincide con su comprobante de integridad. No se entregaron sus bytes.',missing:'El original no está disponible. No se regenerará ni sustituirá por una copia actual.',
  unavailable:'No se pudo confirmar la consulta. Reintenta; una respuesta incierta al archivar se conciliará con el mismo expediente.',invalid:'La referencia documental no es válida.'
 }[error.kind]:'No se pudo consultar el expediente. Inténtalo nuevamente.'}
-export async function verifyArchivedBytes(bytes:Uint8Array,doc:ArchivedDocument){
+export async function verifyArchivedBytes(bytes:Uint8Array,doc:Pick<ArchivedDocument,'sha256'|'byteLength'>){
  if(!isArchivedPdf(bytes)||bytes.length!==doc.byteLength||bytes.length>20000000)throw new ArchiveFailure('integrity')
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes.slice().buffer)),n=>n.toString(16).padStart(2,'0')).join('')
  if(hash!==doc.sha256)throw new ArchiveFailure('integrity')

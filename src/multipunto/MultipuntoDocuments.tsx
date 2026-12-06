@@ -14,12 +14,13 @@ function storedAttempt(value:unknown):value is Attempt{
  const a=value as Attempt
  return !!a&&typeof a.id==='string'&&/^[a-f0-9-]{36}$/i.test(a.id)&&['draft','final'].includes(a.kind)&&/^[a-f0-9]{64}$/.test(a.sourceHash)&&/^[a-f0-9]{64}$/.test(a.snapshotHash)&&[0,1].includes(a.maxAdditionalUnits)&&typeof a.partialAck==='boolean'&&(a.creditId===undefined||/^[a-f0-9-]{36}$/i.test(a.creditId))
 }
-export function MultipuntoDocuments({port,orderId,scope,blocked}:{port:MultipuntoPort;orderId:string;scope:string;blocked:boolean}){
+export function MultipuntoDocuments({port,orderId,scope,blocked,sourceVersion,onPendingChange}:{port:MultipuntoPort;orderId:string;scope:string;blocked:boolean;sourceVersion?:readonly unknown[];onPendingChange?:(pending:boolean)=>void}){
  const [record,setRecord]=useState<MPRecord|null>(null)
  const epoch=useSyncExternalStore(subscribeDocuments,documentEpoch,documentEpoch)
  const active=useRef<Chain|null>(null),owner=useRef<Chain|null>(null),url=useRef<{context:Chain;value:string}|null>(null)
  const infoRef=useRef<MPInfo|null>(null),attemptRef=useRef<Attempt|null>(null),consent=useRef<{context:Chain;snapshot:string}|null>(null)
  const [info,setInfo]=useState<MPInfo|null>(null),[job,setJob]=useState<MPJob|null>(null),[attempt,setAttempt]=useState<Attempt|null>(null),[ack,setAck]=useState(false),[paid,setPaid]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[viewer,setViewer]=useState<Viewer|null>(null)
+ useEffect(()=>{onPendingChange?.(busy);return()=>onPendingChange?.(false)},[busy,onPendingChange])
  const current=(c:Chain)=>active.current===c&&documentEpoch()===c.epoch
  function assert(c:Chain){if(!current(c))throw Error('MP_CONTEXT_CHANGED')}
  function close(c:Chain){if(!current(c))return;if(url.current?.context===c){revokeDocumentURL(url.current.value);url.current=null}setViewer(null);setRecord(null)}
@@ -38,7 +39,7 @@ export function MultipuntoDocuments({port,orderId,scope,blocked}:{port:Multipunt
   if(infoRef.current&&infoRef.current.snapshotHash!==next.snapshotHash){clearConsent(c);setAck(false)}
   infoRef.current=next;setInfo(next);return next
  }
- useEffect(()=>{const c=active.current;if(!c)return;void refresh(c).catch(e=>{if(current(c))setError(e.message)})},[port,orderId,scope,epoch])
+ useEffect(()=>{const c=active.current;if(!c)return;void refresh(c).catch(e=>{if(current(c))setError(e.message)})},[port,orderId,scope,epoch,sourceVersion])
  useEffect(()=>{if(!viewer)return;const c=viewer.context,remaining='jobId'in viewer.identity&&job?.lease_until?Date.parse(job.lease_until)-Date.now():300000;const timer=setTimeout(()=>{if(current(c)){close(c);setError('El visor cerró por vencimiento o inactividad. Solicita autorización nuevamente; no se ha consumido otra solicitud.')}},Math.max(0,Math.min(300000,remaining)));return()=>clearTimeout(timer)},[viewer,job?.lease_until])
  async function run(action:(c:Chain)=>Promise<void>){
   const c=active.current;if(!c||!current(c)||owner.current)return

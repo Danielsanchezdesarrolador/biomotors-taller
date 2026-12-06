@@ -11,6 +11,7 @@ import {Cp03PilotDirectoryView} from '../clientes/cp03PilotDirectoryView'
 import {cp04PcRepository} from '../ordenes/cp04PcRepository'
 import {Cp04PcPending} from '../ordenes/Cp04PcPending'
 import {type OrderWithVehicle,type Finding} from '../ordenes/cp04Contracts'
+import {MultipuntoDocuments} from '../multipunto/MultipuntoDocuments'
 import {Cp04MultipuntoPdfPreview} from '../ordenes/Cp04MultipuntoPdfPreview'
 import {Cp04MultipuntoChecklist} from '../ordenes/Cp04MultipuntoChecklist'
 import {inspectionEvidence,budgetMatches,scopeEvidence} from './continuity'
@@ -68,11 +69,12 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
  const outstanding=queueOutstanding+pcPending
  const [archiveRow,setArchiveRow]=useState<ArchiveRow|undefined>()
  const [quotePending,setQuotePending]=useState(false)
+ const [inspectionPending,setInspectionPending]=useState(false)
  const [customerName,setCustomerName]=useState('')
  useEffect(()=>{if(!order)return;const id=order.order.id;const port=orderWorkspace(p.quotes,id,()=>preflightRef.current(id));setQuoteWorkspace({id,port});return()=>port.dispose()},[p.quotes,order?.order.id])
  const [complaint,setComplaint]=useState(''),[km,setKm]=useState('')
- useEffect(()=>{onPendingChange?.(busy||outstanding>0||incomplete||quotePending||!order&&(!!complaint||!!km));return()=>onPendingChange?.(false)},[busy,outstanding,incomplete,quotePending,order,complaint,km,onPendingChange])
- const safeClose=()=>{if(lock.current){setError('Espera la confirmación del guardado.');return}onClose()}
+ useEffect(()=>{onPendingChange?.(busy||outstanding>0||incomplete||quotePending||inspectionPending||!order&&(!!complaint||!!km));return()=>onPendingChange?.(false)},[busy,outstanding,incomplete,quotePending,inspectionPending,order,complaint,km,onPendingChange])
+ const safeClose=()=>{if(lock.current||inspectionPending){setError('Espera la confirmación del guardado.');return}onClose()}
  useEffect(()=>{alive.current=true;epoch.current++;const prior=document.activeElement as HTMLElement;if(start?.orderId)void resume(start.orderId);else if(start?.vehicleId)void run(async()=>{const v=await p.directory.getVehicle(start.vehicleId!);if(!v||v.archived_at)throw Error('vehicle');const owner=await p.directory.getCustomer(v.customer_id);if(!owner||owner.archived_at)throw Error('customer');if(alive.current){selectVehicle(v.id);setStep(1)}});void p.orders.recentOrders(true).then(rows=>{if(alive.current)setOrders(rows)}).catch(()=>{if(alive.current)setError('No se pudieron consultar trabajos pendientes.')});return()=>{alive.current=false;epoch.current++;lock.current=false;prior?.focus()}},[p])
  useEffect(()=>{const viewport=window.visualViewport;const resize=()=>dialog.current?.style.setProperty('--guided-viewport',`${viewport?.height??window.innerHeight}px`);resize();viewport?.addEventListener('resize',resize);return()=>viewport?.removeEventListener('resize',resize)},[])
  async function run(action:()=>Promise<void>){if(lock.current||!activeView.current)return;const generation=epoch.current;operationGeneration.current=generation;lock.current=true;setBusy(true);setError('');setNotice('');try{await action()}catch(e){if(alive.current&&generation===epoch.current){const kind=(e as {kind?:string})?.kind;const key=e instanceof Error?e.message:'';setError(({stale:'Cambió la atención o la revisión. Conserva los campos y actualiza antes de guardar.',scope:'Revisa el alcance técnico frente a las partidas de la revisión vigente antes de continuar.',budget:'El presupuesto vigente cambió. Crea y emite la revisión correspondiente y solicita su aprobación.',inspection:'Confirma la inspección parcial y sus pendientes antes de continuar.',planned:'Esta OT es una solicitud anticipada. Registra la recepción física desde Agenda antes de continuar.',vehicle:'Selecciona un vehículo y confirma su ficha.',customer:'El cliente no está disponible para una visita nueva.',input:'Completa el motivo y un kilometraje válido.',pending:'Espera los guardados y completa las observaciones técnicas.',unconfirmed:'La etapa aún no está confirmada. Completa sus campos y confirmaciones.',uncertain:'La creación anterior tiene respuesta incierta. Consulta las órdenes antes de volver a crear.'} as Record<string,string>)[key]||(kind==='order_not_ready'?'La OT está cerrada, cancelada o su estado no pudo confirmarse. Actualiza la visita.':kind==='denied'?'Tu sesión o rol no permite esta operación.':kind==='conflict'?'El registro cambió; actualiza la visita antes de continuar.':navigator.onLine===false?'Sin conexión. Conserva los cambios y consulta al reconectar.':'No se pudo confirmar el guardado. Consulta el registro antes de reintentar.'))}}finally{if(operationGeneration.current===generation){operationGeneration.current=null;lock.current=false;if(alive.current)setBusy(false)}}}
@@ -89,7 +91,7 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
   const scope={workshopId:context.workshop.id,vehicleId:current.vehicle.id,orderId:id}
   const summary=inspectionEvidence(rows,scope)
   const needsRevision=!!bundle&&!!r&&!budgetMatches(bundle,r)
-  const e:Evidence={inspectionRequired:context.inspectionEnabled!==false,planned:current.order.intake_phase==='planned',order:current.order.intake_phase!=='planned',inspection:summary.recorded,issued:!!r&&bundle?.quote.status==='issued'&&!bundle.quote.issue_pending,needsRevision,approval:!needsRevision&&!!history?.approval,execution:!needsRevision&&!!history?.execution,handover:!needsRevision&&!!history?.handover,archive:!needsRevision&&!!docs?.complete}
+  const e:Evidence={inspectionRequired:context.inspectionEnabled!==false&&(!p.orders.multipunto||!r||summary.recorded),planned:current.order.intake_phase==='planned',order:current.order.intake_phase!=='planned',inspection:summary.recorded,issued:!!r&&bundle?.quote.status==='issued'&&!bundle.quote.issue_pending,needsRevision,approval:!needsRevision&&!!history?.approval,execution:!needsRevision&&!!history?.execution,handover:!needsRevision&&!!history?.handover,archive:!needsRevision&&!!docs?.complete}
   const key=bundle&&r?scopeEvidence(bundle,r,rows,scope):''
   const name=r?.payload.customer.full_name??(await p.directory.getCustomer(current.vehicle.customer_id))?.full_name??'Cliente vinculado'
   if(!alive.current||generation!==epoch.current||!activeView.current)throw Error('stale')
@@ -142,7 +144,7 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
  }
  async function next(exit=false){await run(async()=>{
   const generation=epoch.current
-  if(outstanding||incomplete)throw Error('pending')
+  if(outstanding||incomplete||inspectionPending)throw Error('pending')
   if(order?.order.intake_phase==='planned'&&step!==3&&step!==4&&!exit)throw Error('planned')
   if(order)await preflight(order.order.id)
   if(!activeView.current)return
@@ -166,17 +168,34 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
   if(e.needsRevision&&step===3)throw Error('budget')
   if(e.planned&&step===4&&e.approval&&!exit){onAgenda?.();return}
   if(exit){if(alive.current)onClose();return}
-  if(step===2&&!window.confirm('¿Continuar con la inspección registrada y sus pendientes? Los componentes sin revisar conservarán su estado.'))return
+  if(step===2&&context.inspectionEnabled!==false){
+   let started=e.inspection, definitive=false
+   if(p.orders.multipunto){
+    try{
+     const current=await p.orders.multipunto.info(id,()=>alive.current&&activeView.current&&epoch.current===generation)
+     if(current.version!==2||current.workshopId!==context.workshop.id||current.orderId!==id||!Array.isArray(current.originals))throw Error('stale')
+     started||=!!current.eligibleCredit
+     definitive=current.originals.length>0
+    }catch(error){if(error instanceof Error&&error.message==='stale')throw error}
+   }
+   if(!alive.current||!activeView.current||epoch.current!==generation)return
+   if(started){
+    const message=definitive?'¿Continuar con la inspección registrada y sus pendientes? Los componentes sin revisar conservarán su estado.':
+     'La inspección iniciada aún no tiene un original definitivo confirmado. Puedes finalizarla ahora o continuar sin adjuntarla al expediente. ¿Continuar sin el original?'
+    if(!window.confirm(message))return
+   }
+  }
   const ok=[false,e.order,e.inspection,e.issued,e.approval,e.execution,e.handover,e.archive][step]
   if(!ok&&step!==2)throw Error('unconfirmed')
   if(step===2&&context.inspectionEnabled!==false)await ensureOrderStage(p.orders,{workshopId:context.workshop.id,orderId:id,vehicleId:vehicle},'inspecting')
   if(!alive.current||!activeView.current||generation!==epoch.current)return
-  setNotice('Registro confirmado por el servidor.');if(exit){onClose();return}if(step<7)setStep(step===2&&!e.inspection?3:confirmedStage(e));else if(e.archive)setNotice('Atención finalizada. Consulta sus tres documentos originales.')
+  setNotice('Registro confirmado por el servidor.');if(exit){onClose();return}if(step<7)setStep(step===2&&!e.inspection?3:confirmedStage(e));else if(e.archive)setNotice('Atención finalizada. Consulta los documentos originales de la visita.')
  })}
+ const nextLabel=step===2&&p.orders.multipunto?'Continuar a cotización':actions[step]
  const confirmed=[!!order,evidence.order,evidence.inspection,evidence.issued&&!evidence.needsRevision,evidence.approval,evidence.execution,evidence.handover,evidence.archive]
  return <section className="guided-dialog flow-next-workspace" ref={dialog} aria-labelledby="guided-title">
   <header className="guided-header"><div className="flow-next-title"><span className="flow-next-icon"><CarFront aria-hidden="true" size={25}/></span><div><strong id="guided-title">Continuidad de atención</strong><p>{context.workshop.name} · Paso {step+1} de 8 · {stages[step]}</p></div></div><button aria-label="Cerrar recorrido" disabled={busy} onClick={safeClose}><X aria-hidden="true" size={21}/></button></header>
-  {!overview&&<button className="flow-next-control" disabled={busy||outstanding>0||incomplete||quotePending} onClick={()=>setOverview(true)}><ListChecks aria-hidden="true" size={17}/>Ver avance de atención</button>}
+  {!overview&&<button className="flow-next-control" disabled={busy||outstanding>0||incomplete||quotePending||inspectionPending} onClick={()=>setOverview(true)}><ListChecks aria-hidden="true" size={17}/>Ver avance de atención</button>}
   {overview&&<main className="flow-next-overview">
    <h2>{order?order.vehicle.make+' '+order.vehicle.model:'Iniciar o continuar atención'}</h2>
    {error&&<p role="alert" className="guided-error">{error}</p>}
@@ -201,7 +220,10 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
    {step===2&&context.inspectionEnabled!==false&&order&&<p role="status">{inspectionSummary.recorded?'Inspección registrada':'Sin inspección registrada'} · {inspectionSummary.reviewed} revisados · {inspectionSummary.notChecked} declarados sin revisar · {inspectionSummary.resolved} resueltos. Los restantes conservan su estado.</p>}
    {step===2&&context.inspectionEnabled===false&&<p>Tu plan no incluye inspección multipunto. Continúa a cotización; no se generan hallazgos.</p>}
    {step===2&&context.inspectionEnabled===false&&<BasicInspectionPromotion/>}{step===2&&order&&['ready','closed'].includes(order.order.status)&&<p role="status">{blockMessages.readonly}</p>}{step===2&&context.inspectionEnabled!==false&&order&&<Cp04MultipuntoChecklist findings={findings} repository={p.orders} scope={{userId:context.userId,workshopId:context.workshop.id,orderId:order.order.id,vehicleId:order.vehicle.id}} onSaved={f=>setFindings(rows=>[...rows.filter(x=>x.id!==f.id),f])} onQueueChange={(n,i)=>{setOutstanding(n);setIncomplete(i)}} onBack={()=>{if(!outstanding&&!incomplete)setStep(1)}} disabled={busy} readOnly={['ready','closed'].includes(order.order.status)} plate={order.vehicle.plate}/>}
-   {step===2&&order&&<Cp04MultipuntoPdfPreview documentScope={context.userId+':'+context.workshop.id} workshopName={context.workshop.name} order={order} findings={findings} outstanding={outstanding} incomplete={incomplete} disabled={busy||!isActive||context.inspectionEnabled===false} loadIdentity={p.orders.pdfIdentity} loadDocument={p.orders.inspectionDocument}/>}
+   {step===2&&order&&context.inspectionEnabled!==false&&p.orders.multipunto&&<MultipuntoDocuments
+    port={p.orders.multipunto} orderId={order.order.id} scope={context.userId+':'+context.workshop.id}
+    sourceVersion={findings} onPendingChange={setInspectionPending} blocked={busy||!isActive||outstanding>0||incomplete}/>}
+   {step===2&&order&&!p.orders.multipunto&&<Cp04MultipuntoPdfPreview documentScope={context.userId+':'+context.workshop.id} workshopName={context.workshop.name} order={order} findings={findings} outstanding={outstanding} incomplete={incomplete} disabled={busy||!isActive||context.inspectionEnabled===false} loadIdentity={p.orders.pdfIdentity} loadDocument={p.orders.inspectionDocument}/>}
    {step===3&&order&&quoteWorkspace?.id===order.order.id&&<QuotePanel orderLocked registerSave={registerSave} onPendingChange={setQuotePending} repository={quoteWorkspace.port} context={context} privateClient={client} initialOrderId={order.order.id} onBack={()=>{if(!quotePending)setStep(2)}}/>}
    {(step===4||step===5||step===6)&&quote&&revision&&<section className="flow-scope-card" aria-label="Cotejo del alcance técnico">
     <header className="flow-card-heading"><span className="flow-card-icon"><ShieldCheck aria-hidden="true" size={21}/></span><div><h3>Cotejo del alcance técnico</h3><p>Confirma que el trabajo corresponde al presupuesto vigente.</p></div></header>
@@ -221,11 +243,11 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
    </section>}
 
    {(step===4||step===5||step===6)&&quote&&revision&&<><FlowLive02Panel beforeWrite={()=>preflight(order!.order.id)} beforeExecution={async()=>{if(!order)throw Error('order');await ensureOrderStage(p.orders,{workshopId:context.workshop.id,orderId:order.order.id,vehicleId:order.vehicle.id},'in_service');await preflight(order.order.id)}} beforeHandover={async()=>{if(!order)throw Error('order');if(!window.confirm('¿Confirmar OT lista para entregar y registrar la entrega declarada?'))return false;await ensureOrderStage(p.orders,{workshopId:context.workshop.id,orderId:order.order.id,vehicleId:order.vehicle.id},'ready');await preflight(order.order.id);return true}} registerSave={registerSave} onPendingChange={setQuotePending} key={revision.id+':'+step} client={client} context={context} quote={quote} revision={revision} stage={step as 4|5|6}/></>}
-   {step===7&&evidence.archive&&<section className="dashboard-card" aria-label="Atención finalizada"><h2>Atención finalizada</h2><p>Expediente confirmado. Consulta y descarga los tres PDF originales de esta visita.</p><button className="flow-next-primary" onClick={onClose}>Volver al centro de operaciones</button></section>}
+   {step===7&&evidence.archive&&<section className="dashboard-card" aria-label="Atención finalizada"><h2>Atención finalizada</h2><p>Expediente confirmado. Consulta y descarga los PDF originales de esta visita.</p><button className="flow-next-primary" onClick={onClose}>Volver al centro de operaciones</button></section>}
    {step===7&&revision&&<FinalArchivePanel guided orderId={order?.order.id} registerSave={registerSave} fixedRow={archiveRow} onPendingChange={setQuotePending} repository={p.archive} vehicleId={vehicle} revisionId={revision.id} onBack={()=>setStep(6)}/>}
 
    </div>
   </main>
-  <footer hidden={overview||step===7&&evidence.archive}><button disabled={busy||outstanding>0||incomplete||quotePending||step===0} onClick={()=>{setNotice('');setError('');setStep(s=>s-1)}}>Volver</button><small role="status" className={notice||step===7&&evidence.archive?'guided-footer-confirmed':''}>{busy?'Guardando y comprobando servidor…':outstanding?'Espera a que termine el autoguardado.':incomplete?'Completa las observaciones técnicas pendientes.':step===7&&evidence.archive?'✓ Expediente definitivo confirmado. Originales disponibles con comprobación de integridad.':notice||'Guardar y continuar valida y confirma esta etapa.'}</small><button disabled={busy||outstanding>0||incomplete} onClick={()=>void next(true)}>Guardar y salir</button><button disabled={busy||outstanding>0||incomplete} onClick={()=>void next()}>{actions[step]}</button></footer>
+  <footer hidden={overview||step===7&&evidence.archive}><button disabled={busy||outstanding>0||incomplete||quotePending||inspectionPending||step===0} onClick={()=>{setNotice('');setError('');setStep(s=>s-1)}}>Volver</button><small role="status" className={notice||step===7&&evidence.archive?'guided-footer-confirmed':''}>{busy?'Guardando y comprobando servidor…':outstanding?'Espera a que termine el autoguardado.':incomplete?'Completa las observaciones técnicas pendientes.':step===7&&evidence.archive?'✓ Expediente definitivo confirmado. Originales disponibles con comprobación de integridad.':notice||'Guardar y continuar valida y confirma esta etapa.'}</small><button disabled={busy||outstanding>0||incomplete||inspectionPending} onClick={()=>void next(true)}>Guardar y salir</button><button disabled={busy||outstanding>0||incomplete||inspectionPending} onClick={()=>void next()}>{nextLabel}</button></footer>
  </section>
 }

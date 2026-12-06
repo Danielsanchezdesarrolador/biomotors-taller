@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react'
 import {AppShell} from '../../src/layout/AppShell'
 import {executionPreview} from '../../src/entrega/executionPreview'
+import {multipuntoRepository} from '../../src/multipunto/repository'
 import {Workspace} from '../../src/guided/GuidedWorkspace'
 import {multipuntoTemplateItems,multipuntoFinding} from '../../src/ordenes/cp04Multipunto'
 import {finalArchiveFixture} from '../fixtures/finalArchive'
@@ -19,6 +20,7 @@ function BasicFixture(){const [open,setOpen]=useState(true),[start,setStart]=use
 
 function FixtureContent(){
  const scene=Number(new URLSearchParams(location.search).get('stage')??0)
+ const archivePilot=new URLSearchParams(location.search).has('archive-pilot')
  const [fixture,setFixture]=useState<Parameters<typeof Workspace>[0]|null>(null)
  useEffect(()=>{if(scene<3)return;void finalArchiveFixture().then(f=>{
  const snapshot=JSON.parse(JSON.stringify(f.snapshot).replaceAll('00000000-0000-4000-8000-000000000001',wid))
@@ -33,6 +35,11 @@ function FixtureContent(){
  const archiveRow={workshopId:wid,revisionId:r.id,quoteId:q.id,orderId:q.order_id,customerId:q.customer_id,vehicleId:q.vehicle_id,revision:1,number:q.number,issuedAt:r.issued_at,customerName:'Cliente ficticio UX',plate:'QA1234',total:179,complete:documents.complete,canArchive:!documents.complete,deliveryId:snapshot.evidence.deliveries[0].id}
  const noted=multipuntoTemplateItems().slice(0,3).map((item,i)=>({...multipuntoFinding(item.id,'attention','Hallazgo ficticio que requiere atención.',q.order_id,q.vehicle_id),id:id(100+i),workshop_id:wid,recorded_by:context.userId,resolution:'pending',resolved_at:null,created_at:'2026-11-24T00:00:00Z',updated_at:'2026-11-24T00:00:00Z'}))
  let scopeRows=new URLSearchParams(location.search).has('notes')?noted:multipuntoTemplateItems().map((item,i)=>({...multipuntoFinding(item.id,'ok','',q.order_id,q.vehicle_id),id:id(200+i),workshop_id:wid,recorded_by:context.userId,resolution:'not_applicable',resolved_at:null,created_at:'2026-01-01T00:00:00Z',updated_at:'2026-01-01T00:00:00Z'}))
+ if(archivePilot&&new URLSearchParams(location.search).has('empty'))scopeRows=[]
+ const multipunto=archivePilot?multipuntoRepository({functions:{invoke:async(_name:string,{body}:{body:unknown})=>{
+  const response=await fetch('/pilot-archive-mp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+  return response.ok?{data:response.headers.get('content-type')?.includes('application/pdf')?await response.blob():await response.json(),error:null}:{data:null,error:{context:response}}
+ }}} as never,wid,()=>{}):undefined
  const liveItems=structuredClone(r.payload.items)
  Object.assign(diagnostics,{
   changeNote(){scopeRows=scopeRows.map((row,i)=>i===0?{...row,note:'Observación técnica ampliada sin cambiar las partidas.'}:row)},
@@ -40,9 +47,9 @@ function FixtureContent(){
   changeBudget(){liveItems[0].unit_price++;q.version++},
   cancelOrder(){(row.order as {cancelled_at:string|null}).cancelled_at='2026-11-25T00:00:00Z'}
  })
- const pp={...p,orders:{...p.orders,recentOrders:async()=>[row],getOrder:async()=>structuredClone(row),setStatus:async(_id:string,stamp:string,next:string)=>{if(stamp!==row.order.updated_at)throw Error('conflict');row.order.status=next;row.order.updated_at=String(Number.isFinite(Number(stamp))?Number(stamp)+1:1);diagnostics.transitions.push(next);return {...row.order}},findingsForOrder:async()=>structuredClone(scopeRows)},quotes:{...p.quotes,revise:async()=>{q.status='draft';q.version++;diagnostics.writes++;return {quote:{...q},source:{...r.payload,order:row.order},items:structuredClone(liveItems),revisions:[r],deliveries:[],events:[]}},list:async()=>[q], orders:async()=>[row],forOrder:async()=>({...q}),load:async()=>({quote:{...q},source:{...r.payload,order:row.order},items:structuredClone(liveItems),revisions:scene===3?[]:[r],deliveries:[],events:[]}),documents:{enabled:false,emailEnabled:false}},live:{history:async()=>h},archive:{...p.archive,documents:async()=>({...documents,documents:documents.complete?documents.documents:documents.documents.slice(0,1)}),list:async()=>[{...archiveRow,complete:documents.complete,canArchive:!documents.complete}],archive:async()=>{diagnostics.archives++;documents.complete=true}}} as unknown as Parameters<typeof Workspace>[0]['p']
+ const pp={...p,orders:{...p.orders,multipunto,recentOrders:async()=>[row],getOrder:async()=>structuredClone(row),setStatus:async(_id:string,stamp:string,next:string)=>{if(stamp!==row.order.updated_at)throw Error('conflict');row.order.status=next;row.order.updated_at=String(Number.isFinite(Number(stamp))?Number(stamp)+1:1);diagnostics.transitions.push(next);return {...row.order}},findingsForOrder:async()=>structuredClone(scopeRows)},quotes:{...p.quotes,revise:async()=>{q.status='draft';q.version++;diagnostics.writes++;return {quote:{...q},source:{...r.payload,order:row.order},items:structuredClone(liveItems),revisions:[r],deliveries:[],events:[]}},list:async()=>[q], orders:async()=>[row],forOrder:async()=>({...q}),load:async()=>({quote:{...q},source:{...r.payload,order:row.order},items:structuredClone(liveItems),revisions:scene===3?[]:[r],deliveries:[],events:[]}),documents:{enabled:false,emailEnabled:false}},live:{history:async()=>h},archive:{...p.archive,documents:async()=>({...documents,documents:documents.complete?documents.documents:documents.documents.slice(0,1)}),list:async()=>[{...archiveRow,complete:documents.complete,canArchive:!documents.complete}],archive:async()=>{diagnostics.archives++;documents.complete=true}}} as unknown as Parameters<typeof Workspace>[0]['p']
  setFixture({client:client as never,context,p:pp,onClose:()=>{}})
- })},[scene])
+ })},[scene,archivePilot])
  return scene<3?<BasicFixture/>:fixture?<Workspace {...fixture}/>:<p>Preparando datos ficticios…</p>
 }
 
