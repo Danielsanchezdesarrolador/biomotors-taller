@@ -139,6 +139,37 @@ async function fits(p) {
     'No horizontal overflow'
   )
 }
+async function assertAccountIdentity(p, width, role) {
+  const trigger = p.getByRole('button', { name: 'Menú de usuario', exact: true })
+  await trigger.waitFor({ state: 'visible' })
+  const desktopName = trigger.locator('.account-copy > strong')
+  if (width > 760) {
+    await desktopName.waitFor({ state: 'visible' })
+    assert.equal(await desktopName.innerText(), 'Operador QA')
+    assert.equal(await trigger.locator('.account-meta > small').innerText(), role)
+  } else {
+    assert.equal(await desktopName.isVisible(), false, 'The compact trigger hides the full name')
+    assert.equal(await trigger.locator('.avatar').innerText(), 'OQ')
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+    await trigger.click()
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+    const identity = p.locator('.account-popover-identity')
+    await identity.locator('strong').waitFor({ state: 'visible' })
+    assert.equal(await identity.locator('strong').innerText(), 'Operador QA')
+    assert.equal(await identity.locator('span').innerText(), role)
+    await fits(p)
+    await trigger.click()
+    await identity.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+  }
+}
+async function assertMechanicIdentity(p) {
+  await p.getByRole('heading', { name: 'Tu espacio de trabajo técnico' }).waitFor()
+  const name = p.locator('.technician-review .official-readiness strong')
+  await name.waitFor({ state: 'visible' })
+  assert.equal(await name.innerText(), 'Operador QA · Mecánico')
+  assert.doesNotMatch(await p.locator('body').innerText(), /Configuración|Cotizaciones|IVA/)
+}
 async function shot(p, name) {
   await p.screenshot({ path: `${out}/${name}.png`, fullPage: true })
 }
@@ -156,7 +187,7 @@ async function shot(p, name) {
       await shot(p, `login-enabled-mock-${width}`)
       await login(p)
       await p.locator('.dashboard-main').waitFor()
-      assert.match(await p.locator('.account-trigger').innerText(), /Operador QA/)
+      await assertAccountIdentity(p, width, 'Propietario')
       assert.match(
         await p.locator('.sidebar-workshop, .sidebar').innerText(),
         /Taller autorizado A/
@@ -242,6 +273,24 @@ async function shot(p, name) {
       })
       await p.close()
     }
+    for (const width of [1440, 390]) {
+      const admin = await stubPage(browser, width, { role: 'admin' })
+      await login(admin.p)
+      await admin.p.locator('.dashboard-main').waitFor()
+      await assertAccountIdentity(admin.p, width, 'Administrador')
+      await fits(admin.p)
+      assert.deepEqual(admin.errors, [])
+      await admin.p.close()
+
+      const mechanic = await stubPage(browser, width, { role: 'mechanic' })
+      await login(mechanic.p)
+      await assertMechanicIdentity(mechanic.p)
+      await fits(mechanic.p)
+      assert.deepEqual(mechanic.errors, [])
+      await mechanic.p.close()
+
+      results.push({ width, adminIdentity: 'PASS', mechanicIdentity: 'PASS' })
+    }
     for (const scenario of [
       'invalid',
       'no-member',
@@ -290,8 +339,7 @@ async function shot(p, name) {
       else if (scenario === 'unconfirmed')
         await p.getByText('Se requiere correo confirmado.', { exact: false }).waitFor()
       else if (scenario === 'mechanic') {
-        await p.getByRole('heading', { name: 'Tu espacio de trabajo técnico' }).waitFor()
-        assert.doesNotMatch(await p.locator('body').innerText(), /Configuración|Cotizaciones|IVA/)
+        await assertMechanicIdentity(p)
       } else if (scenario === 'reception')
         await p.getByText('Acceso restringido.', { exact: false }).waitFor()
       else if (scenario === 'multiple') {
