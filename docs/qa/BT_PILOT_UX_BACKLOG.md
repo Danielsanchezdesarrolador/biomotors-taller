@@ -17,6 +17,7 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 | UX-009 | Acción de emisión definitiva difícil de encontrar | Antes de entrega | LIVE · aceptación visual reportada |
 | UX-010 | Mejorar densidad y navegación táctil de la PWA del mecánico | Post-piloto | Candidato privado · aceptación visual pendiente |
 | UX-011 | Acción de autoservicio para cierre definitivo de cuenta personal | Fase 2 · antes de apertura comercial general (propuesto) | Planificado; no iniciado |
+| UX-012 | Recuperar y ampliar Configuración con secciones funcionales | Fase 2 · después de laboratorio (propuesto) | Planificado; no iniciado |
 
 ## UX-001 — Confirmación de registro
 
@@ -87,3 +88,7 @@ UX-001 deja una respuesta neutral después de una solicitud procesada y distingu
 ## UX-011 — Cierre definitivo de cuenta
 
 Solicitud del fundador el 06/12: incorporar posteriormente un botón de eliminación o cierre definitivo de cuenta. Ubicación propuesta: Mi cuenta / Configuración, sección de acciones sensibles, en escritorio y PWA; contemplar paridad en Android nativo. Mostrar una acción claramente distinta de cerrar sesión, explicar efectos, pedir confirmación explícita y reautenticación proporcional, y mostrar el estado real del trámite. No borrar datos de otros usuarios o talleres. Para propietario único, resolver continuidad de titularidad o cierre de taller por flujo separado. Distinguir suscripción, membresía y cuenta personal; definir exportación y tratamiento de documentos, retención y datos personales conforme a revisión jurídica/técnica al desarrollar. Criterios y dependencias en BT-ACCOUNT-CLOSURE-01 del roadmap. Implementar y probar en laboratorio antes de promoción autorizada; no alterar producción por esta anotación. Estado: pendiente.
+
+## UX-012 — Menú de Configuración funcional
+
+Solicitud del fundador el 06/12: recuperar el menú de configuración anterior y dejar secciones funcionales. Captura productiva muestra una tarjeta básica de cuenta y seguridad, preferencias y servicios; el texto afirma que correo, pagos, logos y registro público están pendientes, por lo que debe contrastarse con los estados reales. La causa de pérdida de secciones no está acreditada; revisar historial Git y BT-PILOT-FIX-02. Propuesta: perfil, seguridad, preferencias, licencia personal, privacidad/datos y soporte; integrar UX-011, enlaces a Mi taller según rol y acciones reales sin simulación. Mantener separación cuenta/taller y evitar reintroducir controles obsoletos. Criterios: navegación responsive, estados autoritativos, persistencia verificada cuando corresponda, autorización servidor, aislamiento y QA en laboratorio. Alcance y dependencias en BT-SETTINGS-REVAMP-01. Estado: planificado, no iniciado.
