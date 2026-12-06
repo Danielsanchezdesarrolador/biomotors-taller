@@ -4,6 +4,19 @@ import {visualBoundaries} from './scripts/architecture/boundaries.ts'
 import {relativeModuleIds} from './scripts/architecture/moduleInventory.ts'
 import { fileURLToPath } from 'node:url'
 const root = normalizePath(fileURLToPath(new URL('.', import.meta.url)))
+function selfregPerimeterOrigin(value: string | undefined): string {
+  let url: URL
+  try { url = new URL(value ?? '') } catch { throw Error('Invalid VITE_BT_SELFREG_PERIMETER_URL') }
+  const labels = url.hostname.split('.')
+  if (url.protocol !== 'https:' || url.port || url.username || url.password ||
+      url.pathname !== '/client-selfreg' || url.search || url.hash ||
+      value !== url.origin + '/client-selfreg' || url.hostname.length > 253 || labels.length < 2 ||
+      !labels.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) ||
+      !/^[a-z]{2,63}$/.test(labels.at(-1) ?? ''))
+    throw Error('Invalid VITE_BT_SELFREG_PERIMETER_URL')
+  return url.origin
+}
+
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), 'VITE_'), ...process.env }
   for (const [name, value] of Object.entries(env)) {
@@ -46,6 +59,8 @@ export default defineConfig(({ mode }) => {
   if(env.VITE_BT_AGENDA_ENABLED==='true'&&['VITE_BT_AUTH_R1_ENABLED','VITE_BT_CP03_PRIVATE_ENABLED','VITE_BT_CP04_PRIVATE_ENABLED','VITE_BT_CP05_PRIVATE_ENABLED','VITE_BT_CP06_PRIVATE_ENABLED','VITE_BT_CP05_DOCUMENTS_ENABLED','VITE_BT_FLOW_LIVE_02_ENABLED','VITE_BT_FINAL_ARCHIVE_ENABLED','VITE_BT_RECORDS_PRIVATE_ENABLED'].some(flag=>env[flag]!=='true'))throw new Error('Agenda requires verified private intake, quotes, history and final archive.')
   if(env.VITE_BT_MULTIPUNTO_V2_ENABLED==='true'&&env.VITE_BT_CP04_PRIVATE_ENABLED!=='true')throw new Error('Multipunto V2 requires authenticated private CP04.')
   if(env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'&&env.VITE_BT_CP03_PRIVATE_ENABLED!=='true')throw new Error('Client registration requires CP03.')
+  const selfregOrigin = env.VITE_BT_CLIENT_SELFREG_ENABLED === 'true'
+    ? selfregPerimeterOrigin(env.VITE_BT_SELFREG_PERIMETER_URL) : undefined
   if(env.VITE_BT_WORKSHOP_PRIVACY_ENABLED==='true'&&env.VITE_BT_PLAN04_WORKSHOPS_ENABLED!=='true')
     throw new Error('Workshop privacy requires the private workshop surface.')
   if(env.VITE_BT_SELFREG_WORKSHOP_NOTICE_ENABLED==='true'&&
@@ -72,9 +87,11 @@ export default defineConfig(({ mode }) => {
               throw Error('Unsafe CP04 API origin')
             connect.push(backend.origin,backend.origin.replace(/^http/,'ws'))
           }
+          const imageOrigin=connect[1]??''
+          if(selfregOrigin&&!connect.includes(selfregOrigin))connect.push(selfregOrigin)
           const csp=[
             "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' data: blob: "+(connect[1]??''), "font-src 'self' data:",
+            "img-src 'self' data: blob: "+imageOrigin, "font-src 'self' data:",
             "connect-src "+connect.join(' '), "frame-src 'self' blob:", "worker-src 'self' blob:",
             "object-src 'none'", "base-uri 'self'", "form-action 'self'",
           ].join('; ')
