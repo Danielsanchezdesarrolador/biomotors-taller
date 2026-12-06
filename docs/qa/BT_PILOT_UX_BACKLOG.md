@@ -16,6 +16,7 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 | UX-008 | Estados claros de autorización y envío documental | Post-piloto: claridad | Candidato privado · aceptación visual pendiente |
 | UX-009 | Acción de emisión definitiva difícil de encontrar | Antes de entrega | LIVE · aceptación visual reportada |
 | UX-010 | Mejorar densidad y navegación táctil de la PWA del mecánico | Post-piloto | Candidato privado · aceptación visual pendiente |
+| UX-011 | Acción de autoservicio para cierre definitivo de cuenta personal | Fase 2 · antes de apertura comercial general (propuesto) | Planificado; no iniciado |
 
 ## UX-001 — Confirmación de registro
 
@@ -82,3 +83,7 @@ Criterio de aceptación: cabecera compacta con nombre, rol, taller y plan; menos
 ## Candidato BT-POST-PILOT-UX-CLOSE-01
 
 UX-001 deja una respuesta neutral después de una solicitud procesada y distingue los errores. UX-002 prioriza el nombre completo ya expuesto en Auth y usa el perfil propio como alternativa. UX-003 revisa el texto exacto, la huella y la opción de correo antes de publicar. UX-006 muestra los requisitos de contrato y remisión en Aviso de privacidad. UX-008 distingue solicitud, verificación, envío y entrega del PDF según la respuesta de servidor. UX-010 aplica densidad y navegación móvil únicamente al área técnica del mecánico. La aceptación visual y cualquier integración quedan pendientes de Dirección General.
+
+## UX-011 — Cierre definitivo de cuenta
+
+Solicitud del fundador el 06/12: incorporar posteriormente un botón de eliminación o cierre definitivo de cuenta. Ubicación propuesta: Mi cuenta / Configuración, sección de acciones sensibles, en escritorio y PWA; contemplar paridad en Android nativo. Mostrar una acción claramente distinta de cerrar sesión, explicar efectos, pedir confirmación explícita y reautenticación proporcional, y mostrar el estado real del trámite. No borrar datos de otros usuarios o talleres. Para propietario único, resolver continuidad de titularidad o cierre de taller por flujo separado. Distinguir suscripción, membresía y cuenta personal; definir exportación y tratamiento de documentos, retención y datos personales conforme a revisión jurídica/técnica al desarrollar. Criterios y dependencias en BT-ACCOUNT-CLOSURE-01 del roadmap. Implementar y probar en laboratorio antes de promoción autorizada; no alterar producción por esta anotación. Estado: pendiente.
