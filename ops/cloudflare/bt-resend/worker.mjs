@@ -47,7 +47,7 @@ export async function handle(request,env,{forward=fetch,clock=Date.now}={}) {
   const [fn, hop] = config.routes[sender]
   try {
     const upstream = await forward(config.origin+'/functions/v1/'+fn,{
-      method:'POST', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(7000), body:raw,
+      method:'POST', redirect:'manual', cache:'no-store', signal:AbortSignal.timeout(7000), body:raw,
       headers:{'content-type':'application/json', ...headers, ...await signHop(hop,headers,raw,clock())},
     })
     await upstream.body?.cancel()

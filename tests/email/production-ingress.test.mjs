@@ -85,7 +85,7 @@ test('event for an unbound provider ID requests retry; bound retries use origina
   }))
   const forward = async (target,init) => {
     assert.equal(target,env.EDGE_ORIGIN+'/functions/v1/bt-email-events')
-    assert.equal(init.redirect,'error')
+    assert.equal(init.redirect,'manual')
     assert.equal(init.headers.authorization,undefined)
     assert.equal(init.headers['x-bt-extraneous'],undefined)
     return handler(new Request(target,init))
@@ -128,8 +128,15 @@ test('contractual hop cannot be swapped with document hop or have its body chang
 })
 
 test('gateway errors request redelivery and never trigger a send',async () => {
-  for (const status of [301,400,401,403,404,429,500,503]) {
-    assert.equal((await handle(signed(),env,{forward:async () => new Response(null,{status})})).status,503)
+  for (const status of [301,302,303,307,308,400,401,403,404,429,500,503]) {
+    let calls=0
+    assert.equal((await handle(signed(),env,{forward:async (target,init) => {
+      calls++
+      assert.equal(target,env.EDGE_ORIGIN+'/functions/v1/bt-email-events')
+      assert.equal(init.redirect,'manual')
+      return new Response(null,{status,headers:{location:'https://redirect.example.invalid/'}})
+    }})).status,503)
+    assert.equal(calls,1)
   }
   assert.equal((await handle(signed(),env,{forward:async () => { throw Error('offline') }})).status,503)
 })
