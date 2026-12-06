@@ -5,8 +5,12 @@
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** BT-STAGING-LAB-01 / BT-LAB-SECURITY-01 / LAB-A01 (preparación)  
+**Bloque vigente:** BT-STAGING-LAB-01 / BT-LAB-SECURITY-01 / LAB-B aceptado offline. LAB-C preparado y pendiente de autorización.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
+
+## 06/12/2026 — BT-STAGING-LAB-01-LAB-B-OFFICIAL-CLOSE-01
+
+Dirección Técnica acredita `LAB_OFFLINE_READY=true` y `LAB_WEBKIT_WIN_PS51_PASS`. Candidato congelado `b927275fd3659e382e1c9b92c72b94f9a71f9089`. `LAB_INSTALL_READY=false` y `LAB_ACTIVATION_READY=false`. LAB-C cuenta con preflight preparado para ByteTorque Lab y requiere autorización específica de Dirección General. [Checkpoint y pines](docs/checkpoints/CHECKPOINT_BT_STAGING_LAB_01_LAB_B_OFFICIAL_CLOSE_20261206.md)
 
 ## 06/12/2026 — BT-PILOT-PHASE2-TRANSITION-01 — RESOLUCIÓN VIGENTE DE DIRECCIÓN GENERAL
 

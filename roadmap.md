@@ -1,3 +1,7 @@
+## 06/12/2026 — BT-STAGING-LAB-01-LAB-B-OFFICIAL-CLOSE-01
+
+Dirección Técnica acredita `LAB_OFFLINE_READY=true` y `LAB_WEBKIT_WIN_PS51_PASS`. Candidato congelado `b927275fd3659e382e1c9b92c72b94f9a71f9089`. `LAB_INSTALL_READY=false` y `LAB_ACTIVATION_READY=false`. LAB-C cuenta con preflight preparado para ByteTorque Lab y requiere autorización específica de Dirección General. [Checkpoint y pines](docs/checkpoints/CHECKPOINT_BT_STAGING_LAB_01_LAB_B_OFFICIAL_CLOSE_20261206.md)
+
 ## 06/12/2026 — BT-SETTINGS-REVAMP-01 — Configuración funcional (Fase 2, planificado)
 
 Solicitud de Dirección General: recuperar y evolucionar el menú Configuración, actualmente limitado a información de sesión, cierre de sesión, zona horaria y textos genéricos de servicios. Captura productiva del titular muestra textos de activación pendiente para correo, logos y registro público; investigar y contrastar cada estado con las fuentes autoritativas antes de cambiarlo. El titular refiere una versión previa más completa; recuperar su alcance y motivo de retirada mediante historial Git, sin restaurar código antiguo indiscriminadamente. Mantener separación de Mi taller (identidad empresarial, equipo, documentos y plan del taller) y Configuración (cuenta personal y preferencias), conforme BT-PILOT-FIX-02.
