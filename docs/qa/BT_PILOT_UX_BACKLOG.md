@@ -7,14 +7,14 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 | ID | Hallazgo | Prioridad | Estado |
 | --- | --- | --- | --- |
 | UX-001 | Confirmación de alta de cuenta poco explícita | Post-piloto | Pendiente |
-| UX-002 | Cabecera del propietario muestra alias de correo en vez de nombre completo | Post-piloto | Pendiente |
+| UX-002 | Cabecera del propietario y mecánico muestra alias de correo en vez de nombre completo | Post-piloto | Pendiente |
 | UX-003 | Formulario de publicación contractual confuso | Post-piloto | Pendiente |
-| UX-004 | Validación visual de datos empresariales | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
-| UX-005 | Confirmación explícita de guardado comercial | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
-| UX-006 | Explicar dependencia contractual antes de confirmar aviso de privacidad | Pendiente de priorización | Pendiente |
-| UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Antes de entrega | Integrado · aceptación productiva parcial |
-| UX-008 | Estados claros de autorización y envío documental | Antes de entrega: validar funcionamiento | Pendiente |
-| UX-009 | Acción de emisión definitiva difícil de encontrar | Antes de entrega | Mejora frontend focalizada |
+| UX-004 | Validación visual de datos empresariales | Antes de entrega (decisión titular 06/12) | Integrado y desplegado; aceptación visual específica pendiente |
+| UX-005 | Confirmación explícita de guardado comercial | Antes de entrega (decisión titular 06/12) | Integrado y desplegado; aceptación visual específica pendiente |
+| UX-006 | Explicar dependencia contractual antes de confirmar aviso de privacidad | Post-piloto | Pendiente |
+| UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Antes de entrega | LIVE · expediente y ZIP4 confirmados por titular |
+| UX-008 | Estados claros de autorización y envío documental | Post-piloto: claridad | Envío cotización PASS |
+| UX-009 | Acción de emisión definitiva difícil de encontrar | Antes de entrega | LIVE · aceptación visual reportada |
 
 ## UX-001 — Confirmación de registro
 
@@ -40,7 +40,7 @@ Esperado: etiquetas y correspondencia explícita entre los tres archivos, confir
 
 ## UX-004 / UX-005 — Datos empresariales
 
-Titular solicita aplicar ahora validación visual roja/verde y confirmación de guardado explícita. Se prepara cambio localizado: estado válido, inválido y pendiente según validadores existentes; campos vacíos inicialmente neutros y señalados al intentar guardar; feedback textual y ARIA; mensaje verde «Datos comerciales guardados correctamente.» únicamente tras confirmación del RPC de guardado. Sin cambios en validadores, SQL, Auth, RLS, permisos, contratos ni gates. Se añade regresión al recorrido de navegador existente. Candidato sin pruebas ejecutadas ni despliegue acreditado.
+Titular solicita aplicar ahora validación visual roja/verde y confirmación de guardado explícita. Se prepara cambio localizado: estado válido, inválido y pendiente según validadores existentes; campos vacíos inicialmente neutros y señalados al intentar guardar; feedback textual y ARIA; mensaje verde «Datos comerciales guardados correctamente.» únicamente tras confirmación del RPC de guardado. Sin cambios en validadores, SQL, Auth, RLS, permisos, contratos ni gates. Se añade regresión al recorrido de navegador existente. Integrados en 637be79c9238ccd4e8a35916403c507a4b9fbfc6 y presentes en el frontend LIVE posterior; aceptación visual específica no reportada.
 
 ## UX-006 — Dependencia contractual del aviso
 
@@ -48,7 +48,7 @@ Durante aceptación física del 06/12, confirmar aviso antes de aceptación y re
 
 ## UX-007 — Inspección multipunto en expediente final
 
-Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pero el PDF obtenido conserva marca BORRADOR y debe buscarse manualmente. Expediente final muestra cotización, informe de ejecución y constancia; no muestra inspección. Investigar persistencia/cierre definitivo existente. Exponer finalización explícita y recuperación de PDF original de inspección correspondiente a la misma OT/taller, visualizar y descargar desde expediente, sin sustituir originales ni regenerarlos; evaluar incorporación al ZIP con manifiesto, límites y compatibilidad histórica. No presentar borrador como definitivo ni bloquear órdenes sin inspección sin decisión explícita. Pruebas de cierre, recuperación, relectura, aislamiento y PDF/ZIP cuando corresponda. Candidato: la etapa guiada usa la emisión V2/V3 existente y separa el aviso de borrador de la decisión de continuar. El archivo vincula por la OT autorizada la última revisión multipunto custodiada, conserva el ZIP3 original y añade un cuarto original verificado cuando existe. Integrado con CI oficial 4/4 y 11/11. En producción, el titular confirma que pudo completar la inspección y observó dificultad para encontrar la emisión, registrada en UX-009. Esta observación no acredita descarga del definitivo ni ZIP4 en producción.
+Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pero el PDF obtenido conserva marca BORRADOR y debe buscarse manualmente. Expediente final muestra cotización, informe de ejecución y constancia; no muestra inspección. Investigar persistencia/cierre definitivo existente. Exponer finalización explícita y recuperación de PDF original de inspección correspondiente a la misma OT/taller, visualizar y descargar desde expediente, sin sustituir originales ni regenerarlos; evaluar incorporación al ZIP con manifiesto, límites y compatibilidad histórica. No presentar borrador como definitivo ni bloquear órdenes sin inspección sin decisión explícita. Pruebas de cierre, recuperación, relectura, aislamiento y PDF/ZIP cuando corresponda. Candidato: la etapa guiada usa la emisión V2/V3 existente y separa el aviso de borrador de la decisión de continuar. El archivo vincula por la OT autorizada la última revisión multipunto custodiada, conserva el ZIP3 original y añade un cuarto original verificado cuando existe. Integrado con CI oficial 4/4 y 11/11. En producción, el titular confirma que pudo completar la inspección y observó dificultad para encontrar la emisión, registrada en UX-009. Corte inicial histórico: esa observación por sí sola no acreditaba descarga ni ZIP4. Cierre del 06/12: captura confirma original MP revisión 2 en expediente, lectura SQL confirma 93.736 bytes y digest registrado, titular confirma los cuatro PDF dentro del ZIP. No se cotejaron bytes físicos independientemente.
 
 ## UX-008 — Claridad del envío documental
 
@@ -66,4 +66,8 @@ BT-ANDROID-PREMIUM-02 permanece en roadmap como bloque separado posterior al pil
 
 ## UX-009 — Cierre visible de la inspección multipunto
 
-En el recorrido productivo informado por el titular se completó la inspección, pero la acción para emitir el definitivo no se encontró intuitivamente. El recorrido del propietario y la PWA del mecánico comparten progreso, resumen, estado de guardado y acciones documentales. Solo los roles habilitados por el servidor pueden emitir. El estado definitivo se confirma después de cotejar el original custodiado. La validación de usabilidad en producción queda a cargo del titular tras el Manual Deploy.
+En el recorrido productivo informado por el titular se completó la inspección, pero la acción para emitir el definitivo no se encontró intuitivamente. El recorrido del propietario y la PWA del mecánico comparten progreso, resumen, estado de guardado y acciones documentales. Solo los roles habilitados por el servidor pueden emitir. El estado definitivo se confirma después de cotejar el original custodiado. Instalado en Render dep-dcaorfojo6nc73c5c7jg, SHA fdd5d7a2fa9b18085b60b10427b7cc327162f736. Titular confirma visualmente la mejora; prueba específica física PWA tras el delta no separada. CI 7/7 workflows y 12/12 jobs PASS.
+
+## Corte final interno 06/12 — BT-PILOT-FINAL-CLOSE-01
+
+La cabecera técnica del mecánico también muestra alias pese a nombre registrado (UX-002). Densidad visual móvil: oportunidad de compactación post-piloto, no bloqueo funcional. PWA Android aprobada 11/11 en recorrido reportado; iPhone físico diferido. UX-007/009 instalados; ZIP cuatro PDF confirmado por titular. Mantener histórico, no repetir pruebas ni introducir nuevos bloqueos sin causa concreta. [Expediente](https://github.com/Danielsanchezdesarrolador/bytetorque-review/blob/b7cdc17615cc65a743b9f159e9cacdd74635843f/BT-PILOT-FINAL-CLOSE-01/CHECKPOINT.md).

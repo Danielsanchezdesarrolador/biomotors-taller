@@ -1,14 +1,28 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 05/12/2026  
+**Fecha de actualización:** 06/12/2026  
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 1 — Entrega y aceptación del piloto BIOMOTORS  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** BT-SAAS-AUTONOMOUS-ONBOARDING-01  
+**Bloque vigente:** BT-PILOT-FINAL-CLOSE-01 / entrega BIOMOTORS  
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
-## 05/12/2026 — CIERRE VIGENTE BT-PILOT-FINAL-ACCEPTANCE-01
+## 06/12/2026 — BT-PILOT-FINAL-CLOSE-01 — corte vigente
+
+**Estado:** recorrido interno web del propietario y PWA Android aprobado dentro del alcance acreditado; entrega y aceptación real BIOMOTORS pendientes. La prueba física iPhone se difiere, sin impedir la preparación de entrega.
+
+- Producción LIVE: `fdd5d7a2fa9b18085b60b10427b7cc327162f736`, Render `dep-dcaorfojo6nc73c5c7jg`, reversión `dep-dcankjivcj2c73aj2g20`. Auto-Deploy OFF verificado antes del despliegue. Los commits documentales posteriores no son el pin LIVE.
+- Registro autónomo, correo confirmado, licencia inicial Básico, asignación Full, creación de taller, datos empresariales, aceptación electrónica y remisión contractual, privacidad, SELFREG móvil por enlace y aceptación de cliente/vehículo, recorrido de atención y cotización acreditados. QR físico no separado. Correo de cotización recibido y evento delivered persistido; envío de informe/constancia diferido por titular.
+- PWA Android: 11/11 comprobaciones físicas reportadas, incluyendo invitación y alta autónomas, membresía Full del taller sin cambiar licencia personal gratuita, consulta de OT, inspección cerrada protegida, edición/autoguardado/recuperación de inspección nueva. No equivale a revisión exhaustiva de permisos.
+- UX-007 instalado y validado: expediente conserva tres originales sin MP definitivo; con definitivo muestra cuarta pieza de la misma OT. Revisión 2 y digest registrado confirmados por lectura productiva. Titular confirma ZIP con cuatro PDF. No se inspeccionó el ZIP ni se recalculó SHA-256 físico independientemente; laboratorio sí validó integridad. UX-009 LIVE y aceptación visual reportada por titular; prueba física específica UX-009 en PWA no separada. CI final 7/7 workflows, 12/12 jobs; WebKit y Chromium móvil 3/3 según expediente. WebKit no sustituye iPhone físico.
+- DTK-ERR-089–092 documentados; reutilizar procedimientos. UX-001/002/003/006/008 y densidad móvil post-piloto salvo impedimento concreto. UX-004/005 integrados y desplegados, sin aceptación visual específica reportada. UX-007/009 cierre funcional en el alcance descrito. APK nativa premium, automatización de privacidad, antiabuso avanzado, ZD y laboratorio mantienen decisiones post-piloto previas.
+
+**Siguiente paso exacto:** preparar guía de incorporación y entregar a Ignacio; cuenta confirmada, Full permanente, datos BIOMOTORS ingresados por su representante, aceptación electrónica, aviso de privacidad, invitaciones y primera atención real. No repetir recorridos internos acreditados. Mantener Supabase Free, Auto-Deploy OFF, restricciones de infraestructura y decisiones del fundador. No declarar aceptación del cliente hasta su comprobación.
+
+[Expediente privado consolidado](https://github.com/Danielsanchezdesarrolador/bytetorque-review/blob/b7cdc17615cc65a743b9f159e9cacdd74635843f/BT-PILOT-FINAL-CLOSE-01/CHECKPOINT.md) · [Development Toolkit](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/6a2eeaae497f1ed776944ad9c600961d5d9d3246/06-evidencias/BT-PILOT-FINAL-CLOSE-01/CHECKPOINT.md). Cierre exclusivamente documental; no modifica gates, SQL, Edge, Storage ni Render.
+
+## 05/12/2026 — CIERRE HISTÓRICO BT-PILOT-FINAL-ACCEPTANCE-01
 
 **Decisión de Dirección General:** entregar BIOMOTORS mediante web para Ignacio y PWA instalable para mecánicos Android e iPhone. La APK nativa ya compilada y verificada se conserva como base; su mejora integral queda post-piloto. Esta decisión y este corte prevalecen sobre los estados históricos inferiores incompatibles. No constituye aceptación final del piloto.
 
