@@ -53,6 +53,10 @@ Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pe
 
 El 06/12 la interfaz indicó autorización documental vencida y destinatario pendiente de verificar buzón; el titular esperaba recibir cotización al solicitar envío. Consulta de solo lectura: una solicitud quote registrada 14:27:24 UTC; despacho y aceptación del proveedor 14:30:02 UTC; sin confirmación de buzón, consentimiento ni fila de outbox para el PDF en el corte consultado. No acredita entrega del desafío. Explicar solicitud de autorización vs correo de autorización vs envío de PDF, con acción siguiente explícita; investigar estados de autorización vencida sin repetir operación ni eliminar controles. Validar recepción, autorización, envío PDF y webhook. No incluir PII, tokens ni documentos de prueba en el repositorio.
 
+### Cierre funcional del correo de cotización — 06/12/2026
+
+El titular confirma recepción del desafío, verificación del buzón, autorización y envío posterior desde el expediente; recibió la cotización con PDF adjunto. Consulta productiva de solo lectura confirmó challenge quote=authorized (1), mailbox y consentimiento (1/1), outbox quote=sent (1) con ID del proveedor, evento Resend delivered (1). PASS del recorrido de cotización; UX-008 permanece como mejora de claridad, no como fallo de entrega. No se verificaron envío de informe/constancia ni identidad binaria del adjunto recibido. No almacenar capturas con tokens ni datos personales.
+
 ## Continuidad funcional
 
 06/12: titular reporta alta y acceso exitosos; pantalla indica correo confirmado, Plan Básico inicial y ausencia de invitaciones. Posteriormente asignó Full permanente desde Creador y creó taller de prueba; centro de operaciones muestra Propietario, barrera contractual pendiente y configuración empresarial requerida. Siguiente paso: Mi taller, datos empresariales, contratación, correo y comprobaciones restantes. No equivale a aceptación final ni certificación de entrega por webhook.
