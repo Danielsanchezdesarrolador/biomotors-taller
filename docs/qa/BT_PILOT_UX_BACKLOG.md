@@ -11,6 +11,9 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 | UX-003 | Formulario de publicación contractual confuso | Post-piloto | Pendiente |
 | UX-004 | Validación visual de datos empresariales | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
 | UX-005 | Confirmación explícita de guardado comercial | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
+| UX-006 | Explicar dependencia contractual antes de confirmar aviso de privacidad | Pendiente de priorización | Pendiente |
+| UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Priorizar revisión antes de entrega | Pendiente |
+| UX-008 | Estados claros de autorización y envío documental | Antes de entrega: validar funcionamiento | Pendiente |
 
 ## UX-001 — Confirmación de registro
 
@@ -37,6 +40,18 @@ Esperado: etiquetas y correspondencia explícita entre los tres archivos, confir
 ## UX-004 / UX-005 — Datos empresariales
 
 Titular solicita aplicar ahora validación visual roja/verde y confirmación de guardado explícita. Se prepara cambio localizado: estado válido, inválido y pendiente según validadores existentes; campos vacíos inicialmente neutros y señalados al intentar guardar; feedback textual y ARIA; mensaje verde «Datos comerciales guardados correctamente.» únicamente tras confirmación del RPC de guardado. Sin cambios en validadores, SQL, Auth, RLS, permisos, contratos ni gates. Se añade regresión al recorrido de navegador existente. Candidato sin pruebas ejecutadas ni despliegue acreditado.
+
+## UX-006 — Dependencia contractual del aviso
+
+Durante aceptación física del 06/12, confirmar aviso antes de aceptación y remisión contractual produjo TERMS_AUTOMATIC_NOTICE_UNAVAILABLE y mensaje genérico. Tras confirmar remisión, el aviso se aprobó automáticamente. Mostrar requisito y acción para consultar contrato; no eliminar guardas.
+
+## UX-007 — Inspección multipunto en expediente final
+
+Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pero el PDF obtenido conserva marca BORRADOR y debe buscarse manualmente. Expediente final muestra cotización, informe de ejecución y constancia; no muestra inspección. Investigar persistencia/cierre definitivo existente. Exponer finalización explícita y recuperación de PDF original de inspección correspondiente a la misma OT/taller, visualizar y descargar desde expediente, sin sustituir originales ni regenerarlos; evaluar incorporación al ZIP con manifiesto, límites y compatibilidad histórica. No presentar borrador como definitivo ni bloquear órdenes sin inspección sin decisión explícita. Pruebas de cierre, recuperación, relectura, aislamiento y PDF/ZIP cuando corresponda. Cambio pendiente de implementación.
+
+## UX-008 — Claridad del envío documental
+
+El 06/12 la interfaz indicó autorización documental vencida y destinatario pendiente de verificar buzón; el titular esperaba recibir cotización al solicitar envío. Consulta de solo lectura: una solicitud quote registrada 14:27:24 UTC; despacho y aceptación del proveedor 14:30:02 UTC; sin confirmación de buzón, consentimiento ni fila de outbox para el PDF en el corte consultado. No acredita entrega del desafío. Explicar solicitud de autorización vs correo de autorización vs envío de PDF, con acción siguiente explícita; investigar estados de autorización vencida sin repetir operación ni eliminar controles. Validar recepción, autorización, envío PDF y webhook. No incluir PII, tokens ni documentos de prueba en el repositorio.
 
 ## Continuidad funcional
 
