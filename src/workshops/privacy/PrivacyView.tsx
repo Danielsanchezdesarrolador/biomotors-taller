@@ -1,8 +1,10 @@
 import { Building2, Check, ChevronRight, Clock3, FileText, Info, Link2, Lock, ShieldCheck, Store, UserRoundPlus } from 'lucide-react'
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Button, Surface, StatusMessage } from '../../design-system/primitives'
 import { fieldKeys, profileFields, requiredField, validField, type Notice, type PrivacyState, type Profile } from './model'
 import './privacy.css'
+
+export const BUSINESS_SAVED_MESSAGE = 'Datos comerciales guardados correctamente.'
 
 export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTerms,busy,message,registration,digitalContract,automaticContract}:{
   state:PrivacyState;profile:Profile;onEdit:(profile:Profile)=>void;onSave:()=>void;onCancel:()=>void;
@@ -12,6 +14,21 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
   const [confirm,setConfirm]=useState(false)
   const [editing,setEditing]=useState(false)
   const [history,setHistory]=useState(false)
+  const [submitted,setSubmitted]=useState(false)
+  const fieldId=useId()
+  const fieldStatus=(field:keyof typeof profileFields)=>{
+    const inherited=field==='privacyEmail'&&profile.useCommercial
+    const key=inherited?'email':field
+    if(validField(key,profile))return 'valid'
+    return profile[key].length>0||submitted?'invalid':'pending'
+  }
+  const fieldFeedback=(field:keyof typeof profileFields)=>{
+    const status=fieldStatus(field)
+    if(status==='pending')return null
+    const key=field==='privacyEmail'&&profile.useCommercial?'email':field
+    const message=status==='valid'?'Campo correcto.':!profile[key].trim()?'Completa este campo.':key==='rut'?'RUT inválido. Revisa el formato y el dígito verificador.':key==='email'||key==='privacyEmail'?'Ingresa un correo electrónico válido.':key==='phone'?'Revisa el formato del teléfono.':'Revisa el contenido de este campo.'
+    return <span id={fieldId+'-'+field} className={'bt-privacy-feedback '+status} aria-hidden="true">{status==='valid'?'✓ ':'! '}{message}</span>
+  }
   const navigate=(next:typeof page)=>{setPage(next);setConfirm(false)}
   const updated=(patch:Partial<Profile>)=>{onEdit({...profile,...patch});setConfirm(false)}
   const fields = fieldKeys.filter(field=>requiredField(field,profile))
@@ -41,7 +58,7 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
       {([['data','Datos',Building2],['notice','Aviso',FileText],['registration','Autorregistro',UserRoundPlus]] as const).map(([key,label,Icon])=>
         <Button key={key} aria-current={page===key?'page':undefined} onClick={()=>navigate(key)}><Icon aria-hidden size={19}/>{label}</Button>)}
     </nav>
-    {message&&<StatusMessage>{message}</StatusMessage>}
+    {message&&<StatusMessage className={message===BUSINESS_SAVED_MESSAGE?'bt-privacy-save-success':undefined}>{message===BUSINESS_SAVED_MESSAGE&&<Check size={20} aria-hidden/>}{message}</StatusMessage>}
     {page==='data'&&<>
       <p className="bt-privacy-info"><Info aria-hidden size={19}/> Los datos son autodeclarados. Su validación no verifica identidad ni representación.</p>
       <div className={'bt-privacy-mobile-summary '+(editing?'bt-privacy-mobile-editing':'')}>
@@ -61,9 +78,9 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
         <Surface className="bt-privacy-card">
           <h2><Store aria-hidden/> Información empresarial del taller</h2>
           <p>Datos legales, de contacto y de privacidad.</p>
-          <form onSubmit={e=>{e.preventDefault();onSave()}}>
+          <form onInvalidCapture={()=>setSubmitted(true)} onSubmit={e=>{e.preventDefault();setSubmitted(true);onSave()}}>
             <fieldset disabled={busy} className="bt-privacy-fields">
-              <label>Nombre comercial *<input value={profile.name} required maxLength={120} onChange={e=>updated({name:e.target.value})}/></label>
+              <label>Nombre comercial *<input value={profile.name} required maxLength={120} data-validation={fieldStatus('name')} aria-invalid={fieldStatus('name')==='invalid'} aria-describedby={fieldStatus('name')==='pending'?undefined:fieldId+'-name'} onChange={e=>updated({name:e.target.value})}/>{fieldFeedback('name')}</label>
               <fieldset className="bt-privacy-kind"><legend>Tipo de responsable *</legend>
                 <label><input type="radio" name="responsable" checked={profile.kind==='person'} onChange={()=>updated({kind:'person'})}/> Persona natural</label>
                 <label><input type="radio" name="responsable" checked={profile.kind==='company'} onChange={()=>updated({kind:'company'})}/> Empresa</label>
@@ -74,14 +91,14 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
                 <input value={field==='privacyEmail'&&profile.useCommercial?profile.email:profile[field]}
                   type={field==='email'||field==='privacyEmail'?'email':field==='phone'?'tel':'text'}
                   disabled={field==='privacyEmail'&&profile.useCommercial} required={requiredField(field,profile)}
-                  aria-invalid={!!profile[field]&&!validField(field,profile)} maxLength={field==='rut'?16:field==='phone'?30:field==='address'?240:254}
-                  onChange={e=>updated({[field]:e.target.value})}/>
+                  data-validation={fieldStatus(field)} aria-invalid={fieldStatus(field)==='invalid'} aria-describedby={fieldStatus(field)==='pending'?undefined:fieldId+'-'+field} maxLength={field==='rut'?16:field==='phone'?30:field==='address'?240:254}
+                  onChange={e=>updated({[field]:e.target.value})}/>{fieldFeedback(field)}
               </label>)}
               <label className="bt-privacy-wide bt-privacy-check"><input type="checkbox" checked={profile.useCommercial}
                 onChange={e=>updated({useCommercial:e.target.checked})}/> Usar el correo comercial como contacto de privacidad</label>
             </fieldset>
             <div className="bt-privacy-actions"><Button variant="primary" disabled={busy} type="submit">Guardar datos empresariales</Button>
-              <Button type="button" disabled={busy} onClick={()=>{onCancel();setEditing(false)}}>Cancelar</Button>
+              <Button type="button" disabled={busy} onClick={()=>{onCancel();setSubmitted(false);setEditing(false)}}>Cancelar</Button>
               <Button type="button" onClick={()=>navigate('notice')}>Ver aviso generado</Button></div>
           </form>
         </Surface>

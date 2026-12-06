@@ -20,8 +20,12 @@
 .bt-privacy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1.15rem;margin:.9rem 0;border:0;padding:0;min-width:0}
 .bt-privacy-fields>label{display:grid;gap:.3rem;font-size:.88rem;font-weight:650}
 .bt-privacy-fields input:not([type=checkbox]):not([type=radio]){color:var(--bt-text,#091a3c);width:100%;min-height:44px;box-sizing:border-box;border:1px solid #b7c9e4;border-radius:.5rem;padding:.55rem .8rem;font:inherit}
-.bt-privacy-fields input[aria-invalid=true]{border-color:#bb3532}
-.bt-privacy-fields input[aria-invalid=false]:not([type=radio]):not([type=checkbox]):valid{border-color:#90bba7}
+.bt-privacy-fields input[data-validation=invalid]:not([type=checkbox]):not([type=radio]){border:2px solid #b42318;background:#fff5f5}
+.bt-privacy-fields input[data-validation=valid]:not([type=checkbox]):not([type=radio]){border:2px solid #16803d;background:#f2fbf5}
+.bt-privacy-feedback{font-size:.78rem;font-weight:600;line-height:1.35}
+.bt-privacy-feedback.valid{color:#166534}.bt-privacy-feedback.invalid{color:#b42318}
+.bt-privacy .bt-privacy-save-success{display:flex;align-items:center;gap:.65rem;padding:.8rem 1rem;border:1px solid #86c99e;border-radius:.7rem;background:#e7f6ed;color:#166534;font-weight:700}
+.bt-privacy-save-success svg{flex:none}
 .bt-privacy-fields input:disabled{background:#f3f6fc;color:#43587a}
 .bt-privacy-fields .bt-privacy-check,.bt-privacy-check{display:flex;align-items:center;gap:.5rem;min-height:44px}
 .bt-privacy-kind{display:flex;flex-wrap:wrap;gap:.55rem;padding:0;border:0;min-width:0;font-size:.88rem;font-weight:650}

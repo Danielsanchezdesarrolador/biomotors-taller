@@ -9,6 +9,8 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 | UX-001 | Confirmación de alta de cuenta poco explícita | Post-piloto | Pendiente |
 | UX-002 | Cabecera del propietario muestra alias de correo en vez de nombre completo | Post-piloto | Pendiente |
 | UX-003 | Formulario de publicación contractual confuso | Post-piloto | Pendiente |
+| UX-004 | Validación visual de datos empresariales | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
+| UX-005 | Confirmación explícita de guardado comercial | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
 
 ## UX-001 — Confirmación de registro
 
@@ -31,6 +33,10 @@ Aceptación: nombre registrado visible en contexto correcto para propietario y d
 Hallazgo del 05/12 ya documentado en [DTK-ERR-086](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/1fedfef434aad50f5798cf7f69b98ecacba6ace3/05-errores-y-soluciones/DTK-ERR-086.md): disposición del formulario indujo a seleccionar archivos equivocados y omitir remisión documental. Se corrigió mediante nueva versión vigente; conservar históricos.
 
 Esperado: etiquetas y correspondencia explícita entre los tres archivos, confirmación de remisión, resumen previo a publicar y mensajes de validación claros. No modificar versiones históricas ni alterar controles de publicación AAL2.
+
+## UX-004 / UX-005 — Datos empresariales
+
+Titular solicita aplicar ahora validación visual roja/verde y confirmación de guardado explícita. Se prepara cambio localizado: estado válido, inválido y pendiente según validadores existentes; campos vacíos inicialmente neutros y señalados al intentar guardar; feedback textual y ARIA; mensaje verde «Datos comerciales guardados correctamente.» únicamente tras confirmación del RPC de guardado. Sin cambios en validadores, SQL, Auth, RLS, permisos, contratos ni gates. Se añade regresión al recorrido de navegador existente. Candidato sin pruebas ejecutadas ni despliegue acreditado.
 
 ## Continuidad funcional
 

@@ -4,7 +4,7 @@ import type { AuthController } from '../../auth/controller'
 import {CommercialFailure} from '../../plans/commercialErrors'
 import { workshopRpc } from '../client'
 import { blankProfile, normalizedProfile, type PrivacyState, type Profile } from './model'
-import { PrivacyView } from './PrivacyView'
+import { BUSINESS_SAVED_MESSAGE, PrivacyView } from './PrivacyView'
 
 const Registration = lazy(()=>import('../../selfreg/WorkshopRegistration'))
 const publicSelfreg=import.meta.env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'
@@ -37,7 +37,7 @@ export default function WorkshopPrivacy({controller,workshopId}:{controller:Auth
       if(current!==revision.current)return
       if(response?.workshopId!==workshopId||!Number.isSafeInteger(response.revision)||!Array.isArray(response.history))throw Error('INVALID_RESPONSE')
       setState(response);setProfile({...blankProfile,...response.profile})
-      if (saved) setMessage('Guardado correctamente.')
+      if (saved) setMessage(name==='bt_privacy_save'?BUSINESS_SAVED_MESSAGE:'Guardado correctamente.')
       if (name === 'bt_privacy_save') window.dispatchEvent(new CustomEvent('bt:workshop-privacy-saved', { detail: workshopId }))
       if(response.operations?.canRead===true){
         const bound=await controller.personalPlanClient()
@@ -58,7 +58,7 @@ export default function WorkshopPrivacy({controller,workshopId}:{controller:Auth
     {message&&<button type="button" onClick={()=>void perform('bt_privacy_read')}>Volver a cargar</button>}</section>
   const userId=controller.getSnapshot().context?.userId
   const operations={...state.operations,canAdmit:publicSelfreg&&state.operations?.canAdmit===true}
-  return <PrivacyView state={{...state,operations}} profile={profile} digitalContract={digitalContract} automaticContract={automaticContract} busy={busy} message={message} onEdit={setProfile}
+  return <PrivacyView state={{...state,operations}} profile={profile} digitalContract={digitalContract} automaticContract={automaticContract} busy={busy} message={message} onEdit={next=>{setProfile(next);setMessage('')}}
     onSave={()=>{try{void perform('bt_privacy_save',{expected:state.revision,p:normalizedProfile(profile)},true)}catch{setMessage('Revisa los campos requeridos, el RUT y los correos electrónicos.')}}}
     onCancel={()=>{setProfile({...blankProfile,...state.profile});setMessage('')}}
     onRequest={()=>void perform('bt_privacy_request',{expected:state.revision,confirmed:true,preview_hash:state.previewHash},true)}
