@@ -15,7 +15,7 @@ export function finalArchiveRepository(client:SupabaseClient,context:Context){
  function error(code?:string):never{throw new ArchiveFailure(code==='42501'?'denied':code==='55000'?'disabled':'unavailable')}
  async function rpc(name:string,args:Record<string,unknown>){await guard();const r=await client.rpc(name,{p_workshop_id:wid,...args});valid();if(r.error)error(r.error.code);return r.data}
  async function documents(rid:string){return validateDocumentSet(await rpc('bt_final_archive_document',{p_revision_id:archiveId(rid)}),wid,rid)}
- const multipunto=import.meta.env.VITE_BT_MULTIPUNTO_V2_ENABLED==='true'?multipuntoRepository(client,wid,valid):null
+ const multipunto=import.meta.env?.VITE_BT_MULTIPUNTO_V2_ENABLED==='true'?multipuntoRepository(client,wid,valid):null
  async function inspectionFor(set:ArchiveDocumentSet){
   if(!set.complete||!multipunto)return null
   try{return findInspectionOriginal(await multipunto.info(set.orderId),set)}
