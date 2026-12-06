@@ -104,6 +104,11 @@ async function cp04Page(browser, width, options = {}) {
     requests.push({ path: url.pathname, method, ...(url.pathname==='/functions/v1/bt-commercial-documents'?{action:request.postDataJSON().action}:{}) })
     const reply = (data, status = 200) =>
       route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) })
+    if (options.onMultipunto&&/^\/functions\/v1\/bt-multipunto-documents(?:-v3)?$/.test(url.pathname)) {
+      const actor=issuedTokens.get(request.headers().authorization)
+      assert.ok(actor&&actor>Date.now()/1000&&!state.revoked)
+      return options.onMultipunto(route,request.postDataJSON(),state)
+    }
     if (url.pathname === '/auth/v1/token') {
       const expiresAt = Math.floor(Date.now() / 1000) + 3600
       const accessToken = token(expiresAt)
@@ -293,6 +298,11 @@ async function cp04Page(browser, width, options = {}) {
   await p.getByLabel('Correo electrónico', { exact: true }).fill('cp04-browser@invalid.test')
   await p.getByLabel('Contraseña', { exact: true }).fill('synthetic-password-only')
   await p.getByRole('button', { name: 'Ingresar', exact: true }).click()
+  if(options.role==='mechanic'){
+    await p.getByRole('heading',{name:'Tu espacio de trabajo técnico'}).waitFor()
+    await p.locator('.cp04-private').waitFor()
+    return {p,state,requests,errors,documentCalls,documentOperations}
+  }
   await p.locator('.dashboard-main').waitFor().catch(async error=>{
     const diagnostic='\nSynthetic startup diagnostics: '+JSON.stringify({errors,
       phase:await p.evaluate(()=>window.btUxQa?.phase()),

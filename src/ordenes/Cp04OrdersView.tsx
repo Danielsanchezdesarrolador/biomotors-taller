@@ -142,6 +142,7 @@ export function Cp04OrdersView({
     },()=>{if(active)setDraftMode({id:selected.order.id,legacy:false})})
     return ()=>{active=false}
   },[repository,selected])
+  const [inspectionDocumentsPending,setInspectionDocumentsPending]=useState(false)
   const [multipuntoOpen, setMultipuntoOpen] = useState(initial.multipunto?.open ?? false)
   const [detailTab,setDetailTab]=useState<'summary'|'inspection'|'pending'|'history'>(initial.detailTab??(initial.multipunto?.open?'inspection':'summary'))
   const panelScroll=useRef(initial.detailScroll??{})
@@ -530,6 +531,29 @@ export function Cp04OrdersView({
       ...prev.filter(x=>x.id!==record.id),...findings.filter(x=>x.id!==record.id),record
     ]))
   }
+  const inspectionChecklist=selected ? (
+    <Cp04MultipuntoChecklist
+      workspacePresentation
+      key={selected.order.id}
+      repository={repository}
+      scope={{
+        userId: context.userId,
+        workshopId: context.workshop.id,
+        orderId: selected.order.id,
+        vehicleId: selected.order.vehicle_id
+      }}
+      findings={findings}
+      onSaved={multipuntoCommitted}
+      onQueueChange={(outstanding, incomplete) => {
+        setMultipuntoOutstanding(outstanding)
+        setMultipuntoIncomplete(incomplete)
+      }}
+      disabled={busy || loading || inspectionDocumentsPending}
+      readOnly={!canInspect || ['ready','closed'].includes(selected.order.status)}
+      plate={selected.vehicle.plate}
+      onBack={() => {setMultipuntoOpen(false);setDetailTab('summary')}}
+    />
+  ) : null
   function openMultipunto() {
     setMultipuntoOpen(true)
     setDetailTab('inspection')
@@ -966,7 +990,7 @@ export function Cp04OrdersView({
           <details className="cp04-action-group" onKeyDown={event=>{if(event.key==='Escape'&&!event.currentTarget.querySelector('dialog[open]')){event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}>
             <summary>Documentos <ChevronDown size={16} aria-hidden="true"/></summary>
             <div className="cp04-action-content">
-          {repository.multipunto?<MultipuntoDocuments port={repository.multipunto} orderId={selected.order.id} scope={context.userId+':'+context.workshop.id} blocked={busy||loading||multipuntoOutstanding>0||multipuntoIncomplete}/>:<Cp04MultipuntoPdfPreview
+          {repository.multipunto?<button type="button" className="cp04-secondary" onClick={openMultipunto}>Documentos de la inspección multipunto</button>:<Cp04MultipuntoPdfPreview
             documentScope={context.userId+':'+context.workshop.id}
             loadIdentity={repository.pdfIdentity}
             loadDocument={repository.inspectionDocument}
@@ -1022,27 +1046,13 @@ export function Cp04OrdersView({
           <div className="cp04-workspace-content">
           <div ref={multipuntoSection} role="tabpanel" data-detail-tab="inspection" onScroll={e=>rememberPanel('inspection',e.currentTarget)} id={tabId+'-panel-inspection'} aria-labelledby={tabId+'-tab-inspection'} hidden={detailTab!=='inspection'} tabIndex={0} className="cp04-tab-content cp04-multipunto-anchor">
               {['ready','closed'].includes(selected.order.status)&&<p role="status">{blockMessages.readonly}</p>}
-              <Cp04MultipuntoChecklist
-                workspacePresentation
-                key={selected.order.id}
-                repository={repository}
-                scope={{
-                  userId: context.userId,
-                  workshopId: context.workshop.id,
-                  orderId: selected.order.id,
-                  vehicleId: selected.order.vehicle_id
-                }}
-                findings={findings}
-                onSaved={multipuntoCommitted}
-                onQueueChange={(outstanding, incomplete) => {
-                  setMultipuntoOutstanding(outstanding)
-                  setMultipuntoIncomplete(incomplete)
-                }}
-                disabled={busy || loading}
-                readOnly={!canInspect || ['ready','closed'].includes(selected.order.status)}
-                plate={selected.vehicle.plate}
-                onBack={() => {setMultipuntoOpen(false);setDetailTab('summary')}}
-              />
+              {repository.multipunto&&context.inspectionEnabled!==false?<MultipuntoDocuments
+                port={repository.multipunto} orderId={selected.order.id} workshopId={context.workshop.id}
+                scope={context.userId+':'+context.workshop.id} sourceVersion={findings}
+                onPendingChange={setInspectionDocumentsPending}
+                blocked={busy||loading||pcPending>0||multipuntoOutstanding>0||multipuntoIncomplete}>
+                {inspectionChecklist}
+              </MultipuntoDocuments>:inspectionChecklist}
 
           </div>
           <div role="tabpanel" data-detail-tab="summary" onScroll={e=>rememberPanel('summary',e.currentTarget)} id={tabId+'-panel-summary'} aria-labelledby={tabId+'-tab-summary'} hidden={detailTab!=='summary'} tabIndex={0} className="cp04-tab-content">

@@ -179,7 +179,7 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
     }catch(error){if(error instanceof Error&&error.message==='stale')throw error}
    }
    if(!alive.current||!activeView.current||epoch.current!==generation)return
-   if(started){
+   if(started&&(!definitive||!p.orders.multipunto)){
     const message=definitive?'¿Continuar con la inspección registrada y sus pendientes? Los componentes sin revisar conservarán su estado.':
      'La inspección iniciada aún no tiene un original definitivo confirmado. Puedes finalizarla ahora o continuar sin adjuntarla al expediente. ¿Continuar sin el original?'
     if(!window.confirm(message))return
@@ -191,6 +191,11 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
   if(!alive.current||!activeView.current||generation!==epoch.current)return
   setNotice('Registro confirmado por el servidor.');if(exit){onClose();return}if(step<7)setStep(step===2&&!e.inspection?3:confirmedStage(e));else if(e.archive)setNotice('Atención finalizada. Consulta los documentos originales de la visita.')
  })}
+ const inspectionChecklist=step===2&&order?<Cp04MultipuntoChecklist findings={findings} repository={p.orders}
+  scope={{userId:context.userId,workshopId:context.workshop.id,orderId:order.order.id,vehicleId:order.vehicle.id}}
+  onSaved={finding=>setFindings(rows=>[...rows.filter(row=>row.id!==finding.id),finding])}
+  onQueueChange={(n,i)=>{setOutstanding(n);setIncomplete(i)}} onBack={()=>{if(!outstanding&&!incomplete)setStep(1)}}
+  disabled={busy||inspectionPending} readOnly={['ready','closed'].includes(order.order.status)} plate={order.vehicle.plate}/>:null
  const nextLabel=step===2&&p.orders.multipunto?'Continuar a cotización':actions[step]
  const confirmed=[!!order,evidence.order,evidence.inspection,evidence.issued&&!evidence.needsRevision,evidence.approval,evidence.execution,evidence.handover,evidence.archive]
  return <section className="guided-dialog flow-next-workspace" ref={dialog} aria-labelledby="guided-title">
@@ -217,12 +222,17 @@ export function Workspace({client,context,p,onClose,start,onAgenda,isActive=true
    {step===0&&!order&&<><details><summary>Continuar trabajo confirmado</summary>{orders.map(x=><button key={x.order.id} disabled={busy} onClick={()=>void resume(x.order.id)}>{x.vehicle.plate??'Sin patente'} · {x.order.complaint} · Continuar</button>)}</details><Cp03PilotDirectoryView onSelectedVehicle={selectVehicle} guided initialVehicleId={vehicle||undefined} registerSave={registerSave} onPendingChange={setQuotePending} vehicleActionLabel="Usar este vehículo en el recorrido" repository={p.directory} role={context.role} workshopName={context.workshop.name} draftScope={{userId:context.userId,workshopId:context.workshop.id}} onVehicleQuotes={id=>{selectVehicle(id);setNotice('Vehículo seleccionado; confirma el vínculo para continuar.')}}/>{vehicle&&<p>Vehículo seleccionado para este recorrido.</p>}</>}
    {step===1&&<section className="guided-reception"><label>Motivo de ingreso<textarea value={complaint} disabled={!!order||busy} onChange={e=>setComplaint(e.target.value)}/></label><label>Kilometraje<input aria-label="Kilometraje" inputMode="numeric" value={km} disabled={!!order||busy} onChange={e=>setKm(e.target.value)}/>{(()=>{try{parseKilometres(km);return null}catch(e){return <small role="alert">{(e as Error).message}</small>}})()}</label>{order&&<p>Recepción ya registrada. No se creará otra orden.</p>}{orders.filter(x=>x.vehicle.id===vehicle&&x.order.status!=='closed').map(x=><button key={x.order.id} onClick={()=>void resume(x.order.id)} disabled={busy}>Continuar OT {x.order.id.slice(0,8)}</button>)}</section>}
    {step===2&&order&&context.inspectionEnabled!==false&&<Cp04PcPending repository={p.orders} orderId={order.order.id} vehicleId={order.vehicle.id} onRefreshed={setFindings} onPending={setPcPending}/>}
-   {step===2&&context.inspectionEnabled!==false&&order&&<p role="status">{inspectionSummary.recorded?'Inspección registrada':'Sin inspección registrada'} · {inspectionSummary.reviewed} revisados · {inspectionSummary.notChecked} declarados sin revisar · {inspectionSummary.resolved} resueltos. Los restantes conservan su estado.</p>}
+   {step===2&&context.inspectionEnabled!==false&&order&&!p.orders.multipunto&&<p role="status">{inspectionSummary.recorded?'Inspección registrada':'Sin inspección registrada'} · {inspectionSummary.reviewed} revisados · {inspectionSummary.notChecked} declarados sin revisar · {inspectionSummary.resolved} resueltos. Los restantes conservan su estado.</p>}
    {step===2&&context.inspectionEnabled===false&&<p>Tu plan no incluye inspección multipunto. Continúa a cotización; no se generan hallazgos.</p>}
-   {step===2&&context.inspectionEnabled===false&&<BasicInspectionPromotion/>}{step===2&&order&&['ready','closed'].includes(order.order.status)&&<p role="status">{blockMessages.readonly}</p>}{step===2&&context.inspectionEnabled!==false&&order&&<Cp04MultipuntoChecklist findings={findings} repository={p.orders} scope={{userId:context.userId,workshopId:context.workshop.id,orderId:order.order.id,vehicleId:order.vehicle.id}} onSaved={f=>setFindings(rows=>[...rows.filter(x=>x.id!==f.id),f])} onQueueChange={(n,i)=>{setOutstanding(n);setIncomplete(i)}} onBack={()=>{if(!outstanding&&!incomplete)setStep(1)}} disabled={busy} readOnly={['ready','closed'].includes(order.order.status)} plate={order.vehicle.plate}/>}
-   {step===2&&order&&context.inspectionEnabled!==false&&p.orders.multipunto&&<MultipuntoDocuments
-    port={p.orders.multipunto} orderId={order.order.id} scope={context.userId+':'+context.workshop.id}
-    sourceVersion={findings} onPendingChange={setInspectionPending} blocked={busy||!isActive||outstanding>0||incomplete}/>}
+      {step===2&&context.inspectionEnabled===false&&<BasicInspectionPromotion/>}
+   {step===2&&order&&['ready','closed'].includes(order.order.status)&&<p role="status">{blockMessages.readonly}</p>}
+   {step===2&&context.inspectionEnabled!==false&&order&&(
+    p.orders.multipunto?<MultipuntoDocuments port={p.orders.multipunto} orderId={order.order.id}
+     workshopId={context.workshop.id} scope={context.userId+':'+context.workshop.id} sourceVersion={findings}
+     onPendingChange={setInspectionPending} blocked={busy||!isActive||outstanding>0||incomplete}>
+     {inspectionChecklist}
+    </MultipuntoDocuments>:inspectionChecklist
+   )}
    {step===2&&order&&!p.orders.multipunto&&<Cp04MultipuntoPdfPreview documentScope={context.userId+':'+context.workshop.id} workshopName={context.workshop.name} order={order} findings={findings} outstanding={outstanding} incomplete={incomplete} disabled={busy||!isActive||context.inspectionEnabled===false} loadIdentity={p.orders.pdfIdentity} loadDocument={p.orders.inspectionDocument}/>}
    {step===3&&order&&quoteWorkspace?.id===order.order.id&&<QuotePanel orderLocked registerSave={registerSave} onPendingChange={setQuotePending} repository={quoteWorkspace.port} context={context} privateClient={client} initialOrderId={order.order.id} onBack={()=>{if(!quotePending)setStep(2)}}/>}
    {(step===4||step===5||step===6)&&quote&&revision&&<section className="flow-scope-card" aria-label="Cotejo del alcance técnico">

@@ -9,3 +9,33 @@
 .cp04-private .mp-v2 button:disabled {opacity:.55;}
 .cp04-private .mp-v2 [role=alert] {background:#fff0f0;color:#8e2136;border-radius:9px;padding:12px;}
 @media(max-width:600px){.cp04-private .mp-v2 button {width:100%;margin-right:0;}.cp04-private .mp-v2 {min-width:0;}}
+
+.mp-closure {min-width:0;color:var(--bt-text,#142b48);overflow-wrap:anywhere;}
+.mp-closure .mp-progress {border:1px solid var(--bt-border,#dbe6f5);border-radius:12px;background:var(--bt-surface,#fff);padding:12px;margin:0 0 12px;}
+.mp-progress p {margin:0 0 8px;}
+.mp-progress progress {display:block;width:100%;height:12px;accent-color:var(--bt-blue,#0567ee);}
+.mp-progress ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:10px 0 0;list-style:none;}
+.mp-progress li {border-radius:8px;padding:5px 7px;background:#edf2f9;}
+.mp-progress .mp-count-ok {background:#e8f5ee;color:#17563d;}
+.mp-progress .mp-count-attention {background:#fff2d7;color:#694800;}
+.mp-progress .mp-count-immediate {background:#fce8e9;color:#832635;}
+.mp-closure .mp-custody,.mp-closure .mp-saved,.mp-closure .mp-draft {padding:10px;border-radius:8px;font-weight:700;}
+.mp-closure .mp-custody {background:#e4f5eb;color:#15583c;}
+.mp-closure .mp-saved {background:#e6f1ff;color:#173e70;}
+.mp-closure .mp-draft {background:#fff2d7;color:#694800;}
+.mp-closure [tabindex="-1"]:focus {outline:2px solid var(--bt-blue,#0567ee);outline-offset:2px;}
+.mp-action-bar {display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--bt-border,#dbe6f5);border-radius:12px;padding:8px;color:#18395d;}
+.mp-closure .mp-action-bar button {margin:0;min-height:44px;}
+.mp-closure .mp-action-bar .mp-primary {background:#0563df;color:#fff;border:1px solid #0563df;font-weight:750;line-height:1.2;}
+@media(max-width:760px) {
+ .mp-action-bar {position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:5;box-shadow:0 -3px 12px #12345d1c;}
+ .app-shell:has(.bottom-nav) .cp04-orders-workspace .mp-action-bar {bottom:calc(72px + env(safe-area-inset-bottom,0px));}
+ .guided-stage .mp-action-bar {bottom:0;}
+ .mp-closure .mp-action-bar button {flex:1 1 auto;}
+ .mp-closure .mp-action-bar strong {flex-basis:100%;}
+}
+.mp-action-confirmed {border-color:#a8d7bb;background:#edf8f1;color:#15583c;}
+@media(max-width:760px) {
+ .flow-next-workspace>.guided-content:has(.mp-closure) {overflow:visible;}
+ .app-shell:has(.bottom-nav) .guided-stage .mp-action-bar {bottom:calc(72px + env(safe-area-inset-bottom,0px));}
+}

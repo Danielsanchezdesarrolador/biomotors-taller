@@ -12,8 +12,9 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 | UX-004 | Validación visual de datos empresariales | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
 | UX-005 | Confirmación explícita de guardado comercial | Antes de entrega (decisión titular 06/12) | Candidato; pruebas pendientes |
 | UX-006 | Explicar dependencia contractual antes de confirmar aviso de privacidad | Pendiente de priorización | Pendiente |
-| UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Antes de entrega | Candidato frontend focalizado |
+| UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Antes de entrega | Integrado · aceptación productiva parcial |
 | UX-008 | Estados claros de autorización y envío documental | Antes de entrega: validar funcionamiento | Pendiente |
+| UX-009 | Acción de emisión definitiva difícil de encontrar | Antes de entrega | Mejora frontend focalizada |
 
 ## UX-001 — Confirmación de registro
 
@@ -47,7 +48,7 @@ Durante aceptación física del 06/12, confirmar aviso antes de aceptación y re
 
 ## UX-007 — Inspección multipunto en expediente final
 
-Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pero el PDF obtenido conserva marca BORRADOR y debe buscarse manualmente. Expediente final muestra cotización, informe de ejecución y constancia; no muestra inspección. Investigar persistencia/cierre definitivo existente. Exponer finalización explícita y recuperación de PDF original de inspección correspondiente a la misma OT/taller, visualizar y descargar desde expediente, sin sustituir originales ni regenerarlos; evaluar incorporación al ZIP con manifiesto, límites y compatibilidad histórica. No presentar borrador como definitivo ni bloquear órdenes sin inspección sin decisión explícita. Pruebas de cierre, recuperación, relectura, aislamiento y PDF/ZIP cuando corresponda. Candidato: la etapa guiada usa la emisión V2/V3 existente y separa el aviso de borrador de la decisión de continuar. El archivo vincula por la OT autorizada la última revisión multipunto custodiada, conserva el ZIP3 original y añade un cuarto original verificado cuando existe. La aceptación productiva se registra después del despliegue autorizado.
+Titular recorrió el flujo operativo el 06/12; pudo avanzar tras inspección, pero el PDF obtenido conserva marca BORRADOR y debe buscarse manualmente. Expediente final muestra cotización, informe de ejecución y constancia; no muestra inspección. Investigar persistencia/cierre definitivo existente. Exponer finalización explícita y recuperación de PDF original de inspección correspondiente a la misma OT/taller, visualizar y descargar desde expediente, sin sustituir originales ni regenerarlos; evaluar incorporación al ZIP con manifiesto, límites y compatibilidad histórica. No presentar borrador como definitivo ni bloquear órdenes sin inspección sin decisión explícita. Pruebas de cierre, recuperación, relectura, aislamiento y PDF/ZIP cuando corresponda. Candidato: la etapa guiada usa la emisión V2/V3 existente y separa el aviso de borrador de la decisión de continuar. El archivo vincula por la OT autorizada la última revisión multipunto custodiada, conserva el ZIP3 original y añade un cuarto original verificado cuando existe. Integrado con CI oficial 4/4 y 11/11. En producción, el titular confirma que pudo completar la inspección y observó dificultad para encontrar la emisión, registrada en UX-009. Esta observación no acredita descarga del definitivo ni ZIP4 en producción.
 
 ## UX-008 — Claridad del envío documental
 
@@ -62,3 +63,7 @@ El titular confirma recepción del desafío, verificación del buzón, autorizac
 06/12: titular reporta alta y acceso exitosos; pantalla indica correo confirmado, Plan Básico inicial y ausencia de invitaciones. Posteriormente asignó Full permanente desde Creador y creó taller de prueba; centro de operaciones muestra Propietario, barrera contractual pendiente y configuración empresarial requerida. Siguiente paso: Mi taller, datos empresariales, contratación, correo y comprobaciones restantes. No equivale a aceptación final ni certificación de entrega por webhook.
 
 BT-ANDROID-PREMIUM-02 permanece en roadmap como bloque separado posterior al piloto. La distribución piloto es web + PWA Android/iPhone. No implementar este backlog ni desplegar por la mera anotación.
+
+## UX-009 — Cierre visible de la inspección multipunto
+
+En el recorrido productivo informado por el titular se completó la inspección, pero la acción para emitir el definitivo no se encontró intuitivamente. El recorrido del propietario y la PWA del mecánico comparten progreso, resumen, estado de guardado y acciones documentales. Solo los roles habilitados por el servidor pueden emitir. El estado definitivo se confirma después de cotejar el original custodiado. La validación de usabilidad en producción queda a cargo del titular tras el Manual Deploy.
