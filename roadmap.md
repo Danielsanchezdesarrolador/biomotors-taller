@@ -1,3 +1,7 @@
+## 06/12/2026 — BT-PILOT-UX-BACKLOG-01
+
+Registro central de mejoras visuales y de experiencia detectadas durante la aceptación real: [backlog UX/UI del piloto](docs/qa/BT_PILOT_UX_BACKLOG.md). UX-001 confirmación de registro, UX-002 nombre del propietario, UX-003 publicación contractual. Prioridad posterior al piloto, salvo bloqueo funcional o riesgo técnico concreto. Actualizar expediente al detectar nuevas observaciones; no dispersarlas en chats. Mantener BT-ANDROID-PREMIUM-02 separado. Registro documental, sin implementación ni despliegue.
+
 ## 05/12/2026 — CIERRE VIGENTE BT-PILOT-FINAL-ACCEPTANCE-01
 
 **Decisión de Dirección General:** entregar BIOMOTORS mediante web para Ignacio y PWA instalable para mecánicos Android e iPhone. La APK nativa ya compilada y verificada se conserva como base; su mejora integral queda post-piloto. Esta decisión y este corte prevalecen sobre los estados históricos inferiores incompatibles. No constituye aceptación final del piloto.

@@ -1,0 +1,39 @@
+# BT-PILOT-UX-BACKLOG-01 — Registro centralizado de mejoras del piloto
+
+Inicio: 06/12/2026. Estado: abierto. Fuente: recorrido productivo supervisado por Dirección General. No incluye datos personales, credenciales ni capturas sin sanitizar.
+
+Regla: registrar hallazgos al detectarlos con identificador, evidencia, comportamiento esperado, prioridad y criterio de aceptación. Diferir mejoras no bloqueantes hasta después de la entrega BIOMOTORS; resolver antes de entregar únicamente riesgos técnicos concretos o bloqueos funcionales. No confundir una propuesta UX con implementación o PASS.
+
+| ID | Hallazgo | Prioridad | Estado |
+| --- | --- | --- | --- |
+| UX-001 | Confirmación de alta de cuenta poco explícita | Post-piloto | Pendiente |
+| UX-002 | Cabecera del propietario muestra alias de correo en vez de nombre completo | Post-piloto | Pendiente |
+| UX-003 | Formulario de publicación contractual confuso | Post-piloto | Pendiente |
+
+## UX-001 — Confirmación de registro
+
+Observación del titular durante alta real del 06/12: desea un mensaje claro después del envío del formulario. El registro y el acceso posterior funcionaron según el titular; no se ha determinado aún la causa técnica del texto o estado mostrado tras el envío.
+
+Texto aprobado como dirección de mejora: «Cuenta creada correctamente. Revisa tu correo electrónico y confirma tu dirección para continuar.» Mostrar estado de éxito únicamente cuando corresponda a la respuesta real; mantener tratamiento seguro de cuentas existentes sin enumeración ni afirmaciones falsas de envío. Sugerencia secundaria: revisar spam/promociones; ofrecer volver al inicio de sesión y, si procede, reenvío con límites existentes. No cambiar Auth ni privacidad para mejorar microcopy.
+
+Aceptación: flujo de alta, confirmación requerida, estados error/éxito accesibles, sin filtración de existencia de cuentas; móvil y escritorio.
+
+## UX-002 — Nombre del propietario
+
+Observación del titular del 06/12: cuenta personal muestra nombre completo, pero cabecera superior derecha del centro de operaciones muestra alias derivado del correo junto al rol Propietario. Taller nuevo creado con licencia Full permanente; rol propietario y barrera contractual visibles.
+
+Esperado: mostrar el nombre completo registrado como identidad principal, mantener rol y licencia separados. Investigar fuente de perfil autorizada; fallback discreto si falta el nombre, sin exponer correos de terceros ni alterar autorización. Revisar cabecera y otras vistas equivalentes de identidad, incluyendo PWA.
+
+Aceptación: nombre registrado visible en contexto correcto para propietario y demás roles; fallback sin regresiones; roles, licencias, RLS y aislamiento intactos.
+
+## UX-003 — Publicación contractual
+
+Hallazgo del 05/12 ya documentado en [DTK-ERR-086](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/1fedfef434aad50f5798cf7f69b98ecacba6ace3/05-errores-y-soluciones/DTK-ERR-086.md): disposición del formulario indujo a seleccionar archivos equivocados y omitir remisión documental. Se corrigió mediante nueva versión vigente; conservar históricos.
+
+Esperado: etiquetas y correspondencia explícita entre los tres archivos, confirmación de remisión, resumen previo a publicar y mensajes de validación claros. No modificar versiones históricas ni alterar controles de publicación AAL2.
+
+## Continuidad funcional
+
+06/12: titular reporta alta y acceso exitosos; pantalla indica correo confirmado, Plan Básico inicial y ausencia de invitaciones. Posteriormente asignó Full permanente desde Creador y creó taller de prueba; centro de operaciones muestra Propietario, barrera contractual pendiente y configuración empresarial requerida. Siguiente paso: Mi taller, datos empresariales, contratación, correo y comprobaciones restantes. No equivale a aceptación final ni certificación de entrega por webhook.
+
+BT-ANDROID-PREMIUM-02 permanece en roadmap como bloque separado posterior al piloto. La distribución piloto es web + PWA Android/iPhone. No implementar este backlog ni desplegar por la mera anotación.
