@@ -354,14 +354,14 @@ export class AuthController {
       if (epoch === this.epoch) {
         this.set({
           phase: 'registration-sent',
-          message: 'Si esta dirección es válida y puede recibir correos, llegará un enlace de confirmación. Revísalo, confirma tu correo y luego inicia sesión. La autorización de un taller se asigna por separado.'
+          message: 'Si recibes un enlace de verificación, ábrelo para confirmar tu correo antes de iniciar sesión. Si no lo encuentras, revisa correo no deseado o Promociones.'
         })
       }
     } catch {
       if (epoch === this.epoch) {
         this.set({
           phase: 'error',
-          message: 'No se pudo completar la solicitud de registro. Comprueba la configuración de correo del proyecto o inténtalo más tarde.'
+          message: 'No se pudo completar la solicitud de registro. Revisa los datos e inténtalo más tarde.'
         })
       }
     } finally {

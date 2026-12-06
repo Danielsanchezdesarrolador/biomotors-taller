@@ -6,15 +6,16 @@ Regla: registrar hallazgos al detectarlos con identificador, evidencia, comporta
 
 | ID | Hallazgo | Prioridad | Estado |
 | --- | --- | --- | --- |
-| UX-001 | Confirmación de alta de cuenta poco explícita | Post-piloto | Pendiente |
-| UX-002 | Cabecera del propietario y mecánico muestra alias de correo en vez de nombre completo | Post-piloto | Pendiente |
-| UX-003 | Formulario de publicación contractual confuso | Post-piloto | Pendiente |
+| UX-001 | Confirmación de alta de cuenta poco explícita | Post-piloto | Candidato privado · aceptación visual pendiente |
+| UX-002 | Cabecera del propietario y mecánico muestra alias de correo en vez de nombre completo | Post-piloto | Candidato privado · aceptación visual pendiente |
+| UX-003 | Formulario de publicación contractual confuso | Post-piloto | Candidato privado · aceptación visual pendiente |
 | UX-004 | Validación visual de datos empresariales | Antes de entrega (decisión titular 06/12) | Integrado y desplegado; aceptación visual específica pendiente |
 | UX-005 | Confirmación explícita de guardado comercial | Antes de entrega (decisión titular 06/12) | Integrado y desplegado; aceptación visual específica pendiente |
-| UX-006 | Explicar dependencia contractual antes de confirmar aviso de privacidad | Post-piloto | Pendiente |
+| UX-006 | Explicar dependencia contractual antes de confirmar aviso de privacidad | Post-piloto | Candidato privado · aceptación visual pendiente |
 | UX-007 | Acceso a inspección multipunto definitiva desde expediente final | Antes de entrega | LIVE · expediente y ZIP4 confirmados por titular |
-| UX-008 | Estados claros de autorización y envío documental | Post-piloto: claridad | Envío cotización PASS |
+| UX-008 | Estados claros de autorización y envío documental | Post-piloto: claridad | Candidato privado · aceptación visual pendiente |
 | UX-009 | Acción de emisión definitiva difícil de encontrar | Antes de entrega | LIVE · aceptación visual reportada |
+| UX-010 | Mejorar densidad y navegación táctil de la PWA del mecánico | Post-piloto | Candidato privado · aceptación visual pendiente |
 
 ## UX-001 — Confirmación de registro
 
@@ -71,3 +72,13 @@ En el recorrido productivo informado por el titular se completó la inspección,
 ## Corte final interno 06/12 — BT-PILOT-FINAL-CLOSE-01
 
 La cabecera técnica del mecánico también muestra alias pese a nombre registrado (UX-002). Densidad visual móvil: oportunidad de compactación post-piloto, no bloqueo funcional. PWA Android aprobada 11/11 en recorrido reportado; iPhone físico diferido. UX-007/009 instalados; ZIP cuatro PDF confirmado por titular. Mantener histórico, no repetir pruebas ni introducir nuevos bloqueos sin causa concreta. [Expediente](https://github.com/Danielsanchezdesarrolador/bytetorque-review/blob/b7cdc17615cc65a743b9f159e9cacdd74635843f/BT-PILOT-FINAL-CLOSE-01/CHECKPOINT.md).
+
+## UX-010 — Densidad móvil de la PWA del mecánico
+
+Origen: al cierre interno del 06/12 se registró que la cabecera, las tarjetas y los espacios consumían demasiada altura en pantalla. Prioridad post-piloto. Alcance: PWA del mecánico.
+
+Criterio de aceptación: cabecera compacta con nombre, rol, taller y plan; menos espacio entre órdenes; lectura de estados y navegación sin desplazamiento horizontal; controles de al menos 44 px y foco visible. Conservar inspección, autoguardado y permisos existentes. Las pruebas responsive no sustituyen aceptación física.
+
+## Candidato BT-POST-PILOT-UX-CLOSE-01
+
+UX-001 deja una respuesta neutral después de una solicitud procesada y distingue los errores. UX-002 prioriza el nombre completo ya expuesto en Auth y usa el perfil propio como alternativa. UX-003 revisa el texto exacto, la huella y la opción de correo antes de publicar. UX-006 muestra los requisitos de contrato y remisión en Aviso de privacidad. UX-008 distingue solicitud, verificación, envío y entrega del PDF según la respuesta de servidor. UX-010 aplica densidad y navegación móvil únicamente al área técnica del mecánico. La aceptación visual y cualquier integración quedan pendientes de Dirección General.

@@ -82,13 +82,24 @@ describe('Official Supabase SDK adapter · mocked client only', () => {
       }
     })
   })
-  it('uses the RLS name or the legacy Auth name without consuming historical fields', async () => {
+  it.each(['user_already_exists', 'email_exists'])('keeps signup neutral for %s', async code => {
+    const { gateway: g, client: c } = fixture()
+    c.auth.signUp.mockResolvedValue({ data: { session: null }, error: { code } } as never)
+    await expect(g.register?.('qa@example.invalid', 'synthetic-password', { fullName:'Paula González' })).resolves.toBeUndefined()
+  })
+  it('uses registered names over aliases, with own profile fallback', async () => {
     const { gateway: g, client: c, query: q } = fixture()
     c.auth.getUser.mockResolvedValue({ data: { user: {
       id: 'a', email_confirmed_at: 'confirmed',
       user_metadata: { full_name: 'Paula González', role: 'owner', date_of_birth: '1997-06-27' }
     } }, error: null } as never)
     expect(await g.getUser()).toEqual({ id: 'a', confirmed: true, displayName: 'Paula González' })
+    q.maybeSingle.mockResolvedValue({ data: { display_name: 'paula.gonzalez' }, error: null })
+    expect(await g.getUser()).toEqual({ id: 'a', confirmed: true, displayName: 'Paula González' })
+    c.auth.getUser.mockResolvedValue({ data: { user: {
+      id: 'a', email_confirmed_at: 'confirmed', user_metadata: {}
+    } }, error: null } as never)
+    expect(await g.getUser()).toEqual({ id: 'a', confirmed: true })
     q.maybeSingle.mockResolvedValue({ data: { display_name: 'María Pérez' }, error: null })
     expect(await g.getUser()).toEqual({ id: 'a', confirmed: true, displayName: 'María Pérez' })
     expect(c.from).toHaveBeenCalledWith('profiles')

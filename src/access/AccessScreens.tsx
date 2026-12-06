@@ -69,6 +69,7 @@ export function AccessScreens({
     onLogin: (email: string, password: string) => void
     registrationEnabled?: boolean
     completed?: boolean
+    registrationError?: boolean
     onRegister?: (email: string, password: string, profile: RegistrationProfile) => void
     content?: ReactNode
   }
@@ -82,6 +83,7 @@ export function AccessScreens({
     [registrationRole, setRegistrationRole] = useState<AccessPresentation>(presentation)
   const realLogin = !!auth?.enabled && page === 'login'
   const realRegistration = !!auth?.enabled && !!auth?.registrationEnabled && page === 'register'
+  const registrationComplete = realRegistration && auth?.completed
   const realVerification = !!auth?.enabled && page === 'verify'
   const realPage = realLogin || realRegistration || realVerification
   const interactive = !!onReviewSubmit ||
@@ -323,14 +325,24 @@ export function AccessScreens({
             </div>
           )}
           <header className="access-card-heading">
-            <h1>{realVerification ? 'Confirmación de correo' : titles[page][0]}</h1>
-            <p>{realRegistration
+            <h1>{registrationComplete ? 'Revisa tu correo' : realVerification ? 'Confirmación de correo' : titles[page][0]}</h1>
+            <p>{registrationComplete ? 'Verificación de correo para continuar con el registro.' : realRegistration
               ? 'Registra tu correo y una contraseña. La confirmación es obligatoria y el acceso al taller requiere autorización posterior.'
               : realVerification
                 ? 'Continúa a tu cuenta para comprobar la verificación de correo.'
                 : titles[page][1]}</p>
           </header>
           {auth?.content}
+          {registrationComplete && <section className="access-registration-result" aria-label="Siguiente paso del registro">
+            <span className="access-registration-icon"><Mail size={22} aria-hidden="true" /></span>
+            <div role="status" tabIndex={-1} ref={node => node?.focus()}>
+              <strong>Solicitud de registro procesada</strong>
+              <p>{auth?.message}</p>
+            </div>
+            <button type="button" className="access-primary" onClick={() => navigate(accessPaths.login)}>
+              Ir a iniciar sesión <ArrowRight aria-hidden="true" />
+            </button>
+          </section>}
           {!auth?.content && (page === 'login' || (page === 'register' && !realRegistration)) && (
             <section className="access-type">
               <strong>{page === 'login' ? 'Acceso para' : 'Tipo de acceso'}</strong>
@@ -363,7 +375,7 @@ export function AccessScreens({
               </div>
             </section>
           )}
-          {!auth?.content &&
+          {!auth?.content && !registrationComplete &&
             (page === 'login' ||
               page === 'register' ||
               page === 'recover' ||
@@ -518,9 +530,9 @@ export function AccessScreens({
                     {(message || (realPage && auth?.message)) && (
                       <p
                         className={
-                          'access-message' + (realPage && !message ? ' auth-login-message' : '')
+                          'access-message' + (realRegistration && auth?.registrationError ? ' access-registration-error' : '') + (realPage && !message ? ' auth-login-message' : '')
                         }
-                        role="status"
+                        role={realRegistration && auth?.registrationError ? "alert" : "status"}
                       >
                         {message || auth?.message}
                       </p>
@@ -531,7 +543,7 @@ export function AccessScreens({
                           ? 'Verificando…'
                           : 'Ingresar'
                         : page === 'register'
-                          ? 'Crear cuenta'
+                          ? auth?.busy ? 'Procesando registro…' : 'Crear cuenta'
                           : page === 'recover'
                             ? 'Enviar enlace de recuperación'
                             : 'Actualizar contraseña',
@@ -569,7 +581,7 @@ export function AccessScreens({
               </p>
             </>
           )}
-          {page === 'register' && (
+          {page === 'register' && !registrationComplete && (
             <p className="access-account-question">
               ¿Ya tienes una cuenta?
               <button type="button" onClick={() => navigate(accessPaths.login)}>

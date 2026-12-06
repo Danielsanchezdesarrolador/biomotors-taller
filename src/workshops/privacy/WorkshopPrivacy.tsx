@@ -11,6 +11,7 @@ const publicSelfreg=import.meta.env.VITE_BT_CLIENT_SELFREG_ENABLED==='true'
 export default function WorkshopPrivacy({controller,workshopId}:{controller:AuthController;workshopId:string}){
   const [digitalContract,setDigitalContract]=useState(import.meta.env.VITE_BT_PILOT_TERMS_ENABLED==='true')
   const [automaticContract,setAutomaticContract]=useState(false)
+  const [contractStatus,setContractStatus]=useState<string>()
   const [state,setState]=useState<PrivacyState|null>(null)
   const [profile,setProfile]=useState<Profile>(blankProfile)
   const [client,setClient]=useState<SupabaseClient|null>(null)
@@ -18,7 +19,7 @@ export default function WorkshopPrivacy({controller,workshopId}:{controller:Auth
   const [busy,setBusy]=useState(false)
   const revision=useRef(0)
   const mutating=useRef(false)
-  async function perform(name:string,args:Record<string,unknown>={},saved=false) {
+  async function perform(name:string,args:Record<string,unknown>={},saved=false,preserveDraft=false) {
     if(mutating.current)return
     mutating.current=true
     const current=++revision.current
@@ -31,12 +32,13 @@ export default function WorkshopPrivacy({controller,workshopId}:{controller:Auth
           if(current===revision.current){
             setDigitalContract(terms?.workshopId!==workshopId||terms.status!=='off')
             setAutomaticContract(terms?.workshopId===workshopId&&terms.automatic===true)
+            setContractStatus(terms?.workshopId===workshopId ? terms.status : undefined)
           }
-        }catch{if(current===revision.current)setDigitalContract(true)}
+        }catch{if(current===revision.current){setDigitalContract(true);setContractStatus(undefined)}}
       }
       if(current!==revision.current)return
       if(response?.workshopId!==workshopId||!Number.isSafeInteger(response.revision)||!Array.isArray(response.history))throw Error('INVALID_RESPONSE')
-      setState(response);setProfile({...blankProfile,...response.profile})
+      setState(response);if(!preserveDraft)setProfile({...blankProfile,...response.profile})
       if (saved) setMessage(name==='bt_privacy_save'?BUSINESS_SAVED_MESSAGE:'Guardado correctamente.')
       if (name === 'bt_privacy_save') window.dispatchEvent(new CustomEvent('bt:workshop-privacy-saved', { detail: workshopId }))
       if(response.operations?.canRead===true){
@@ -58,7 +60,7 @@ export default function WorkshopPrivacy({controller,workshopId}:{controller:Auth
     {message&&<button type="button" onClick={()=>void perform('bt_privacy_read')}>Volver a cargar</button>}</section>
   const userId=controller.getSnapshot().context?.userId
   const operations={...state.operations,canAdmit:publicSelfreg&&state.operations?.canAdmit===true}
-  return <PrivacyView state={{...state,operations}} profile={profile} digitalContract={digitalContract} automaticContract={automaticContract} busy={busy} message={message} onEdit={next=>{setProfile(next);setMessage('')}}
+  return <PrivacyView state={{...state,operations}} profile={profile} digitalContract={digitalContract} automaticContract={automaticContract} contractStatus={contractStatus} onRefreshContract={()=>void perform('bt_privacy_read',{},false,true)} busy={busy} message={message} onEdit={next=>{setProfile(next);setMessage('')}}
     onSave={()=>{try{void perform('bt_privacy_save',{expected:state.revision,p:normalizedProfile(profile)},true)}catch{setMessage('Revisa los campos requeridos, el RUT y los correos electrónicos.')}}}
     onCancel={()=>{setProfile({...blankProfile,...state.profile});setMessage('')}}
     onRequest={()=>void perform('bt_privacy_request',{expected:state.revision,confirmed:true,preview_hash:state.previewHash},true)}

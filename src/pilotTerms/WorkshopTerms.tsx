@@ -122,7 +122,7 @@ export default function WorkshopTerms({ controller, workshop, owner, onAccepted,
     </div>
     {showCard && <section className="bt-terms-card" aria-labelledby="bt-terms-title">
       <header><FileCheck2 aria-hidden="true" /><div>
-        <h1 id="bt-terms-title">Contrato del taller</h1>
+        <h1 id="bt-terms-title" tabIndex={-1}>Contrato del taller</h1>
         {state?.version && <p>Versión {state.version}</p>}
       </div></header>
       {!state && !message && <p role="status">Consultando el estado del contrato…</p>}

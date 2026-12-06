@@ -143,7 +143,7 @@ export function AppShellView({screen,items,search,copy,accountControls,preserveN
             <span className="top-divider" />
             <div className="popover-anchor">
               <button
-                className={'account-trigger'+(copy.personalPlan!==undefined?' personal-account-trigger':'')}
+                className={'account-trigger'+(copy.personalPlan!==undefined?' personal-account-trigger':'')+(accountControls?' private-account-trigger':'')}
                 aria-label="Menú de usuario"
                 type="button"
                 aria-expanded={showAccount}
@@ -166,6 +166,10 @@ export function AppShellView({screen,items,search,copy,accountControls,preserveN
               </button>
               {showAccount && (
                 <div className="top-popover account-popover">
+                  {accountControls&&<div className="account-popover-identity">
+                    <strong>{copy.accountTitle}</strong>
+                    <span>{copy.accountSubtitle}</span>
+                  </div>}
                   {copy.personalPlan!==undefined&&<section className="account-plan-summary" aria-label="Licencia personal y plan del taller">
                     <p>Licencia personal<PlanBadge plan={copy.personalPlan?.effectivePlan??null} text={planLabel(copy.personalPlan)} detail={planDetail(copy.personalPlan)}/></p>
                     <p>Plan del taller actual · {copy.workshopTitle}<PlanBadge plan={copy.accountPlan?.effectivePlan??null} text={planLabel(copy.accountPlan??null)} detail={planDetail(copy.accountPlan??null)}/></p>

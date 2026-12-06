@@ -1,0 +1,6 @@
+.bt-archive-email { display:grid; gap:8px; margin-top:10px; }
+.bt-archive-email-status { padding:10px 12px; border:1px solid #c9daee; border-radius:10px; background:#f3f7fd; color:#16345a; }
+.bt-archive-email-status p { margin:4px 0 0; line-height:1.45; }
+.bt-archive-email-status[data-tone="confirmed"] { background:#eaf8f0; border-color:#b0e5c7; color:#155a42; }
+.bt-archive-email-status[data-tone="error"] { background:#fff0f0; border-color:#f2c3ca; color:#8e2136; }
+.bt-archive-email-actions { display:flex; flex-wrap:wrap; gap:8px; }

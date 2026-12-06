@@ -1,0 +1,45 @@
+.personal-home.bt-mechanic-workspace > .bt-mechanic-header {
+ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px 18px;
+ padding: max(10px,env(safe-area-inset-top)) max(16px,calc((100vw - 1100px)/2)) 10px;
+}
+.bt-mechanic-header .bt-brand { max-width:150px; }
+.bt-mechanic-identity { min-width:0; overflow-wrap:anywhere; }
+.bt-mechanic-identity > strong { font-size:1.05rem; }
+.bt-mechanic-identity p { display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; font-size:.88rem; }
+.bt-mechanic-workspace .auth-session-controls { display:flex; flex-wrap:wrap; gap:6px; }
+.personal-home.bt-mechanic-workspace button { margin:0; min-height:44px; touch-action:manipulation; }
+.personal-home.bt-mechanic-workspace > .bt-mechanic-orders {
+ margin:0 auto; padding:10px 16px max(16px,env(safe-area-inset-bottom));
+}
+.bt-mechanic-orders .cp04-private .cp04-heading { min-height:0; padding:10px 12px; margin:0; }
+.bt-mechanic-orders .cp04-private .cp04-heading::before { min-height:0; }
+.bt-mechanic-orders .cp04-private .cp04-heading h1 { margin:4px 0; font-size:clamp(22px,3vw,28px); }
+.bt-mechanic-orders .cp04-private .cp04-heading > p { margin:0; }
+.bt-mechanic-orders .cp04-private .cp04-layout { gap:10px; }
+.bt-mechanic-orders .cp04-private .cp04-panel { margin-block:6px; padding:10px; }
+.bt-mechanic-orders .cp04-private .cp04-order { padding:8px; min-height:72px; width:100%; }
+.bt-mechanic-orders .cp04-private .cp04-orders { gap:6px; }
+.bt-mechanic-orders .cp04-private .cp04-quick-actions { gap:6px; margin-block:8px; }
+.bt-mechanic-orders .cp04-overview > summary { min-height:44px; align-content:center; }
+.bt-mechanic-orders .cp04-private .cp04-overview .cp04-metrics { gap:6px; margin-block:6px; }
+.bt-mechanic-orders .cp04-private .cp04-metric { padding:8px; min-height:0; }
+.bt-mechanic-orders .cp04-private .cp04-list-heading { margin-block-end:8px; }
+@media (max-width:760px) {
+ .personal-home.bt-mechanic-workspace > .bt-mechanic-header {
+  grid-template-columns:minmax(0,1fr) auto;
+  padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));
+ }
+ .bt-mechanic-header .bt-brand { width:126px; grid-column:1; grid-row:1; }
+ .bt-mechanic-identity { grid-column:1 / -1; grid-row:2; }
+ .bt-mechanic-workspace .auth-session-controls { grid-column:2; grid-row:1; justify-content:end; }
+ .bt-mechanic-workspace .auth-session-controls button { padding:6px 9px; font-size:.78rem; }
+ .personal-home.bt-mechanic-workspace > .bt-mechanic-orders { padding-inline:8px; }
+ .bt-mechanic-orders .cp04-private .cp04-orders { max-height:none; overflow:visible; }
+ .bt-mechanic-orders .cp04-private .cp04-heading > p { max-width:100%; }
+}
+@media (max-width:380px) {
+ .personal-home.bt-mechanic-workspace > .bt-mechanic-header { grid-template-columns:1fr; }
+ .bt-mechanic-workspace .auth-session-controls { grid-column:1; grid-row:3; justify-content:start; }
+}
+
+.bt-mechanic-area-title { margin:0 0 5px 2px; font-size:.9rem; line-height:1.3; color:#173b63; }

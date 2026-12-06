@@ -1546,3 +1546,25 @@
 }
 .official-setting>.access-users-trigger{min-height:44px;font:inherit;font-size:12px;padding:9px;border:1px solid #bcd7fc;border-radius:9px;background:#eaf3ff;color:#005fdf;cursor:pointer}.access-users-dialog{width:min(560px,calc(100% - 28px));max-height:calc(100svh - 40px);overflow:auto;box-sizing:border-box;border:1px solid #bcd6f8;border-radius:24px;padding:24px;background:#fbfdff;color:#0b2145;box-shadow:0 20px 65px #061b3950}.access-users-dialog::backdrop{background:#061b3966}.access-users-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.access-users-dialog h2{margin:0;font-size:23px}.access-users-dialog>header button{min-height:44px;font:inherit;border:1px solid #bfd7fa;border-radius:10px;background:#eaf3ff;color:#005fdf;padding:9px 15px;cursor:pointer}.access-users-dialog .access-users-preparation p{font-size:15px!important}.access-users-dialog .access-users-preparation dl>div{padding:12px;font-size:14px}.access-users-dialog .access-users-preparation small{font-size:12px}.access-users-dialog .access-users-preparation>button{font-size:15px;padding:11px}
 @media(max-width:600px){.access-users-dialog{padding:20px}.access-users-dialog h2{font-size:20px}}
+
+.access-registration-result {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 24px);
+  color: #122747;
+  background: #f0f6ff;
+  border: 1px solid #c6dbf8;
+  border-radius: 16px;
+}
+.access-registration-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #daeaff;
+  color: #0758bd;
+}
+.access-registration-result p { margin: 6px 0 0; line-height: 1.55; }
+.access-registration-result .access-primary { justify-self: start; }
+.access-message.access-registration-error { background: #fff0f0; color: #8e2136; }

@@ -6,9 +6,9 @@ import './privacy.css'
 
 export const BUSINESS_SAVED_MESSAGE = 'Datos comerciales guardados correctamente.'
 
-export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTerms,busy,message,registration,digitalContract,automaticContract}:{
+export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTerms,busy,message,registration,digitalContract,automaticContract,contractStatus,onRefreshContract}:{
   state:PrivacyState;profile:Profile;onEdit:(profile:Profile)=>void;onSave:()=>void;onCancel:()=>void;
-  onRequest:()=>void;onTerms:(rev:number,ref:string,version:string,digest:string)=>void;busy:boolean;message:string;registration?:ReactNode;digitalContract?:boolean;automaticContract?:boolean
+  onRequest:()=>void;onTerms:(rev:number,ref:string,version:string,digest:string)=>void;busy:boolean;message:string;registration?:ReactNode;digitalContract?:boolean;automaticContract?:boolean;contractStatus?:string;onRefreshContract?:()=>void
 }) {
   const [page,setPage]=useState<'data'|'notice'|'registration'>('data')
   const [confirm,setConfirm]=useState(false)
@@ -37,6 +37,8 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
   const progress = Math.round(complete*100/total)
   const notice=state.notice
   const approved=notice?.status==='approved'
+  const contractPending=automaticContract&&contractStatus!=='accepted'
+  const canConfirmNotice=!automaticContract||Boolean(state.complete&&state.templateApproved&&!contractPending)
   const noticeTitle=approved?'Aprobado':notice?.status==='pending'?'Pendiente de aprobación':notice?.status==='superseded'?'Sustituido':state.complete?'Borrador':'Incompleto'
   const steps = [
     ['Datos empresariales completos',state.complete],['Aviso de privacidad aprobado',approved],
@@ -45,7 +47,7 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
   const text=notice?.status==='superseded'?state.preview:notice?.rendered??state.preview
   const showContract=()=>{
     const title=document.getElementById('bt-terms-title')
-    if(title)title.scrollIntoView({block:'start'})
+    if(title){title.focus({preventScroll:true});title.scrollIntoView({block:'start'})}
     else document.getElementById('bt-workshop-terms-receipts')?.click()
   }
   return <div className="bt-privacy">
@@ -129,10 +131,25 @@ export function PrivacyView({state,profile,onEdit,onSave,onCancel,onRequest,onTe
           <header><Store aria-hidden/><div><strong>{state.profile.name}</strong><p>{state.profile.address}</p></div></header>
           {text.split('\n\n').map((section,index)=>index===0?<h3 key={index}>{section}</h3>:<p key={index}>{section}</p>)}
         </article>:<p>Guarda los datos empresariales para generar el borrador.</p>}
-        {digitalContract&&<Button onClick={showContract}>Consultar contrato del taller</Button>}
+        {automaticContract&&!approved ? <section className="bt-privacy-prerequisites" aria-label="Requisitos para confirmar el aviso">
+          <h3>Antes de confirmar el aviso</h3>
+          <ul>
+            <li>Datos empresariales · {state.complete?'Guardados':'Completa y guarda los datos del taller'}</li>
+            <li>Plantilla de privacidad · {state.templateApproved?'Aprobada':'Pendiente de aprobación'}</li>
+            <li>Contrato y remisión del comprobante · {contractStatus==='accepted'?'Confirmados por el servidor':
+              contractStatus==='delivery_pending'?'Aceptación registrada. Falta confirmar la remisión':
+              contractStatus==='profile_changed'?'Revisa los datos empresariales y vuelve al contrato':
+              contractStatus==='required'?'Pendiente de revisar y aceptar el contrato':'Estado pendiente de comprobar'}</li>
+          </ul>
+          <p>La confirmación del aviso y la autorización técnica de autorregistro son pasos separados.</p>
+          <div className="bt-privacy-actions">
+            {digitalContract&&<Button onClick={showContract}>Consultar contrato del taller</Button>}
+            <Button disabled={busy} onClick={onRefreshContract}>Comprobar requisitos</Button>
+          </div>
+        </section> : digitalContract&&<Button onClick={showContract}>Consultar contrato del taller</Button>}
         {(!notice||notice.status==='superseded')&&state.previewHash&&<div className="bt-privacy-actions">
           <label className="bt-privacy-check"><input checked={confirm} type="checkbox" onChange={e=>setConfirm(e.target.checked)}/> Confirmo los datos mostrados y este texto exacto.</label>
-          <Button variant="primary" disabled={busy||!confirm} onClick={onRequest}>{automaticContract ? 'Confirmar aviso' : 'Confirmar y solicitar aprobación'}</Button>
+          <Button variant="primary" disabled={busy||!confirm||!canConfirmNotice} onClick={onRequest}>{automaticContract ? 'Confirmar aviso' : 'Confirmar y solicitar aprobación'}</Button>
         </div>}
       </Surface>
     </div>}

@@ -275,6 +275,7 @@ export function RealAccess({
         busy,
         registrationEnabled,
         completed: state.phase === 'registration-sent',
+        registrationError: state.phase === 'error',
         onRegister: (email, password, profile) => {
           if (registrationEnabled) void controller.register(email, password, profile)
         },

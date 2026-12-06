@@ -39,11 +39,15 @@ export function supabaseGateway(client: SupabaseClient): AuthGateway {
       check(error)
       if (!data.user) return null
       // Private profile data is display-only; authorization still comes from RLS memberships.
-      let displayName = visibleAccountName(data.user.user_metadata?.full_name)
+      const registeredName = visibleAccountName(data.user.user_metadata?.full_name)
+      let displayName = registeredName?.includes(' ') && !registeredName.includes('@') ? registeredName : undefined
       try {
         const profile = await client.from('profiles').select('display_name')
           .eq('user_id', data.user.id).maybeSingle()
-        if (!profile.error) displayName = visibleAccountName(profile.data?.display_name) ?? displayName
+        const profileName = visibleAccountName(profile.data?.display_name)
+        if (!displayName && !profile.error && profileName?.includes(' ') && !profileName.includes('@')) {
+          displayName = profileName
+        }
       } catch { /* A missing profile must not invalidate a confirmed session. */ }
       return { id: data.user.id, confirmed: !!data.user.email_confirmed_at,
         ...(displayName ? { displayName } : {}) }
@@ -63,6 +67,8 @@ export function supabaseGateway(client: SupabaseClient): AuthGateway {
           data: { full_name: personal.fullName }
         }
       })
+      // Some Auth configurations return a duplicate error instead of an obfuscated response.
+      if (error && !data.session && ['user_already_exists', 'email_exists'].includes(error.code ?? '')) return
       check(error)
       // Refuse an immediate session: the hosted project must require email confirmation.
       if (data.session) {
