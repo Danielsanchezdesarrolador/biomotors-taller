@@ -5,8 +5,22 @@
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** BT-STAGING-LAB-01 / BT-LAB-SECURITY-01 / LAB-B aceptado offline. LAB-C preparado y pendiente de autorización.
+**Bloque vigente:** LAB-C fundación 4/4 instalada; ACL FIX local acreditado, RemainingDB pausado por PC custodio. Zero Downtime D y correcciones piloto en preparación paralela.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
+
+## 07/12/2026 — CONTINUIDAD VIGENTE: LAB-C, ZERO DOWNTIME Y PILOTO
+
+**Este corte prevalece sobre los pendientes históricos incompatibles de LAB-C y prioridad postpiloto.** Actualización exclusivamente documental, sin despliegue ni cambios técnicos.
+
+- LAB-A y LAB-B: PASS offline en su alcance; WebKit Windows físico PASS. Catálogo inicial alojado de solo lectura PASS. Fundación SQL 01–04 instalada y confirmada mediante recibo `FOUNDATION_ONLY_POSTCATALOG_PASS`. Evidencias originales y SHA-256 contrastados: 15 tablas propias, RLS 15/15, FORCE RLS 12/15, 21 políticas y 29 funciones catalogadas (27 propias y 2 Auth). Acreditación estructural, no aceptación funcional A/B.
+- RemainingDB original detenido por guarda ACL documental. Rollback confirmado por lectura directa: fundación preservada, cero usuarios Auth, buckets, objetos y funciones documentales nuevas en ese corte. Corrección ACL validada en PostgreSQL 17 aislado, 297 funciones cotejadas según evidencia Codex; instalación alojada pendiente. Incidencias y soluciones en Toolkit privado; no repetir fundación, LAB-A/B ni verificaciones válidas.
+- Reanudación: `RemainingDB` desde el expediente ACL FIX fijado, solo en PC custodio y con disponibilidad, costo incremental USD 0 y guardas de destino confirmados. En caso de acuse incierto, conciliar catálogo antes de repetir escrituras. Después EdgeAndStorage, configuración Render/Cloudflare, VerifyHosted, aceptación ISO-01–08 y cierre/hibernación BT-GOV-02. No abrir acceso público ni correo real. `LAB_OFFLINE_READY=true`; `LAB_INSTALL_READY=false`, `LAB_INSTALLED=false`, `LAB_HOSTED_VALIDATED=false`, `LAB_ACTIVATION_READY=false`.
+- Dirección General informa indisponibilidad temporal del PC custodio. Instalación Lab pausada; desarrollo aislado continúa. Estado activo/hibernado del proveedor no reconsultado. Candidato Lab congelado; no incorporar cambios de otros agentes antes de conciliación BT-GOV-01.
+- Codex 01: reanudar preparación de Zero Downtime desde piloto D (A–C PASS histórico, D FAIL_STOPPED_BASELINE). Sin repetir A–C ni instalar cambios alojados. Codex 02: BT-PILOT-OPERATIONAL-FIX-01, mandato comunicado por DG, entrega pendiente de verificación: confirmación temprana del correo del cliente, revisión/aceptación de datos por taller, conservar selector de documentos existente y PDF multipunto borrador/definitivo de una página para nuevas emisiones, sin alterar originales. Candidatos independientes; no integrar ni desplegar por esta actualización.
+- Backlog conservado: mensaje de alta y confirmación de correo, nombre real del propietario, menú de configuración funcional, cierre definitivo de cuenta, navegación R3, Android Premium y Agenda. No ampliar automáticamente el candidato activo. Observaciones del piloto aportadas por DG no equivalen a aceptación integral de Ignacio.
+- Chat central: Dirección Técnica General, LAB-C y coordinación de pendientes; chats especializados para Zero Downtime y piloto. Producción estable y Auto-Deploy OFF conforme al último corte acreditado, sin nueva verificación ni despliegue. DTK-PROCEDURE-REUSE-01, BT-GOV-01/02/03 y BT-RESOURCE-EFFICIENCY-01 vigentes. LOG-AUDIT-01 pendiente post-LAB-C; sin auditorías generales redundantes.
+
+[Checkpoint de continuidad privado](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/20790792155c02994ebdcbf8a9d7b5fbbefc5ab8/06-evidencias/BT-STAGING-LAB-01-LAB-C-COMPLETION-01/CHECKPOINT.md) · [Índice de evidencias privado](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/20790792155c02994ebdcbf8a9d7b5fbbefc5ab8/EVIDENCE-INDEX.md).
 
 ## 07/12/2026 — BT-STAGING-LAB-01-LAB-C-FINAL-01
 
@@ -581,15 +595,15 @@ Resultado final esperado: **BYTETORQUE_SAAS_PHASE_1_OPERATIONAL_PASS**. Emitir s
 
 | Bloque | Proyecto | Estado |
 |---|---|---|
-| BT-STAGING-LAB-01 | Laboratorio permanente independiente | Planificado |
-| BT-LAB-SECURITY-01 | Seguridad y aislamiento del laboratorio | Planificado |
-| BT-ZERO-DOWNTIME-01 | Despliegues con continuidad operativa | Suspendido temporalmente, no cancelado |
+| BT-STAGING-LAB-01 | Laboratorio permanente independiente | Fundación 4/4; RemainingDB ACL FIX pendiente de ejecución |
+| BT-LAB-SECURITY-01 | Seguridad y aislamiento del laboratorio | LAB-A/B offline PASS; aceptación alojada pendiente |
+| BT-ZERO-DOWNTIME-01 | Despliegues con continuidad operativa | Preparación reanudada desde D; A–C PASS histórico |
 | BT-ANTIABUSE-01 | Sistema antiabuso avanzado | Planificado |
 | BT-SECURITY-CENTER-01 | ByteTorque Security Center | Planificado |
 | BT-DEVOPS-01 | Automatización avanzada | Planificado |
 | BT-PAYMENTS-FLOW-01 | Pasarela de pagos Flow | Planificado |
 | R3 Premium | Evolución visual | Planificado |
-| BT-MP-PDF-COMPACT-01 | Optimización del PDF multipunto | Diferido |
+| BT-MP-PDF-COMPACT-01 | Optimización del PDF multipunto | Corrección de una página priorizada en BT-PILOT-OPERATIONAL-FIX-01; candidato pendiente |
 | Agenda avanzada | Evolución de agenda | Diferido |
 | Lanzamiento comercial | Apertura comercial general | Planificado |
 
