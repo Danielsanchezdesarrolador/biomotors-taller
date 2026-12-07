@@ -8,6 +8,12 @@
 **Bloque vigente:** BT-STAGING-LAB-01 / BT-LAB-SECURITY-01 / LAB-B aceptado offline. LAB-C preparado y pendiente de autorización.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
+## 07/12/2026 — BT-STAGING-LAB-01-LAB-C-FINAL-01
+
+Se incorpora la línea base acreditada de Supabase Lab activo y vacío y la capacidad reportada de Render y Cloudflare. Candidato congelado `b927275fd3659e382e1c9b92c72b94f9a71f9089`, árbol `ec8e95d9a355348339a0b98c8a96e8a7b5c44834`. Cuatro lotes de fundación validados localmente. Pendientes de lectura y conciliación del catálogo alojado, instalación y validación alojada. `LAB_OFFLINE_READY=true`, `LAB_INSTALL_READY=false`, `LAB_INSTALLED=false`, `LAB_HOSTED_VALIDATED=false` y `LAB_ACTIVATION_READY=false`.
+
+BT-GOV-01, BT-GOV-02 y BT-GOV-03 quedaron formalizados en las reglas permanentes. El preflight en el PC custodio continúa bajo la autorización de LAB-C. La apertura privada exige autorización separada. [Expediente privado](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/ba999ed0c0fcccbcde2153e3930c029e16af3115/BT-STAGING-LAB-01-LAB-C-FINAL-01)
+
 ## 07/12/2026 — BT-RESOURCE-EFFICIENCY-01 · Política permanente en BT-DEVOPS-01
 
 Bloque planificado. Registro documental completado y protocolo BT-DEVOPS-01-LOG-AUDIT-01 preparado. Ejecutar la auditoría de solo lectura inmediatamente después del cierre acreditado de LAB-C, sin afectar LAB-C y respetando la prioridad de Zero Downtime. La ejecución técnica de cualquier optimización requiere candidato separado, validación en Lab y autorización expresa de Dirección General.

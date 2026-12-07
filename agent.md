@@ -1,3 +1,11 @@
+## BT-GOV-01, BT-GOV-02 y BT-GOV-03 — Gobernanza operativa de Lab
+
+- **BT-GOV-01.** Antes de cada ventana, fijar el SHA y árbol de main vigentes, y contrastarlos con los del candidato. Las integraciones visuales y de navegación actualizan la referencia de la próxima prueba. Conservar candidato y evidencia inmutables. Reconciliar divergencias y validar solo el delta afectado. Este control no activa Auto-Deploy.
+- **BT-GOV-02.** Al concluir cada prueba alojada, cerrar ingreso y productores de Lab, drenar operaciones pendientes y conservar evidencias y recuperación. Pausar o suspender exclusivamente Render Lab y Supabase Lab si su mecanismo y dependencias lo permiten. Confirmar el cierre efectivo mediante recibo. Sin borrados, tráfico de mantenimiento ni cambios productivos.
+- **BT-GOV-03.** Cuando un requisito entre en conflicto con la integridad, seguridad, RLS, cuotas o licencias, registrar requisito, evidencia, impacto y alternativas. Obtener decisión expresa de Dirección General antes de sustituir, reducir u omitir funcionalidad.
+
+Plan Free y USD 0 incremental. Producción y BIOMOTORS conservan prioridad. Aplicar validación proporcional al impacto y preservar el cierre de la auditoría DevOps hasta después de LAB-C.
+
 ## BT-RESOURCE-EFFICIENCY-01 — Política permanente de BT-DEVOPS-01
 
 Decisión de Dirección General, 07/12/2026. Codex 01 debe medir cuotas, consumo y costo marginal antes de proponer optimizaciones. Distinguir métricas por entorno, cuenta, período, unidad, fuente y versión. Atribuir excesos solo con evidencia causal y registrar límites de retención y cobertura. Conservar capacidad de planes gratuitos, seguridad, disponibilidad, integridad y experiencia de usuario.
