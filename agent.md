@@ -1,3 +1,11 @@
+## BT-RESOURCE-EFFICIENCY-01 — Política permanente de BT-DEVOPS-01
+
+Decisión de Dirección General, 07/12/2026. Codex 01 debe medir cuotas, consumo y costo marginal antes de proponer optimizaciones. Distinguir métricas por entorno, cuenta, período, unidad, fuente y versión. Atribuir excesos solo con evidencia causal y registrar límites de retención y cobertura. Conservar capacidad de planes gratuitos, seguridad, disponibilidad, integridad y experiencia de usuario.
+
+Preservar RLS, ACL, MFA, autenticación, originales y trazabilidad contractual. Una sustitución de registros críticos del proveedor exige análisis de cobertura previo. Mantener Auto-Deploy OFF. Evitar cargas artificiales y envíos reales de QA. Candidatos de optimización separados, validados en Lab y autorizados expresamente por Dirección General.
+
+La auditoría de solo lectura BT-DEVOPS-01-LOG-AUDIT-01 comienza tras el cierre acreditado de LAB-C, sin interferir con LAB-C y respetando la prioridad de Zero Downtime.
+
 ## 06/12/2026 — BT-PILOT-PHASE2-TRANSITION-01 — RESOLUCIÓN VIGENTE DE DIRECCIÓN GENERAL
 
 **FASE 1: DESARROLLO DE LA PRIMERA ENTREGA DEL PILOTO FINALIZADO. FASE 2: EVOLUCIÓN Y CONTINUIDAD OPERATIVA INICIADA.** El fundador da por terminado el desarrollo del piloto y asume personalmente la incorporación de Ignacio/BIOMOTORS. La entrega, aceptación real del cliente y prueba física iPhone siguen como seguimiento operativo; no se declaran realizadas sin evidencia. No bloquear por ellas la preparación del laboratorio. El piloto continúa disponible en producción.

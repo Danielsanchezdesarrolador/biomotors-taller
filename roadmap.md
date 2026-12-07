@@ -1,3 +1,20 @@
+## 07/12/2026 — BT-RESOURCE-EFFICIENCY-01 · Política permanente en BT-DEVOPS-01
+
+Bloque planificado. Registro documental completado y protocolo BT-DEVOPS-01-LOG-AUDIT-01 preparado. Ejecutar la auditoría de solo lectura inmediatamente después del cierre acreditado de LAB-C, sin afectar LAB-C y respetando la prioridad de Zero Downtime. La ejecución técnica de cualquier optimización requiere candidato separado, validación en Lab y autorización expresa de Dirección General.
+
+**Lectura base del panel Supabase Free, 06/12/2026, previa a la reactivación de Lab.** Valores aportados por Dirección General. El exceso de Log Ingestion requiere diagnóstico causal respaldado por evidencia. Periodo exacto, retención y contribución por origen quedan por contrastar.
+
+| Métrica | Uso / cuota reportados |
+| --- | --- |
+| Log Ingestion | 1.60 / 1 GB |
+| Log Query | 16.6 / 100 GB |
+| Egress | 0.26 / 5 GB |
+| Database | 41 / 500 MB |
+| MAU | 12 / 50,000 |
+| Storage | 0.00 / 1 GB |
+
+[Expediente privado de preparación](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/1b0050e0aa9791aa045ddbec2a8030e460cfa769/BT-DEVOPS-01-LOG-AUDIT-01)
+
 ## 06/12/2026 — BT-STAGING-LAB-01-LAB-B-OFFICIAL-CLOSE-01
 
 Dirección Técnica acredita `LAB_OFFLINE_READY=true` y `LAB_WEBKIT_WIN_PS51_PASS`. Candidato congelado `b927275fd3659e382e1c9b92c72b94f9a71f9089`. `LAB_INSTALL_READY=false` y `LAB_ACTIVATION_READY=false`. LAB-C cuenta con preflight preparado para ByteTorque Lab y requiere autorización específica de Dirección General. [Checkpoint y pines](docs/checkpoints/CHECKPOINT_BT_STAGING_LAB_01_LAB_B_OFFICIAL_CLOSE_20261206.md)
