@@ -1,3 +1,23 @@
+## 08/12/2026 — LAB-C: backend instalado, continuidad vigente
+
+Este corte actualiza exclusivamente el estado del laboratorio; las ventanas de piloto y Zero Downtime conservan sus puertas y autorizaciones independientes. [Checkpoint técnico y originales inmutables](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/c3013b9041fcc168ff2b04d417193ff9bc60c83f/06-evidencias/BT-STAGING-LAB-01-LAB-C-COMPLETION-01/CHECKPOINT.md).
+
+| Componente | Estado acreditado |
+|---|---|
+| Fundación 01–04 y RemainingDB | COMMIT físico reportado |
+| Storage | 4/4 privados; readback PASS |
+| Empaquetado y CLI | PASS físico Windows PS5.1; CLI 2.122.1 |
+| Edge | 19/19 ACTIVE versión 1; JWT 19/19 según mapa, consulta directa |
+| Siembra sintética | Auth 2/2 confirmados y talleres 2/2, consulta directa |
+| Render/Cloudflare privado | Pendiente, encargo de preparación comunicado |
+| VerifyHosted, ISO-01–08 y cierre/hibernación | Pendientes |
+
+Recibo SyntheticResume reportado SHA-256 `1a71d421ba5625bd69fd607199950ef5a09c8229bea27504f85c6fe74d14ef26`; no se leyó ni recalculó el archivo local. DPAPI CurrentUser operativa en la siembra, reutilización posterior pendiente. Candidato `b927275fd3659e382e1c9b92c72b94f9a71f9089` / árbol `ec8e95d9a355348339a0b98c8a96e8a7b5c44834`. Backend instalado no equivale a LAB_INSTALLED, LAB_HOSTED_VALIDATED o LAB_ACTIVATION_READY; esos indicadores integrales siguen false.
+
+Errores y soluciones: ACL heredada (DTK-ERR-103), PATH/CA/credencial (ERR-077/104), Node /tmp Windows (helper acreditado ERR-102), arrays REST PS5.1 (Storage readback), token restringido sobrescribiendo CLI (ERR-109), entrada vacía de credencial sintética (ERR-110, generación automática y DPAPI). No pegar registros de errores como comandos ni interrumpir por ausencia de salida de despliegue sin conciliar inventario. No repetir SQL, Storage, paquetes, Edge, seed o pruebas ya acreditadas.
+
+Regla permanente DG: antes de diseñar o ejecutar toda instalación, migración o despliegue consultar [Development Toolkit](https://github.com/Danielsanchezdesarrolador/development-toolkit), recuperar original aprobado y reutilizarlo literalmente mediante un único .ps1 ejecutado con -NoProfile -ExecutionPolicy Bypass -File en Windows PowerShell 5.1. Sin wrappers, contratos ni pasos intermedios inventados. Conservar hashes, alcance y evidencia, no guardar credenciales en Git. No reejecutar etapas comprometidas. Mantener Auto-Deploy OFF, productores cerrados y producción intacta. Siguiente puerta: Render/Cloudflare exclusivo LAB y validación integral; no concede autorización de despliegue productivo.
+
 ## BT-GOV-01, BT-GOV-02 y BT-GOV-03 — Gobernanza operativa de Lab
 
 - **BT-GOV-01.** Antes de cada ventana, fijar el SHA y árbol de main vigentes, y contrastarlos con los del candidato. Las integraciones visuales y de navegación actualizan la referencia de la próxima prueba. Conservar candidato y evidencia inmutables. Reconciliar divergencias y validar solo el delta afectado. Este control no activa Auto-Deploy.
