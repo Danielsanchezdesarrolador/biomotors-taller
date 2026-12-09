@@ -1,13 +1,22 @@
-## 08/12/2026 — BT-STAGING-LAB-01 / LAB-C: cierre operativo definitivo por DG
+## 08/12/2026 — ROADMAP VIGENTE: LAB 100 % completado; desarrollo funcional activo
 
-**Corte vigente; prevalece sobre las instrucciones históricas de continuar instalación, verificación integral o hibernación de este bloque.** Dirección General confirma que LAB está operativo y funciona, y cierra la etapa de instalación y puesta en servicio. El laboratorio privado queda disponible para desarrollo y QA sintética. No se apaga, elimina, reinstala ni se reabre por rutina. No ejecutar nuevos verificadores ni encargar nuevas correcciones de este cierre.
+Este corte de Dirección General prevalece sobre el historial anterior de LAB y el orden de sus dependencias.
 
-- Backend SQL/Storage/Edge y semilla sintética acreditados en su alcance; Render LIVE, portal privado con banner LAB visible y transporte autenticado HTTP 200, marcador Worker y readback Render acreditados. Se conserva la configuración vigente sin cambios ni nuevas consultas alojadas en este cierre.
-- La atestación AST y el cierre ISO integral no están acreditados. El último ejecutor de cierre focalizado se detuvo durante preparación local; no se identifica la causa exacta. `LAB_ACTIVATION_READY=false` y `LAB_HOSTED_VALIDATED=false` se preservan como indicadores técnicos, no se declara PASS integral. Los controles residuales quedan registrados en BT-LAB-SECURITY-01 y las puertas de cambios concretos, sin repetir instalaciones ni evidencias aprobadas.
-- Mantener Access privado, gateway TRUE, Auto-Deploy OFF, correo real OFF y SELFREG público OFF. Usar datos exclusivamente sintéticos. Producción y BIOMOTORS fuera de alcance; este cierre no autoriza promoción, migraciones ni despliegues. Zero Downtime y piloto conservan sus puertas independientes.
-- [Registro técnico de cierre y evidencias](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/3f44759152ba1ede6eff1556139323048f267e2b/06-evidencias/BT-STAGING-LAB-01-LAB-C-COMPLETION-01/CHECKPOINT.md).
+| Hito | Estado oficial |
+|---|---|
+| BT-STAGING-LAB-01 / Instalación y Puesta en Marcha de LAB | **COMPLETADO AL 100 % — CERRADO Y OPERATIVO** desde el 08/12/2026. [LAB privado](https://lab.bytetorque.cl), desarrollo y validación aislados. |
+| Desarrollo funcional del SaaS sobre LAB | **ACTIVO — siguiente hito.** Iniciar con las dos mejoras puntuales de BIOMOTORS indicadas abajo. |
+| BT-LAB-SECURITY-01 | Backlog opcional futuro de endurecimiento, independiente del cierre de LAB; no es requisito ni condición de dicho hito. |
 
-## 08/12/2026 — LAB-C: backend instalado, continuidad vigente
+### Prioridad funcional inmediata
+1. Adelantamiento de la confirmación de correo del cliente en el flujo BIOMOTORS.
+2. Eliminación de los tres PDF sobrantes del flujo documental, sin eliminar originales históricos ni modificar producción directamente.
+
+Desarrollar y validar ambas mejoras en LAB. Cualquier promoción a producción conserva su autorización independiente; piloto y Zero Downtime conservan sus expedientes y puertas propias. Auto-Deploy OFF; correo real y SELFREG público OFF en LAB. Hibernación Render LAB obligatoria al terminar pruebas, reanudar cuando se use; disciplina USD 0 y control de ingesta de logs.
+
+[Acta definitiva de cierre y lecciones](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/d905fb31766a524c31bf62032ce5f0b8bae13ed9/06-evidencias/BT-STAGING-LAB-01-LAB-C-COMPLETION-01/CHECKPOINT.md). No reabrir instalación ni repetir pruebas ya acreditadas.
+
+## Historial — 08/12/2026: LAB-C backend instalado, continuidad de aquel corte
 
 Este corte actualiza exclusivamente el estado del laboratorio; las ventanas de piloto y Zero Downtime conservan sus puertas y autorizaciones independientes. [Checkpoint técnico y originales inmutables](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/c3013b9041fcc168ff2b04d417193ff9bc60c83f/06-evidencias/BT-STAGING-LAB-01-LAB-C-COMPLETION-01/CHECKPOINT.md).
 
