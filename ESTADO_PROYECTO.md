@@ -5,9 +5,18 @@
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** LAB-C backend SQL/Storage/Edge/seed acreditado; Render/Cloudflare privado y validación integral pendientes. Los candidatos y puertas independientes de piloto y Zero Downtime se conservan. INSTALL_READY=false; PRODUCTION_READY=false.
+**Bloque vigente:** LAB-C cerrado operativamente por Dirección General; laboratorio privado en servicio. Certificación ISO y atestación integral pendientes en BT-LAB-SECURITY-01. Piloto y Zero Downtime conservan puertas independientes. INSTALL_READY=false; PRODUCTION_READY=false.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
+
+## 08/12/2026 — BT-STAGING-LAB-01 / LAB-C: cierre operativo definitivo por DG
+
+**Corte vigente; prevalece sobre las instrucciones históricas de continuar instalación, verificación integral o hibernación de este bloque.** Dirección General confirma que LAB está operativo y funciona, y cierra la etapa de instalación y puesta en servicio. El laboratorio privado queda disponible para desarrollo y QA sintética. No se apaga, elimina, reinstala ni se reabre por rutina. No ejecutar nuevos verificadores ni encargar nuevas correcciones de este cierre.
+
+- Backend SQL/Storage/Edge y semilla sintética acreditados en su alcance; Render LIVE, portal privado con banner LAB visible y transporte autenticado HTTP 200, marcador Worker y readback Render acreditados. Se conserva la configuración vigente sin cambios ni nuevas consultas alojadas en este cierre.
+- La atestación AST y el cierre ISO integral no están acreditados. El último ejecutor de cierre focalizado se detuvo durante preparación local; no se identifica la causa exacta. `LAB_ACTIVATION_READY=false` y `LAB_HOSTED_VALIDATED=false` se preservan como indicadores técnicos, no se declara PASS integral. Los controles residuales quedan registrados en BT-LAB-SECURITY-01 y las puertas de cambios concretos, sin repetir instalaciones ni evidencias aprobadas.
+- Mantener Access privado, gateway TRUE, Auto-Deploy OFF, correo real OFF y SELFREG público OFF. Usar datos exclusivamente sintéticos. Producción y BIOMOTORS fuera de alcance; este cierre no autoriza promoción, migraciones ni despliegues. Zero Downtime y piloto conservan sus puertas independientes.
+- [Registro técnico de cierre y evidencias](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/3f44759152ba1ede6eff1556139323048f267e2b/06-evidencias/BT-STAGING-LAB-01-LAB-C-COMPLETION-01/CHECKPOINT.md).
 
 ## 08/12/2026 — LAB-C: backend instalado, continuidad vigente
 
