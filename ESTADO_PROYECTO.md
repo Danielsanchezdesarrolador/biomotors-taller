@@ -1,13 +1,32 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 08/12/2026<br>
+**Fecha de actualización:** 10/12/2026<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** LAB 100 % CERRADO Y OPERATIVO desde 08/12/2026. Desarrollo funcional del SaaS en LAB activo. Piloto y Zero Downtime conservan puertas independientes. INSTALL_READY=false; PRODUCTION_READY=false.
+**Bloque vigente:** LAB base 100 % CERRADO Y OPERATIVO desde 08/12/2026. BT-DEPLOY-DELTA-01 creado, en validación de la primera release incremental LAB. Piloto y Zero Downtime conservan puertas independientes. INSTALL_READY=false; PRODUCTION_READY=false para el delta.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
+
+## 10/12/2026 — BT-DEPLOY-DELTA-01: motor creado y cierre incremental en LAB
+
+**Corte vigente de continuidad:** el motor permanente de actualización incremental ya existe en Review, con perfil inicial de 4 SQL + 8 Edge + 1 frontend. Se encuentra en validación; la primera release UX no se ha instalado. LAB base sigue oficialmente cerrado al 100 % desde el 08/12/2026, y producción BIOMOTORS se conserva independiente. [Checkpoint técnico consolidado](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/e51c8c03a8eea7bb129d19776a0fc6458e7dac6f/06-evidencias/BT-DEPLOY-DELTA-01/CHECKPOINT-20261210.md) · [Motor y expediente inmutables](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/45ed5994b344e74c563965cd30fb6cbe00ba3b92/BT-DEPLOY-DELTA-01).
+
+| Control | Resultado acreditado |
+|---|---|
+| SQL PostgreSQL 17.12 | 4/4 transacciones aisladas PASS, no migradas por este delta |
+| Edge | 4 correo + 2 términos completas por SHA-256; 11 no afectadas intactas |
+| Multipunto | 2 index.js históricos exactos; API no recuperó 8 activos ni EZBR original; no declarar rollback binario del v1 |
+| Correo LAB | Guardas CLI PASS |
+| Frontend | Build local Node v24.22.1 y sello 36/36; entradas Render efectivas coincidentes |
+| Rebase Multipunto | 4 paquetes anteriores/objetivo con 16/16 activos, Docker 29.9.3 y Edge Runtime v1.77.8; prueba funcional y rebase alojado pendientes |
+| Render histórico | Suspendido; Auto-Deploy OFF confirmado por conector; bytes privados históricos no capturados |
+| Instalación integral y universalidad | Pendientes; INSTALL_READY=false; PRODUCTION_READY=false |
+
+Pines: ejecutor Review 45ed5994b344e74c563965cd30fb6cbe00ba3b92, SHA256 9597c5ed409610fc8e3f62244efb2c34821700d5c92b14a56e143ea00ecf0636; árbol objetivo producto 7b63c49a2f10eef73e5e5407944d3fac296d9800. Sello frontend 388afed40017d8995cc8ec9c44e1b7b604474a944cbcdb8427666a9e04489d04; recibo proveedores f8a123b1fe9d119b6374558298bbc1c98fea191a813b130c0c6032e7e1e1eb78; último recibo físico 17cbfab31d9ca9060a9945fe104cff50241a35e13ebcda92ca93f2aaf83ee551, MP_REBASE_FOUR_LOCAL_BUNDLES_SEALED, hostedWrites=0. Recibos reportados por Dirección General, no recálculo remoto de archivos locales. Conservar binarios, checkout de entrega y dist exactos; no repetir pruebas acreditadas.
+
+**Siguiente encargo:** cerrar funcionalmente ambas Edge Multipunto mediante los binarios ya sellados, integrar transporte EZBR exacto y conciliación durable en el mismo motor, establecer nueva línea base recuperable exclusivamente LAB, resolver captura/reversión Render histórica sin reanudación inadvertida, y consolidar plan/evidencia final. No reabrir LAB-C, no instalar todo nuevamente, no alterar producción ni declarar universalidad antes de las pruebas correspondientes. Mantener perímetro, productores cerrados, Auto-Deploy OFF y presupuesto USD 0. El registro documental no concede autorización de escritura alojada.
 
 ## 08/12/2026 — LAB: COMPLETAMENTE CERRADO Y OPERATIVO (100 %)
 

@@ -1,3 +1,19 @@
+## 10/12/2026 — ROADMAP VIGENTE: primera actualización incremental con BT-DEPLOY-DELTA
+
+Fase 2 — evolución y continuidad operativa. LAB base COMPLETADO 100 % desde 08/12; no se reinstala. El motor incremental es un candidato publicado y parcialmente acreditado, no un motor universal certificado. [Checkpoint técnico consolidado](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/e51c8c03a8eea7bb129d19776a0fc6458e7dac6f/06-evidencias/BT-DEPLOY-DELTA-01/CHECKPOINT-20261210.md) · [Motor y expediente inmutables](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/45ed5994b344e74c563965cd30fb6cbe00ba3b92/BT-DEPLOY-DELTA-01).
+
+| Hito | Estado al corte | Puerta restante |
+|---|---|---|
+| BT-STAGING-LAB-01 | CERRADO 08/12 | Usar LAB bajo demanda; no reabrir instalación |
+| BT-LAB-BIOMOTORS-UX-01 | Candidato exacto; confirmación temprana de correo y ajuste documental/MP7 | Validar primera actualización incremental en LAB |
+| BT-DEPLOY-DELTA-01 | Implementado; 4 SQL aislados, 16 paquetes fuente; 6 Edge binarias completas, 11 preservadas, guardas correo PASS | Acreditar integración completa y reutilización genérica |
+| Frontend | Build efectivo local y sello 36/36 PASS; entradas Render coincidentes | Captura histórica y cotejo final de bytes servidos, recuperación |
+| BT-DELTA-MULTIPUNTO-REBASE-01 | 4/4 bundles Docker, 16/16 activos SHA-256, ESZIP/EZBR sellados | Validación funcional y transporte exacto, nueva línea base recuperable alojada |
+| Cierre de release | INSTALL_READY=false | Plan/evidencia integral, Apply y Rollback LAB bajo alcance autorizado, confirmación alojada |
+| Promoción comercial/productiva | No autorizada por este corte | Validación LAB y autorización independiente |
+
+Siguiente prioridad: cerrar los impedimentos de Multipunto y Render sin nuevas auditorías o pruebas redundantes; terminar la primera release UX mediante el mismo motor. Mantener producción, piloto, Zero Downtime y backlog funcional en sus expedientes y orden vigente. Render Free suspendido y Auto-Deploy OFF, correo real y SELFREG público OFF, disciplina USD 0. No fijar porcentaje de certificación sin evidencia.
+
 ## 08/12/2026 — ROADMAP VIGENTE: LAB 100 % completado; desarrollo funcional activo
 
 Este corte de Dirección General prevalece sobre el historial anterior de LAB y el orden de sus dependencias.
