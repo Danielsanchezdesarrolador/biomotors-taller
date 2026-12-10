@@ -1,5 +1,7 @@
 ## 10/12/2026 — ROADMAP VIGENTE: primera actualización incremental con BT-DEPLOY-DELTA
 
+**Continuidad posterior del 10/12 — INTEGRATION_PENDING_LOCAL_RUNTIME:** [puntos de integración exactos](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/9d05d535c329f47b829fe2df56acda30469f77d4/06-evidencias/BT-DEPLOY-DELTA-01/CONTINUIDAD-INTEGRACION-MULTIPUNTO-20261210.md). Mantener como pendiente el consumo funcional de los cuatro binarios existentes, transporte exacto y adaptación de Apply/Rollback; no repetir empaquetado ni pruebas anteriores. Supabase LAB sigue con 19 Edge v1; Render suspendido, deploy histórico intacto. INSTALL_READY=false.
+
 Fase 2 — evolución y continuidad operativa. LAB base COMPLETADO 100 % desde 08/12; no se reinstala. El motor incremental es un candidato publicado y parcialmente acreditado, no un motor universal certificado. [Checkpoint técnico consolidado](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/e51c8c03a8eea7bb129d19776a0fc6458e7dac6f/06-evidencias/BT-DEPLOY-DELTA-01/CHECKPOINT-20261210.md) · [Motor y expediente inmutables](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/45ed5994b344e74c563965cd30fb6cbe00ba3b92/BT-DEPLOY-DELTA-01).
 
 | Hito | Estado al corte | Puerta restante |

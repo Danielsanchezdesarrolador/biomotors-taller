@@ -11,6 +11,8 @@
 
 ## 10/12/2026 — BT-DEPLOY-DELTA-01: motor creado y cierre incremental en LAB
 
+**Continuidad posterior del 10/12 — INTEGRATION_PENDING_LOCAL_RUNTIME:** [registro de integración y lectura efectiva](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/9d05d535c329f47b829fe2df56acda30469f77d4/06-evidencias/BT-DEPLOY-DELTA-01/CONTINUIDAD-INTEGRACION-MULTIPUNTO-20261210.md). Se contrastó el motor vigente y se confirmaron 19 Edge ACTIVE v1, ambas Multipunto JWT true y sus digests alojados originales, Render Free suspendido, Auto-Deploy OFF y deploy histórico sin cambio. Se localizaron las rutas de empaquetado, observación y despliegue textual que requieren integración de los binarios ya sellados; prueba funcional nativa y modificación de código pendientes. Cero escrituras alojadas, no se repitieron pruebas ni se reabrió LAB. INSTALL_READY=false.
+
 **Corte vigente de continuidad:** el motor permanente de actualización incremental ya existe en Review, con perfil inicial de 4 SQL + 8 Edge + 1 frontend. Se encuentra en validación; la primera release UX no se ha instalado. LAB base sigue oficialmente cerrado al 100 % desde el 08/12/2026, y producción BIOMOTORS se conserva independiente. [Checkpoint técnico consolidado](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/e51c8c03a8eea7bb129d19776a0fc6458e7dac6f/06-evidencias/BT-DEPLOY-DELTA-01/CHECKPOINT-20261210.md) · [Motor y expediente inmutables](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/45ed5994b344e74c563965cd30fb6cbe00ba3b92/BT-DEPLOY-DELTA-01).
 
 | Control | Resultado acreditado |
