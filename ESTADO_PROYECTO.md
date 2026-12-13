@@ -1,6 +1,6 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 10/12/2026<br>
+**Fecha de actualización:** 13/12/2026<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
@@ -8,6 +8,17 @@
 **Bloque vigente:** LAB base 100 % CERRADO Y OPERATIVO desde 08/12/2026. BT-DEPLOY-DELTA-01 creado, en validación de la primera release incremental LAB. Piloto y Zero Downtime conservan puertas independientes. INSTALL_READY=false; PRODUCTION_READY=false para el delta.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
+
+## 13/12/2026 — BT-MOBILE-PREMIUM-PWA: continuidad independiente
+
+Estado: CANDIDATE_WITH_PENDING_QA. Diseño Corporate Premium A y candidato de presentación móvil en revisión privada, PWA Android/iOS primero; Android nativo después. No sustituye el estado ni las autorizaciones de LAB, BT-DEPLOY-DELTA-01, piloto o Zero Downtime.
+
+- Candidato padre: recuperación exacta y perfil de builds público/privado acreditados por DG; WebKit nativo: acceso 12/12, pruebas representativas 37/38, documentos 13/16 (62/66 en conjunto, no cobertura universal). Conservar los recibos y no repetir los 62 PASS ni compilaciones por rutina. El resultado del padre no certifica automáticamente el delta.
+- Correctivo focalizado publicado en Review privado: restauración de foco PDF 3/3, expediente representativo, Agenda 33/33, emisión QR SELFREG en fixture autorizado y TypeScript, PASS en Chromium según informe del responsable. Validación Windows PowerShell 5.1/WebKit del nuevo candidato pendiente. No confundir fixture sintético con aceptación física o funcionamiento alojado.
+- Continuar únicamente con el ejecutor focalizado original, recuperación por bytes exactos, dependencias, runtime y originales sintéticos ya acreditados; preservar los casos previos y revalidar solo los afectados por el delta. No modificar permisos, lógica comercial, backend, infraestructura ni el motor incremental. No abrir nuevos encargos generales ni repetir auditorías.
+- Pendientes tras el cierre técnico: variantes individuales de la matriz, aceptación visual y física Android/iPhone, accesibilidad VoiceOver/TalkBack; Android nativo posteriormente. INSTALL_AUTHORIZED=false; DEPLOYMENT_AUTHORIZED=false.
+
+[Checkpoint privado de continuidad y recibos](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/0b5e103455f2dc9f6a5eaf0b8af5b246b528baff/06-evidencias/BT-MOBILE-PREMIUM-PWA-IMPLEMENTATION-01/CHECKPOINT-20261213.md) · [Errores, soluciones y procedimientos reutilizables](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/0b5e103455f2dc9f6a5eaf0b8af5b246b528baff/05-errores-y-soluciones/BT-PWA-PS51-WEBKIT-CONTINUIDAD-20261213.md). DTK-ERR-056, DTK-ERR-062, DTK-CI-FALLBACK-01, DTK-PROCEDURE-REUSE-01 y DTK-EXECUTOR-REUSE-01 obligatorios; conservar evidencia FAIL histórica. Documentación únicamente, sin integración del candidato ni escrituras en proveedores.
 
 ## 10/12/2026 — BT-DEPLOY-DELTA-01: motor creado y cierre incremental en LAB
 
