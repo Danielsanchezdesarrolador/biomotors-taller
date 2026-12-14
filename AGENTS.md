@@ -1,3 +1,11 @@
+## 14/12/2026 — BT-DEPLOY-DELTA-01: cierre operativo DG con excepción técnica
+
+**Estado oficial vigente:** despliegue incremental LAB y motor en su estado actual aceptados operativamente por Dirección General. Bloque cerrado; sin nuevas tareas, ticket Render, compilación Docker ni consumo adicional de cuota. [Acta DG y evidencias preservadas](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/d1686bdbc689e6eabce8a3d89d10b7da92d32573/06-evidencias/BT-DEPLOY-DELTA-01/CIERRE-OPERATIVO-DG-20261214.md).
+
+SQL 4/4 y Edge 8/8 CONFIRMED; Render LIVE en deploy dep-dcg7dpo473hc7398gec0, commit c2ca25f79fb0197f0fa7a5610a8b0a3502c42640. 36/36 rutas y 34/36 hashes declarados de manifiesto coinciden. Excepción puntual: dos inventarios no ejecutables .vite/public-modules.json y .vite/visual-boundary.json, originales Windows disponibles, bytes Render inaccesibles por diseño del origen y plan Free sin Shell/SSH. Equivalencia semántica no demostrada.
+
+Estado técnico conservado: APPLY 12/13, Render INTENT con acuse durable, ciclo c0b72687390048ad8793bec2cf5d4379 OPEN; rollback físico no ejecutado, sin LAB_CYCLE_RECEIPTS_SEALED físico. INSTALL_READY=false; PRODUCTION_READY=false. Correctivo a6f760062022a8af03794d8119f0655d2c27bb3f publicado, simulación focalizada PASS, no ejecutado físicamente. No convertir aceptación operativa en certificación técnica universal. Mantener seguridad, recibos, checkpoint y custodia, sin repetir Apply ni Rollback. No reabrir este bloque; cualquier futuro delta requiere decisión independiente y conciliación del estado real. Producción, piloto y Zero Downtime conservan sus puertas propias. Este corte prevalece sobre instrucciones históricas de continuidad del mismo bloque.
+
 ## 13/12/2026 — BT-MOBILE-PREMIUM-PWA: continuidad independiente
 
 Estado: CANDIDATE_WITH_PENDING_QA. Diseño Corporate Premium A y candidato de presentación móvil en revisión privada, PWA Android/iOS primero; Android nativo después. No sustituye el estado ni las autorizaciones de LAB, BT-DEPLOY-DELTA-01, piloto o Zero Downtime.
