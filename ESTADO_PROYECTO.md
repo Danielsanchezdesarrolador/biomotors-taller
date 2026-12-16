@@ -9,6 +9,17 @@
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
 
+## 16/12/2026 — BT-GEMINI-ANTIGRAVITY-01 · mandato vigente de Dirección General
+
+**Antigravity (Gemini): habilitado de inmediato para desarrollar y publicar cambios técnicos.** Responde directamente a Dirección General de ByteTorque SpA, conforme a sus reglas operativas vigentes en `GEMINI.md`. No queda subordinado a ChatGPT, Codex, Dirección Técnica intermedia ni a un onboarding de solo lectura; no se exige una ronda previa de acreditación ni aprobaciones intermedias para desarrollar o publicar los cambios técnicos del encargo.
+
+- Consultar directamente la documentación vigente de `Danielsanchezdesarrolador/development-toolkit`, `Danielsanchezdesarrolador/biomotors-taller` y `Danielsanchezdesarrolador/bytetorque-review`; conocer sus instrucciones, estado, prioridades y evidencias como parte de la propia ejecución, no como trámite separado.
+- Aprovechar la cuota independiente de Gemini/Antigravity para generar código útil, completar brechas reales y publicar cambios técnicos bajo las instrucciones de Dirección General. ChatGPT/Codex y Antigravity son colaboradores técnicos; ninguno constituye una instancia de autorización previa del otro.
+- Mantener el roadmap vigente, preservar el trabajo acreditado y la trazabilidad del candidato, conservar los controles técnicos y la compatibilidad con BT-DEPLOY-DELTA. Reutilizar los procedimientos aprobados del Toolkit y no repetir pruebas acreditadas sin causa técnica concreta. Para instalaciones, migraciones o despliegues, se mantienen los procedimientos vigentes compatibles con Windows PowerShell 5.1 y las autorizaciones de Dirección General aplicables.
+- Este mandato de desarrollo y publicación en repositorios no equivale por sí solo a aceptación funcional alojada ni a autorización de instalación, activación o despliegue en LAB/producción; no altera los estados técnicos, los permisos efectivos de GitHub ni las ventanas vigentes.
+
+Esta decisión prevalece sobre propuestas anteriores de incorporación exclusivamente de lectura o subordinación a aprobaciones intermedias de otros agentes; no reabre bloques cerrados ni modifica prioridades funcionales.
+
 ## 16/12/2026 — BT-FUNCTIONAL-CONSOLIDATION-01 · candidato aislado verificado
 
 **Estado: CODE_COMPLETE_ISOLATED / HOSTED_ACCEPTANCE_PENDING; INSTALL_READY=false; PRODUCTION_READY=false.** Expediente privado inmutable [Review 0194b791](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/0194b791414d82994f2c8975e740f4f665a7276c/BT-FUNCTIONAL-CONSOLIDATION-01). Candidato `e2c17b2c7df8b0d3cee98c8ac19308f7e0889a11`, árbol `06d624b013c78b1f836a74fe1146d265f629ef43`, manifiesto SHA-256 `1ca1f98add6fec421b7dc3ea8eb68979a79852ec5d44cc3ee7909546f5811497` y base `02adcbf102b2772a516d4b6891dd2402b38287f6`. Review conserva delta binario e inverso, inventario de 99 rutas y reconstrucción/reversión exactas; **no se fusionó ni instaló**.
