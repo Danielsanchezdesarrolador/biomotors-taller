@@ -1,6 +1,6 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 15/12/2026<br>
+**Fecha de actualización:** 16/12/2026<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
@@ -8,6 +8,16 @@
 **Bloque vigente:** LAB base cerrado y operativo. BT-DEPLOY-DELTA-01 operativo y desbloqueado para nuevos ciclos LAB (15/12/2026); ciclo histórico CLOSED_ADMIN, 12 CONFIRMED + 1 INTENT preservados. VisualDelta Multipunto corregido en Review y pendiente de ejecución y aceptación en LAB. Sin certificación universal ni autorización productiva. Piloto y Zero Downtime independientes.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
+
+## 16/12/2026 — BT-FUNCTIONAL-CONSOLIDATION-01 · candidato aislado verificado
+
+**Estado: CODE_COMPLETE_ISOLATED / HOSTED_ACCEPTANCE_PENDING; INSTALL_READY=false; PRODUCTION_READY=false.** Expediente privado inmutable [Review 0194b791](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/0194b791414d82994f2c8975e740f4f665a7276c/BT-FUNCTIONAL-CONSOLIDATION-01). Candidato `e2c17b2c7df8b0d3cee98c8ac19308f7e0889a11`, árbol `06d624b013c78b1f836a74fe1146d265f629ef43`, manifiesto SHA-256 `1ca1f98add6fec421b7dc3ea8eb68979a79852ec5d44cc3ee7909546f5811497` y base `02adcbf102b2772a516d4b6891dd2402b38287f6`. Review conserva delta binario e inverso, inventario de 99 rutas y reconstrucción/reversión exactas; **no se fusionó ni instaló**.
+
+- Brecha UX contractual resuelta en candidato: aviso compacto durante remisión, retirada tras confirmación autoritativa, comprobantes disponibles; no ocultar obligación de aceptar.
+- Brecha de formulario empresarial resuelta: resumen accesible de errores, foco del primer inválido, conservación de datos y mensajes por campo. Se reutilizan Configuración, Agenda 02, Perfil, Cierre, correo temprano, SELFREG y operaciones documentales acreditadas, sin atribuir nueva aceptación alojada.
+- Acreditación aislada declarada en expediente: TypeScript PASS, builds público y privado sintético PASS, regresión Chromium focalizada PASS, tres comprobaciones de correo sintético PASS y reconstrucción/reversión del árbol PASS. Advertencia no bloqueante de tamaño en chunk PDF. Motor original en PowerShell 7 con `-PortableValidation`: `PLAN_ONLY`, 9 operaciones SQL candidatas, 8 Edge alcanzadas y 1 frontend; **no acredita ejecución nativa PowerShell 5.1 ni que las 9 SQL falten en destino**. Contrastar catálogo/paquetes efectivos y orden funcional del README antes de Apply.
+- Pendientes físicos exclusivamente para ventana autorizada: PS5.1 nativo, conciliación SQL/Edge según destino y release, remisión y formulario en LAB, aceptación funcional y recibos. Mantener separado Multipunto VisualDelta `0ad8e7193d907729bc0767951b873a1050d5f3ba`, sin reabrir su ventana; correo en buzón real `NOT_TESTED`; PWA física pendiente. No escribir Supabase/Render/Cloudflare ni producción durante desarrollo remoto.
+- **Siguiente bloque de creación de código:** PWA Premium Android/iPhone, únicamente variantes visuales pendientes y parciales de matriz, integración conservadora con candidato funcional y diseño Corporate Premium A, sin reabrir correctivo WebKit aprobado, sin Android nativo ni nuevas funcionalidades fuera de PWA. Generar candidato privado reconstruible y evidencia aislada; despliegue y aceptación física posteriores. Reutilizar Development Toolkit (`DTK-PROCEDURE-REUSE-01`, `DTK-EXECUTOR-REUSE-01`, `DTK-ERR-056`), BT-DEPLOY-DELTA y un único `.ps1` PS5.1 original en una eventual ventana, sin inventar wrappers.
 
 ## BT-LAB-MP-COLORS-01 · VisualDelta
 
