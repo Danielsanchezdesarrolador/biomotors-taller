@@ -1,5 +1,10 @@
 ## 16/12/2026 — Continuidad consolidada Android Premium y onboarding autónomo
 
+## 16/12/2026 — Decisión DG: BT-COMMERCIAL-LAUNCH-01 (última etapa)
+
+**PLANIFICADO / DIFERIDO.** Ejecutar únicamente después de integración y aceptación funcional y operativa integral de ByteTorque, incluyendo las plataformas móviles y los bloques comerciales pendientes. No depende de la aceptación de Ignacio: captar talleres independientes si corresponde. Preparar publicación Android en Google Play, web comercial, demostración con datos ficticios, material audiovisual, captación y recomendaciones, onboarding y contratación autónomos, campañas pagadas en Instagram y otras redes sociales, medición de conversiones, retención y coste de adquisición. Estrategia de precio accesible frente a competidores; DG menciona USD 5/mes para Full como hipótesis a conciliar con contrato comercial vigente, sin autorizar cambio de tarifas. Presupuesto publicitario y publicación sujetos a decisión posterior; no contratar ni activar ahora. Esta etapa es la última del roadmap de lanzamiento, después de los bloques funcionales y de aceptación; R3 conserva su alcance diferido y no se reabre por esta decisión.
+
+
 **CODE_COMPLETE_ISOLATED (alcance implementado); aceptación integral pendiente.** No reabrir desarrollo acreditado ni repetir suites sin impacto técnico. Los expedientes privados son la fuente de recuperación; no equivalen a instalación.
 
 - [BT-ANDROID-NATIVE-COMPLETION-01](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/9da446ef9f17a40675c13b8d2ec0d4b48a296454/BT-ANDROID-NATIVE-COMPLETION-01): candidato `60e2eff616692b6a6a07d4cc43d105fbbde4be7b`, árbol `0d2a4e229b931c88d66536019b4d0c57d6660674`, manifiesto SHA-256 informado `a53178e5f81a7ab0b99faee5d5126032327b188fbda283e54e2bbe1307e042ea`. Padre PWA 65d6194a. 30 archivos, +4095/-59 líneas; React Native/Expo sin WebView, operación, agenda, directorio, inspección, presupuesto, documentos, taller, privacidad y dispositivo. Evidencias aisladas: Android 14/14, compartidas 3/3, tipos, Vite, Hermes 887 módulos, staging 89 archivos, reconstrucción e inverso PASS; manifiesto 16/16 informado.
