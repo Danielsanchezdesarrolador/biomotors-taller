@@ -1,15 +1,31 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 14/12/2026<br>
+**Fecha de actualización:** 15/12/2026<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** LAB base cerrado y operativo. BT-DEPLOY-DELTA-01 cerrado operativamente por DG con excepción técnica (14/12/2026); APPLY 12/13, ciclo OPEN, INSTALL_READY=false y PRODUCTION_READY=false técnicos. Piloto y Zero Downtime independientes.
+**Bloque vigente:** LAB base cerrado y operativo. BT-DEPLOY-DELTA-01 operativo y desbloqueado para nuevos ciclos LAB (15/12/2026); ciclo histórico CLOSED_ADMIN, 12 CONFIRMED + 1 INTENT preservados. Delta visual Multipunto pendiente de entrega de evidencia y despliegue. Sin certificación universal ni autorización productiva. Piloto y Zero Downtime independientes.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
 
-## 14/12/2026 — BT-DEPLOY-DELTA-01: cierre operativo DG con excepción técnica
+## 15/12/2026 — BT-DEPLOY-DELTA-01: continuidad desbloqueada y aceptación funcional LAB
+
+**Estado vigente: MOTOR OPERATIVO Y DESBLOQUEADO PARA NUEVOS CICLOS INCREMENTALES EN LAB.** Dirección General autorizó el correctivo focalizado y comunicó su ejecución física satisfactoria en Windows PowerShell 5.1. El motor está disponible para su reutilización en deltas autorizados, con sus guardas y evidencias por release; no requiere reinstalar la base ni reabrir el ciclo histórico.
+
+- Correctivo inmutable: [Review 0fef257d5dc55dfbcb2644d34d831eddbe7d8a56](https://github.com/Danielsanchezdesarrolador/bytetorque-review/commit/0fef257d5dc55dfbcb2644d34d831eddbe7d8a56). Ejecutor SHA-256: `bb0dafa892f496df8e4a20830184c5d5d99934d95272765e5191b85edf451c8b`.
+- Resultados físicos comunicados: `CORRECTED_ENGINE_NATIVE_PS51_PARSER_PASS`; `CYCLE_ADMIN_CLOSED`; `RELEASE_CYCLE_GUARD_CLEAR`; `HISTORICAL_INTENT_GUARD_CLEAR`; `RENDER_FREE_VITE_EXCEPTION_INSTALLED`. Recibo SHA-256: `ced223bb8a4bcd39d53281587ee67c9adabbed08cd2a21351227a96a7a26a084`.
+- El ciclo anterior pasó de OPEN a CLOSED_ADMIN. Se conservan los 13 registros históricos del ledger: 12 CONFIRMED y 1 INTENT con acuse durable, sin replays, sin convertir ese INTENT en CONFIRMED ni borrar evidencias. El bloqueo `RELEASE_CYCLE_UNAVAILABLE` histórico quedó despejado.
+- Excepción DG permanente y limitada a Render Free: la comparación remota de `dist/.vite/public-modules.json` y `dist/.vite/visual-boundary.json` se registra como advertencia no bloqueante cuando corresponda; se conserva el sellado local y el resto de verificaciones. No se acredita equivalencia remota no observada.
+- El cierre es administrativo y operativo (`TECHNICAL_CERTIFICATION=FALSE`), no una certificación universal, ni autorización productiva. Las puertas de Apply/Rollback y de aprobación específica de cada release siguen vigentes. Producción, piloto y Zero Downtime conservan sus propios alcances.
+
+**Avance de aceptación funcional:** confirmación temprana de correo: consulta controlada reportada OK, buzón no probado (`VERIFIED_MAILBOX=NOT_TESTED)); no repetir ni atribuir entrega real. Multipunto: checklist sintético operado y ventana temporal cerrada; la emisión PDF no quedó acreditada. Se detectó un defecto visual de colores por especificidad CSS y se publicó el [delta frontend 62f1097bd48f049e7cda40a1e481d0de141f2fbf](https://github.com/Danielsanchezdesarrolador/bytetorque-review/commit/62f1097bd48f049e7cda40a1e481d0de141f2fbf), con árbol de producto `8859ec1e687b612204ff9162a98462572d66e725`. La compilación local fue reportada PASS; el despliegue no se ejecutó por `VISUAL_DELTA_CURRENT_PROVIDER_OR_BUILD_EVIDENCE_REQUIRED` (deliveryEvidenceSHA256 ausente). El correctivo de continuidad de esa evidencia está encargado a Astra Alto; reutilizar la compilación acreditada y no repetir aceptaciones históricas. No confundir este fallo focalizado de VisualDelta con el bloqueo histórico del motor, ya resuelto.
+
+**Prioridad de continuidad:** finalizar el delta visual exclusivamente Render (0 SQL / 0 Edge), aceptación visual y cierre del ciclo, hibernar Render LAB cuando termine la ventana autorizada; consolidar funciones existentes antes de la integración PWA Premium Android/iOS. No duplicar los encargos paralelos de correo, documentos o Zero Downtime. Costo incremental objetivo USD 0. Reutilizar Development Toolkit y los procedimientos acreditados, con un único ejecutor PS5.1 y sin reproducir instalaciones o pruebas previas.
+
+Este corte prevalece sobre los estados anteriores que indicaban ciclo OPEN o bloqueo del motor. Los cortes anteriores se conservan como evidencia histórica.
+
+## 14/12/2026 — BT-DEPLOY-DELTA-01: cierre operativo DG con excepción técnica (histórico, superado por cierre administrativo 15/12)
 
 **Estado oficial vigente:** despliegue incremental LAB y motor en su estado actual aceptados operativamente por Dirección General. Bloque cerrado; sin nuevas tareas, ticket Render, compilación Docker ni consumo adicional de cuota. [Acta DG y evidencias preservadas](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/d1686bdbc689e6eabce8a3d89d10b7da92d32573/06-evidencias/BT-DEPLOY-DELTA-01/CIERRE-OPERATIVO-DG-20261214.md).
 
