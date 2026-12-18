@@ -1,6 +1,6 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 17/12/2026<br>
+**Fecha de actualización:** 18/12/2026<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
@@ -9,6 +9,15 @@
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
 
+
+## 18/12/2026 — Rediseño visual definitivo: checkpoint de continuidad
+
+**STANDBY_VISUAL / CODE_PUBLISHED / HOSTED_APPLY=false / INSTALL_READY=false.** DG pausa el rediseño para retomar la instalación maestra LAB; esta entrada sustituye el estado de investigación pendiente, no las evidencias históricas. [Síntesis técnica y referencias de Astra](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/8fab7fc70ec9582bab637b465a94ee409d0d9fa9/21-investigaciones-astra/2026-12-18-BT-VISUAL-FINAL-CONTINUIDAD.md).
+
+- DESIGN-01: [Review fe8ff116](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/fe8ff116ea2d3502df9f0bd7b2ad2442cd1e2277/BT-VISUAL-FINAL-DESIGN-01), producto 4d2e26677fb10226d210a399fec9ebbfd3c97d4e, maestro a34355f1081f7159259fbf61a4ca3e1f6fdacbbf; 37/37 pruebas, 32 capturas, 52/52 integridad. Inicio, navegación, atenciones y cuenta.
+- MODULES-02: [Review 37bfad65](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/37bfad65b660635dabb74b0c480a1ec72492aa8f/BT-VISUAL-FINAL-MODULES-02), producto 962fbc54568060cb7a90c4dfb48cbf67e0f04e88, padre DESIGN-01; 116/116 focales, 57 vistas, 228 capturas, 253/253 integridad según entrega. Diez grupos interiores web/PWA. Identidad propia inspirada en Buk, IBM Plex, blanco/azul noche/cobalto/cian, marca oficial, sin decoración genérica. Matrices COBERTURA.md verificadas; conservar bundles, deltas, inversos y manifiestos.
+- Reentrada visual exacta: MODULES-02 o descendiente acreditado; revisión DG, variantes sin captura individual, luego paridad Android nativa separada. Pendientes Safari/WebKit, dispositivos físicos, PDF incrustado, permisos y operaciones alojadas, recorrido persistente completo. No repetir pruebas acreditadas ni confundir capturas sintéticas con aceptación. PDF internos, SQL, Edge y Android nativo preservados. USD 0 incremental.
+- Prioridad actual independiente: [BT-MASTER-FINAL-EXECUTION-01 / PC.md](https://github.com/Danielsanchezdesarrolador/bytetorque-review/blob/ca50d1ec0ca19a6aacf8e2def1e9f8e04b7c01b9/BT-MASTER-FINAL-EXECUTION-01/PC.md), PowerShell 7.7.1 (abrir desde PS5.1 con pwsh.exe -NoProfile), manifiesto ccc17b1f5c6415a62bd45fe2a6e3c07a6e191960773368ce5a312e0501a927a4. Custodia y 6/9 Edge acreditadas preservadas; 23 operaciones sin ampliar por rediseño. Apply físico pendiente; actualizar su estado únicamente con recibo efectivo. No tocar producción.
 
 ## 17/12/2026 — Cierre maestro y transición a integración incremental
 
