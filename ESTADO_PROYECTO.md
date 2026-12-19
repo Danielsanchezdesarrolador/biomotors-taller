@@ -5,9 +5,17 @@
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** Maestro LAB y aceptación del ciclo CLOSED (19/12/2026); BT-DEPLOY-DELTA acreditado físicamente en PowerShell 7.7.1. Render LAB suspendido. Próximo: preparación administrativa de taller/Creador permanente y rediseño acumulativo. Producción y piloto independientes; sin certificación universal.
+**Bloque vigente:** Maestro LAB cerrado y motor acreditado (19/12/2026); rediseño visual definitivo reanudado, administración permanente LAB diferida por DG. Render LAB suspendido, producción y piloto independientes.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
+
+
+## 19/12/2026 — Decisión DG: reanudar rediseño visual definitivo
+
+**VISUAL_RESUMED / ADMIN_LAB_PERMANENT_DEFERRED.** DG difiere la habilitación permanente del taller A y Creador LAB; no bloquea el trabajo visual y conserva el cierre maestro acreditado. No crear ni modificar derechos alojados por esta decisión. El siguiente encargo es consolidar los cambios visuales sobre el producto maestro LAB realmente instalado, con delta residual verificable y reversión, sin repetir las 23 operaciones ni el ciclo cerrado.
+
+- DESIGN-01 (Review fe8ff116) y MODULES-02 (Review 37bfad65) preservados. Android visual 03 publicado: [Review 493eea0d](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/493eea0de48a4508bc168dab6ee3a7586b631394/BT-VISUAL-FINAL-ANDROID-03), candidato e840a6cd8c8009abd58055092753a189a697b072, padre 962fbc54568060cb7a90c4dfb48cbf67e0f04e88; 26 archivos Android, 27 vistas simuladas, TypeScript/Metro y seis pruebas focalizadas. Sin APK, Gradle ni dispositivo físico acreditado. No confundir simulaciones con aceptación.
+- Preservar identidad propia ByteTorque, contratos, seguridad, PDF y producto instalado; incorporar los hallazgos de Mi cuenta/perfil y accesos en la revisión pertinente. Separar promoción de frontend web/PWA de entrega Android nativa. Reutilizar motor y Toolkit acreditados; Review privado, PLAN_ONLY antes de Apply, sin despliegue, cobro ni modificación productiva en esta decisión.
 
 
 ## 19/12/2026 — Cierre oficial del maestro LAB y motor BT-DEPLOY-DELTA
