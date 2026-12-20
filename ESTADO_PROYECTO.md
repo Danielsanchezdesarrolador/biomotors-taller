@@ -1,13 +1,20 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 19/12/2026<br>
+**Fecha de actualización:** 20/12/2026<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** Maestro LAB cerrado y motor acreditado (19/12/2026); rediseño visual definitivo reanudado, administración permanente LAB diferida por DG. Render LAB suspendido, producción y piloto independientes.
+**Bloque vigente:** Portal comercial LAB aceptado y suspendido; automatización del motor siguiente; rediseño privado pendiente.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
+
+
+## 20/12/2026 — Portal comercial LAB cerrado; automatización siguiente
+
+**PUBLIC_WEB_ACCEPTED / RENDER_SUSPENDED / VISUAL_RECEIPT_EMITTED.** DG aprobó Public 02, producto c6de176fbb42e7915ec11a44bee72016cf92e2a4, deploy dep-dcjtd9u1egvs73cqv6j0, entrega af5bd07a0a3a69d250a867cf0e064b1434fdecae. Recibo comunicado: 6f8ab99f9a7365c3d3969a74ecd8bc8f45e34d42fc929780e878ebb67ed82046. [Acta, errores y soluciones](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/d94361936314ede30978b6c41720dc695a52dc5a/06-evidencias/BT-PUBLIC-WEB-LAB-01/CIERRE-FISICO-20261220.md). DG-06 privado conserva aceptación pendiente; 23 operaciones, 14 aceptaciones y PDF maestro preservados. No repetir instalación del portal. Alcance autorizado SQL Public 01 y frontend Public 02; acuse SQL individual no aportado aquí, conservar diario físico.
+
+Siguiente: BT-DEPLOY-DELTA-AUTOMATION-01, desarrollo aislado sobre motor acreditado PS7.7.1; automatizar Render con interfaces oficiales, permisos verificados, INTENT/readback, recuperación sin duplicación y respaldo manual; conservar aceptación DG y presupuesto Free USD 0. Reutilizar DTK-ERR-056 (extracción binaria, no checkout parcial que produjo TRANSFER). No reabrir ciclos ni tocar producción, pagos, licencias o Android. Después continuar mockups de módulos privados, sobre base efectiva LAB.
 
 
 ## 19/12/2026 — Decisión DG: reanudar rediseño visual definitivo
