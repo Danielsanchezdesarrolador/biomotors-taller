@@ -1,3 +1,9 @@
+## 20/12/2026 — Portal comercial LAB cerrado; automatización siguiente
+
+**PUBLIC_WEB_ACCEPTED / RENDER_SUSPENDED / VISUAL_RECEIPT_EMITTED.** DG aprobó Public 02, producto c6de176fbb42e7915ec11a44bee72016cf92e2a4, deploy dep-dcjtd9u1egvs73cqv6j0, entrega af5bd07a0a3a69d250a867cf0e064b1434fdecae. Recibo comunicado: 6f8ab99f9a7365c3d3969a74ecd8bc8f45e34d42fc929780e878ebb67ed82046. [Acta, errores y soluciones](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/d94361936314ede30978b6c41720dc695a52dc5a/06-evidencias/BT-PUBLIC-WEB-LAB-01/CIERRE-FISICO-20261220.md). DG-06 privado conserva aceptación pendiente; 23 operaciones, 14 aceptaciones y PDF maestro preservados. No repetir instalación del portal. Alcance autorizado SQL Public 01 y frontend Public 02; acuse SQL individual no aportado aquí, conservar diario físico.
+
+Siguiente: BT-DEPLOY-DELTA-AUTOMATION-01, desarrollo aislado sobre motor acreditado PS7.7.1; automatizar Render con interfaces oficiales, permisos verificados, INTENT/readback, recuperación sin duplicación y respaldo manual; conservar aceptación DG y presupuesto Free USD 0. Reutilizar DTK-ERR-056 (extracción binaria, no checkout parcial que produjo TRANSFER). No reabrir ciclos ni tocar producción, pagos, licencias o Android. Después continuar mockups de módulos privados, sobre base efectiva LAB.
+
 ## 19/12/2026 — Decisión DG: reanudar rediseño visual definitivo
 
 **VISUAL_RESUMED / ADMIN_LAB_PERMANENT_DEFERRED.** DG difiere la habilitación permanente del taller A y Creador LAB; no bloquea el trabajo visual y conserva el cierre maestro acreditado. No crear ni modificar derechos alojados por esta decisión. El siguiente encargo es consolidar los cambios visuales sobre el producto maestro LAB realmente instalado, con delta residual verificable y reversión, sin repetir las 23 operaciones ni el ciclo cerrado.
