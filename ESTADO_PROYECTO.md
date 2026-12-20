@@ -5,10 +5,18 @@
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** Portal comercial LAB aceptado y suspendido; automatización del motor siguiente; rediseño privado pendiente.
+**Bloque vigente:** Portal comercial LAB aceptado y suspendido; investigación de experiencia premium prioritaria; automatización independiente pendiente de validación física.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
 
+
+## 20/12/2026 — Decisión DG vinculante: experiencia de producto premium (BT-DESIGN-RESEARCH-PREMIUM-01)
+
+**ART_DIRECTION_REOPENED / RESEARCH_AUTHORIZED / IMPLEMENTATION_NOT_AUTHORIZED.** La referencia prioritaria es la captura real de TallerFlow (Inventario), combinada con el estudio de Buk, Gestioo y software profesional automotriz/empresarial. El objetivo es alcanzar o superar su acabado comercial mediante una identidad original ByteTorque: fondos ambientales suaves, contraste de superficies, tipografía elegante, iconografía coherente, controles refinados, navegación fluida, microinteracciones útiles y diseño centrado en la jornada de taller. Se rechaza la estética genérica de IA y los rediseños superficiales. No reproducir interfaces propietarias.
+
+Portal comercial aceptado y mockup de acceso privado aprobado se conservan; Inicio, Agenda y dirección estética interna se reabren (la aprobación estética anterior queda sustituida, no las aceptaciones funcionales ni evidencias). Abarcar Web/PWA/Android; conservar contratos, roles, permisos y datos. Investigar primero interfaces internas, tutoriales y demostraciones verificables; después, previa decisión DG, prototipos navegables aislados y nueva aprobación antes de implementar. No desplegar ni tocar LAB, producción o main del producto. No repetir pruebas acreditadas. La automatización de Render es una entrega independiente pendiente de validación física; sin nuevo despliegue artificial.
+
+Acta oficial: [BT-DESIGN-RESEARCH-PREMIUM-01](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/8834e18481a91ae1375eadeee49d6bfe604574c0/06-evidencias/BT-DESIGN-RESEARCH-PREMIUM-01/DECISION-DG-20261220.md).
 
 ## 20/12/2026 — Portal comercial LAB cerrado; automatización siguiente
 
