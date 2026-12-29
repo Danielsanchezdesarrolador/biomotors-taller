@@ -1,0 +1,1 @@
+async function e(e,t,n){let r=await e();t(r);let i=!1;try{i=await n(r)===!0}catch{}return{saved:r,viewRefreshed:i}}export{e as t};
