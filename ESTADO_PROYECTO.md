@@ -1,14 +1,25 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 20/12/2026<br>
+**Fecha de actualización:** 29/12/2026<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** Portal comercial LAB aceptado y suspendido; automatización del motor siguiente; rediseño privado pendiente.
+**Bloque vigente:** Actualización productiva cerrada; preparación de marcha blanca controlada (sin lanzamiento comercial).
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
 
+
+## 29/12/2026 — BT-PRODUCTION-UPDATE-CLOSURE-20261229
+
+**PRODUCTIVE_UPDATE_CLOSED / WEB_SECURITY_LIVE_HTTP_VERIFIED / DG_ACCEPTED.** Actualización productiva cerrada por aceptación funcional de Dirección General. [Acta física, incidencias, soluciones y prevención en Development Toolkit](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/c8c756a564dc30991863ed72a8441640369b7387/05-errores-y-soluciones/BT-PRODUCTION-UPDATE-CLOSURE-20261229.md). Esta entrada prevalece sobre estados históricos de instalación pendiente.
+
+- SEC07: restauración local de contenido aprobada, no repetir; 138 tablas, siete secuencias, seis extensiones; sin certificar paridad integral de seguridad ni set completo. COR02 y conciliación oficial reutilizados (19/19 huellas SQL, 10/10 referencias, 12 Edge existentes, tres retenidas ausentes).
+- Migración productiva: 19 SQL en orden de dependencias (Multipunto), ledger y 12 Edge; cuatro SQL comerciales, tres Edge nuevas y branding conservadas fuera del Apply. No repetir la migración.
+- Web/PWA residual: diseño A1, Centro de Seguridad, administración de Storage, privacidad y Agenda 02; build y escaneo de 361 archivos PASS. LIVE `9e0c9a5421cfa986c8eb605acf92864857abf052`, deploy `dep-dcq2cc0u01pc73d1c9e0`, retorno `2acfcdfb13719f8892ac595838c190dbf9c71cf1`. Nueve comprobaciones HTTP, máximo 565,611 ms. DG confirmó funcionamiento correcto. No equivale a certificación integral de sesión ni a Zero Downtime D.
+- Pendientes técnicos explícitos: identidad de los objetos del delta neto Storage 38/31 sin manifiesto histórico verificable; continuidad auth/refresh/service worker con Playwright y medición Zero Downtime D; ajuste del lanzador semanal en su ciclo propio (causa exacta del fallo GPG/PG no certificada). No repetir pruebas aprobadas para perseguir flags de alcance.
+
+**Estado vigente:** actualización productiva aprobada; preparación de marcha blanca operativa controlada. No lanzamiento comercial ni clientes reales incorporados por este cierre. Siguiente: verificar autorregistro/onboarding y funcionalidades retenidas, acompañar a Ignacio, completar Android oficial en ventana separada y definir catálogo/Flow/lanzamiento posteriormente. Mejoras 10/10 en programa post-lanzamiento independiente.
 
 ## 20/12/2026 — Portal comercial LAB cerrado; automatización siguiente
 

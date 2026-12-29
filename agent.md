@@ -1,3 +1,20 @@
+## 29/12/2026 — BT-PRODUCTION-UPDATE-CLOSURE-20261229
+
+**PRODUCTIVE_UPDATE_CLOSED / WEB_SECURITY_LIVE_HTTP_VERIFIED / DG_ACCEPTED.** Actualización productiva cerrada por aceptación funcional de Dirección General. [Acta física, incidencias, soluciones y prevención en Development Toolkit](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/c8c756a564dc30991863ed72a8441640369b7387/05-errores-y-soluciones/BT-PRODUCTION-UPDATE-CLOSURE-20261229.md). Esta entrada prevalece sobre estados históricos de instalación pendiente.
+
+- SEC07: restauración local de contenido aprobada, no repetir; 138 tablas, siete secuencias, seis extensiones; sin certificar paridad integral de seguridad ni set completo. COR02 y conciliación oficial reutilizados (19/19 huellas SQL, 10/10 referencias, 12 Edge existentes, tres retenidas ausentes).
+- Migración productiva: 19 SQL en orden de dependencias (Multipunto), ledger y 12 Edge; cuatro SQL comerciales, tres Edge nuevas y branding conservadas fuera del Apply. No repetir la migración.
+- Web/PWA residual: diseño A1, Centro de Seguridad, administración de Storage, privacidad y Agenda 02; build y escaneo de 361 archivos PASS. LIVE `9e0c9a5421cfa986c8eb605acf92864857abf052`, deploy `dep-dcq2cc0u01pc73d1c9e0`, retorno `2acfcdfb13719f8892ac595838c190dbf9c71cf1`. Nueve comprobaciones HTTP, máximo 565,611 ms. DG confirmó funcionamiento correcto. No equivale a certificación integral de sesión ni a Zero Downtime D.
+- Pendientes técnicos explícitos: identidad de los objetos del delta neto Storage 38/31 sin manifiesto histórico verificable; continuidad auth/refresh/service worker con Playwright y medición Zero Downtime D; ajuste del lanzador semanal en su ciclo propio (causa exacta del fallo GPG/PG no certificada). No repetir pruebas aprobadas para perseguir flags de alcance.
+
+### Reglas de ejecución consolidadas
+
+- Consultar Development Toolkit y reutilizar el ejecutor acreditado. Perfil actual PowerShell 7.7.1; Windows PowerShell 5.1 únicamente para legado que lo exige. Un único procedimiento, sin wrappers diagnósticos repetidos. Validar Parser con runtime correcto, commit/blob/SHA-256 y códigos nativos.
+- Offline primero; reutilizar EZBR por SHA-256, no por nombre; recuperar fuente Git por base remota exacta y delta original si un subárbol falta. No reempaquetar ni repetir SEC07, COR02, conciliación, SQL, Edge o Web ya aprobados.
+- TLS verify-full con Session Pooler 5432 y CA acreditada; comprobar identidad lógica y BEGIN READ ONLY por campos JSON. No relajar TLS. Escáner de distribución completo: prefijos defensivos no son secretos. Diagnóstico real sanitizado y checkpoints con INTENT/readback, sin reintentar escrituras ambiguas.
+- Custodia central acordada, implementación física pendiente; preservar originales, indexar huellas y copiar artefactos, sin secretos en Git. Bloquear riesgos reales; registrar diferencias cosméticas o metadatos históricos no incompatibles como aviso. LAB suspendido; Auto-Deploy OFF; main sin promoción funcional; coste incremental USD 0 como objetivo de operación.
+- Siguiente alcance: autorregistro/onboarding controlado y marcha blanca Ignacio; Android y lanzamiento comercial separados; madurez 10/10 post-lanzamiento independiente.
+
 ## 20/12/2026 — Portal comercial LAB cerrado; automatización siguiente
 
 **PUBLIC_WEB_ACCEPTED / RENDER_SUSPENDED / VISUAL_RECEIPT_EMITTED.** DG aprobó Public 02, producto c6de176fbb42e7915ec11a44bee72016cf92e2a4, deploy dep-dcjtd9u1egvs73cqv6j0, entrega af5bd07a0a3a69d250a867cf0e064b1434fdecae. Recibo comunicado: 6f8ab99f9a7365c3d3969a74ecd8bc8f45e34d42fc929780e878ebb67ed82046. [Acta, errores y soluciones](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/d94361936314ede30978b6c41720dc695a52dc5a/06-evidencias/BT-PUBLIC-WEB-LAB-01/CIERRE-FISICO-20261220.md). DG-06 privado conserva aceptación pendiente; 23 operaciones, 14 aceptaciones y PDF maestro preservados. No repetir instalación del portal. Alcance autorizado SQL Public 01 y frontend Public 02; acuse SQL individual no aportado aquí, conservar diario físico.
