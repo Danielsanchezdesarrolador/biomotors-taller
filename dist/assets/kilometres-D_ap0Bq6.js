@@ -1,0 +1,1 @@
+function e(e){let t=e.trim();if(!t)return null;if(!/^(?:\d+|[1-9]\d{0,2}(?:\.\d{3})+)$/.test(t))throw Error(`Kilometraje inválido: usa 120000 o 120.000, sin decimales (máximo 3.000.000).`);let n=Number(t.replaceAll(`.`,``));if(!Number.isSafeInteger(n)||n<0||n>3e6)throw Error(`Kilometraje fuera de rango: de 0 a 3.000.000 km.`);return n}export{e as t};
