@@ -1,0 +1,1 @@
+import{PendingInvitations as e}from"./PendingInvitations-BkGMxHd1.js";import{c as t}from"./index-BtSP5LBN.js";var n=t();function r({controller:t}){return(0,n.jsx)(e,{controller:t})}export{r as AcceptInvitation};
