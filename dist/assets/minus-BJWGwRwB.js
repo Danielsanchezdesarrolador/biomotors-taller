@@ -1,0 +1,1 @@
+import{f as e}from"./panel-1440-C_eZ50JO.js";var t=e(`minus`,[[`path`,{d:`M5 12h14`,key:`1ays0h`}]]);export{t};
