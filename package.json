@@ -1,0 +1,1 @@
+{"name":"bytetorque-release","private":true,"scripts":{"build":"node verify.cjs"},"version":"1.0.0"}
