@@ -1,0 +1,1 @@
+import{PendingInvitations as e}from"./PendingInvitations-vAeQJntq.js";import{c as t}from"./index-B9mfKnar.js";var n=t();function r({controller:t}){return(0,n.jsx)(e,{controller:t})}export{r as AcceptInvitation};
