@@ -1,0 +1,1 @@
+import{u as e}from"./commercialContract-CTBa3ero.js";var t=e(`chevron-right`,[[`path`,{d:`m9 18 6-6-6-6`,key:`mthhwq`}]]);export{t};
