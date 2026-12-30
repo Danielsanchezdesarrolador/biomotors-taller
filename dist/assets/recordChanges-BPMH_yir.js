@@ -1,0 +1,1 @@
+var e=new Set;function t(t){for(let n of e)try{n(t)}catch{}}function n(t){return e.add(t),()=>{e.delete(t)}}export{t as n,n as t};
