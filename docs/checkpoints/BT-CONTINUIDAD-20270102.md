@@ -1,5 +1,7 @@
 # ByteTorque · Continuidad del taller al 2 de enero de 2027
 
+**Decisión de Dirección General · 02/01/2027.** La PWA será la vía móvil de lanzamiento para Android e iOS. Las mejoras y la distribución oficial de Android nativo se retoman después del lanzamiento. La APK existente se conserva. El catálogo visual sigue aplazado.
+
 Dirección General confirmó el recorrido web de ocho etapas, la multiatención y el reingreso del mismo vehículo. La segunda visita terminó con expediente confirmado y cuatro PDF disponibles. Versión web vigente al cierre `a3be0d03610768b5b0c9dc32b9c31b62001cfbe4`, Render `dep-dcsi6ih42hec73dgj1gg`. El piloto externo sigue pendiente.
 
 ## Alcance comprobado
@@ -43,9 +45,9 @@ El propietario ejecutó los scripts de revisión con Windows PowerShell 5.1, `-N
 
 ### Próximos pasos
 
-1. **Validación móvil.** Comprobar en un teléfono real la recepción, el guardado al salir, la reanudación tras cambiar de aplicación, la selección de órdenes y el acceso a los PDF. Distinguir navegador/PWA de APK y registrar versión, dispositivo y resultado. Comprobar en Historial que ambas visitas del mismo vehículo abran sus respectivos originales.
+1. **Validación móvil.** Probar la instalación desde Chrome en Android y Safari en iPhone. Abrir la PWA desde el ícono de inicio en ambos sistemas y comprobar la recepción, el guardado al salir, la reanudación tras cambiar de aplicación, la selección de órdenes y el acceso a los PDF. Registrar sistema, versión, dispositivo y resultado por separado. La APK queda fuera de esta validación. Comprobar en Historial que ambas visitas del mismo vehículo abran sus respectivos originales.
 2. **Marcha blanca con Ignacio.** Al registrarse, avisar a Dirección General para que el administrador active Full manualmente. Acompañar una jornada con varias órdenes y documentar bloqueos, tiempos y aceptación del taller. Sin activación automática.
-3. **Pendientes técnicos independientes.** Continuidad de sesión y actualización del service worker, medición de Zero Downtime D, manifiesto histórico de Storage 38/31 y revisión del lanzador semanal. Mantener la distribución oficial Android, Flow y la apertura comercial como decisiones separadas. Programa de madurez 10/10 reservado para después del lanzamiento.
+3. **Pendientes técnicos independientes.** Continuidad de sesión y actualización del service worker, medición de Zero Downtime D, manifiesto histórico de Storage 38/31 y revisión del lanzador semanal. Mantener Flow y la apertura comercial como decisiones separadas. Programa de madurez 10/10 reservado para después del lanzamiento.
 4. **Catálogo visual aplazado por Dirección General.** Retomar cuando se priorice la cobertura por marca, modelo y generación en Chile. El Corolla mostró una ilustración genérica. Los 500 modelos fueron una propuesta, sin compromiso de alcance ni fecha.
 
 ## Alcance de este registro

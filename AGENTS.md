@@ -1,5 +1,7 @@
 ## 02/01/2027 — Flujo de taller en producción
 
+**Decisión de Dirección General · 02/01/2027.** La PWA será la vía móvil de lanzamiento para Android e iOS. Las mejoras y la distribución oficial de Android nativo se retoman después del lanzamiento. La APK existente se conserva. El catálogo visual sigue aplazado.
+
 Dirección General confirmó el recorrido web de ocho etapas, la multiatención y el reingreso del mismo vehículo. La segunda visita terminó con expediente confirmado y cuatro PDF disponibles. Versión web vigente al cierre `a3be0d03610768b5b0c9dc32b9c31b62001cfbe4`, Render `dep-dcsi6ih42hec73dgj1gg`. El piloto externo sigue pendiente. [Evidencia, incidencias y continuidad](docs/checkpoints/BT-CONTINUIDAD-20270102.md). Esta entrada actualiza las prioridades del 29/12. Las anteriores se conservan como historial.
 
 Consultar el Toolkit antes de preparar instalaciones o despliegues. Reutilizar el ejecutor aprobado en un único .ps1 para Windows PowerShell 5.1. No repetir pruebas acreditadas. Conservar la separación de órdenes y exigir cierre verificado para el reingreso.
