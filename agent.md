@@ -1,3 +1,9 @@
+## 02/01/2027 — Flujo de taller en producción
+
+Dirección General confirmó el recorrido web de ocho etapas, la multiatención y el reingreso del mismo vehículo. La segunda visita terminó con expediente confirmado y cuatro PDF disponibles. Versión web vigente al cierre `a3be0d03610768b5b0c9dc32b9c31b62001cfbe4`, Render `dep-dcsi6ih42hec73dgj1gg`. El piloto externo sigue pendiente. [Evidencia, incidencias y continuidad](docs/checkpoints/BT-CONTINUIDAD-20270102.md). Esta entrada actualiza las prioridades del 29/12. Las anteriores se conservan como historial.
+
+Siguiente acción: prueba móvil dirigida y preparación del piloto con Ignacio. Catálogo visual aplazado.
+
 ## 29/12/2026 — BT-PRODUCTION-UPDATE-CLOSURE-20261229
 
 **PRODUCTIVE_UPDATE_CLOSED / WEB_SECURITY_LIVE_HTTP_VERIFIED / DG_ACCEPTED.** Actualización productiva cerrada por aceptación funcional de Dirección General. [Acta física, incidencias, soluciones y prevención en Development Toolkit](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/c8c756a564dc30991863ed72a8441640369b7387/05-errores-y-soluciones/BT-PRODUCTION-UPDATE-CLOSURE-20261229.md). Esta entrada prevalece sobre estados históricos de instalación pendiente.

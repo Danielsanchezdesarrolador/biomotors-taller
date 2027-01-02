@@ -1,14 +1,25 @@
 # ESTADO_PROYECTO.md — BYTETORQUE SpA
 
-**Fecha de actualización:** 29/12/2026<br>
+**Fecha de actualización:** 02/01/2027<br>
 **Proyecto:** ByteTorque — SaaS de gestión integral de talleres automotrices  
 **Dominio oficial:** https://bytetorque.cl  
 **Fase vigente:** Fase 2 — Evolución y continuidad operativa (Fase 1: desarrollo de primera entrega cerrado)  
 **Responsable:** Dirección General de ByteTorque SpA  
-**Bloque vigente:** Actualización productiva cerrada; preparación de marcha blanca controlada (sin lanzamiento comercial).
+**Bloque vigente:** Flujo web validado. Preparación móvil y marcha blanca controlada.
 **Gobierno vigente:** BT-GOVERNANCE-AUTHORITY-01
 
 
+
+## 02/01/2027 — Flujo de taller en producción
+
+Dirección General confirmó el recorrido web de ocho etapas, la multiatención y el reingreso del mismo vehículo. La segunda visita terminó con expediente confirmado y cuatro PDF disponibles. Versión web vigente al cierre `a3be0d03610768b5b0c9dc32b9c31b62001cfbe4`, Render `dep-dcsi6ih42hec73dgj1gg`. El piloto externo sigue pendiente. [Evidencia, incidencias y continuidad](docs/checkpoints/BT-CONTINUIDAD-20270102.md). Esta entrada actualiza las prioridades del 29/12. Las anteriores se conservan como historial.
+
+### Próximos pasos
+
+1. **Validación móvil.** Comprobar en un teléfono real la recepción, el guardado al salir, la reanudación tras cambiar de aplicación, la selección de órdenes y el acceso a los PDF. Distinguir navegador/PWA de APK y registrar versión, dispositivo y resultado. Comprobar en Historial que ambas visitas del mismo vehículo abran sus respectivos originales.
+2. **Marcha blanca con Ignacio.** Al registrarse, avisar a Dirección General para que el administrador active Full manualmente. Acompañar una jornada con varias órdenes y documentar bloqueos, tiempos y aceptación del taller. Sin activación automática.
+3. **Pendientes técnicos independientes.** Continuidad de sesión y actualización del service worker, medición de Zero Downtime D, manifiesto histórico de Storage 38/31 y revisión del lanzador semanal. Mantener la distribución oficial Android, Flow y la apertura comercial como decisiones separadas. Programa de madurez 10/10 reservado para después del lanzamiento.
+4. **Catálogo visual aplazado por Dirección General.** Retomar cuando se priorice la cobertura por marca, modelo y generación en Chile. El Corolla mostró una ilustración genérica. Los 500 modelos fueron una propuesta, sin compromiso de alcance ni fecha.
 
 ## 29/12/2026 — BT-PRODUCTION-UPDATE-CLOSURE-20261229
 

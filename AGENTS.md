@@ -1,3 +1,9 @@
+## 02/01/2027 — Flujo de taller en producción
+
+Dirección General confirmó el recorrido web de ocho etapas, la multiatención y el reingreso del mismo vehículo. La segunda visita terminó con expediente confirmado y cuatro PDF disponibles. Versión web vigente al cierre `a3be0d03610768b5b0c9dc32b9c31b62001cfbe4`, Render `dep-dcsi6ih42hec73dgj1gg`. El piloto externo sigue pendiente. [Evidencia, incidencias y continuidad](docs/checkpoints/BT-CONTINUIDAD-20270102.md). Esta entrada actualiza las prioridades del 29/12. Las anteriores se conservan como historial.
+
+Consultar el Toolkit antes de preparar instalaciones o despliegues. Reutilizar el ejecutor aprobado en un único .ps1 para Windows PowerShell 5.1. No repetir pruebas acreditadas. Conservar la separación de órdenes y exigir cierre verificado para el reingreso.
+
 ## 29/12/2026 — BT-PRODUCTION-UPDATE-CLOSURE-20261229
 
 **PRODUCTIVE_UPDATE_CLOSED / WEB_SECURITY_LIVE_HTTP_VERIFIED / DG_ACCEPTED.** [Acta física, errores, soluciones y prevención](https://github.com/Danielsanchezdesarrolador/development-toolkit/blob/c8c756a564dc30991863ed72a8441640369b7387/05-errores-y-soluciones/BT-PRODUCTION-UPDATE-CLOSURE-20261229.md). SQL/Edge ejecutadas, Web/PWA y Centro de Seguridad aprobados por DG; LIVE 9e0c9a5421cfa986c8eb605acf92864857abf052, deploy dep-dcq2cc0u01pc73d1c9e0, rollback 2acfcdfb13719f8892ac595838c190dbf9c71cf1; 9 HTTP máximo 565.611 ms, escáner 361 archivos PASS. No repetir SEC07, COR02, conciliación, 19 SQL, 12 Edge ni actualización Web. Sesión automatizada y Zero Downtime D no acreditados. Siguiente: autorregistro/onboarding controlado, funcionalidades pendientes, marcha blanca Ignacio, Android oficial; catálogo/Flow y lanzamiento comercial separados. Sin apertura comercial por este cierre. Usar Toolkit y perfil pwsh 7.7.1 acreditado; custodia central acordada, implementación física pendiente. Esta entrada prevalece sobre estados históricos de instalación pendiente.
