@@ -2,9 +2,13 @@
 
 **Decisión de Dirección General · 02/01/2027.** La PWA será la vía móvil de lanzamiento para Android e iOS. Las mejoras y la distribución oficial de Android nativo se retoman después del lanzamiento. La APK existente se conserva. El catálogo visual sigue aplazado.
 
+**PWA Android e iOS aprobada por Dirección General.** El 02/01/2027 se informó una experiencia satisfactoria de inicio a cierre. En una prueba simultánea con dos cuentas de talleres distintos, ambas órdenes finalizaron y cada cuenta pudo visualizar y descargar sus cotizaciones y multipuntos sin cruces observados. Evidencia funcional limitada a esos recorridos. La prueba no evaluó accesos directos a datos de otro taller ni todos los perfiles de permisos.
+
+**Ajuste pendiente de publicación.** En web y PWA la emisión avanzaba antes de revisar el PDF. [BT-PDF-REVIEW-01](https://github.com/Danielsanchezdesarrolador/bytetorque-review/tree/455d84a10f5849f252daf594813077ab4b33801b/BT-PDF-REVIEW-01) separa emisión y avance. Prueba local con operaciones simuladas satisfactoria. Mantener como referencia productiva REVISIT hasta recibir confirmación del despliegue.
+
 Dirección General confirmó el recorrido web de ocho etapas, la multiatención y el reingreso del mismo vehículo. La segunda visita terminó con expediente confirmado y cuatro PDF disponibles. Versión web vigente al cierre `a3be0d03610768b5b0c9dc32b9c31b62001cfbe4`, Render `dep-dcsi6ih42hec73dgj1gg`. El piloto externo sigue pendiente. [Evidencia, incidencias y continuidad](docs/checkpoints/BT-CONTINUIDAD-20270102.md). Esta entrada actualiza las prioridades del 29/12. Las anteriores se conservan como historial.
 
-Siguiente acción: prueba móvil dirigida y preparación del piloto con Ignacio. Catálogo visual aplazado.
+Siguiente acción: validar la pausa para revisar el PDF y preparar el piloto con Ignacio. Catálogo visual aplazado.
 
 ## 29/12/2026 — BT-PRODUCTION-UPDATE-CLOSURE-20261229
 
